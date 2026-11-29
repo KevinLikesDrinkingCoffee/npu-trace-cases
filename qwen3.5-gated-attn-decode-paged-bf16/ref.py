@@ -470,6 +470,9 @@ def estimated_bytes(case, s):
     op = case["operator"]
     if op == "linear":
         return 40 * (s["m"] * s["k"] + s["n"] * s["k"] + s["m"] * s["n"])
+    if op == "dense_ffn":
+        return 40 * (3 * s["hidden"] * s["intermediate"] +
+                     s["tokens"] * (s["hidden"] + 3 * s["intermediate"]))
     if op == "moe":
         return 40 * (s["experts"] + 1) * 3 * s["hidden"] * s["intermediate"]
     if op == "paged_attention":

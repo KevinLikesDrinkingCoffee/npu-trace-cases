@@ -1,3 +1,9 @@
+test_bf16_dense_ffn_matches_separate_gate_up_oracle (test_dense_workloads.DenseWorkloads.test_bf16_dense_ffn_matches_separate_gate_up_oracle) ... ok
+test_dense_ffn_from_physical_bytes_and_second_activation_quantization (test_dense_workloads.DenseWorkloads.test_dense_ffn_from_physical_bytes_and_second_activation_quantization) ... ok
+test_every_shape_and_model_source_matches_mined_workload (test_dense_workloads.DenseWorkloads.test_every_shape_and_model_source_matches_mined_workload) ... ok
+test_fp32_inputs_and_dense_full_memory_guard (test_dense_workloads.DenseWorkloads.test_fp32_inputs_and_dense_full_memory_guard) ... ok
+test_mining_is_reproducible_from_archived_vllm (test_dense_workloads.DenseWorkloads.test_mining_is_reproducible_from_archived_vllm) ... ok
+test_precision_variants_and_real_fp8_checkpoint_exclusions (test_dense_workloads.DenseWorkloads.test_precision_variants_and_real_fp8_checkpoint_exclusions) ... ok
 test_active_catalog_precision_and_manifest (test_regressions.NumericalRegressions.test_active_catalog_precision_and_manifest) ... ok
 test_all_fp4_codes_roundtrip_including_signed_zero (test_regressions.NumericalRegressions.test_all_fp4_codes_roundtrip_including_signed_zero) ... ok
 test_causal_conv_state_continuation (test_regressions.NumericalRegressions.test_causal_conv_state_continuation) ... ok
@@ -32,6 +38,6 @@ test_local_bodies_have_no_repository_imports_and_preserve_upstream (test_standal
 test_local_edit_changes_batch_execution_and_fingerprint (test_standalone.StandaloneContracts.test_local_edit_changes_batch_execution_and_fingerprint) ... ok
 
 ----------------------------------------------------------------------
-Ran 31 tests in 28.647s
+Ran 37 tests in 70.442s
 
 OK

@@ -1,13 +1,13 @@
 {
-  "passed": 50,
-  "total": 50,
+  "passed": 132,
+  "total": 132,
   "results": [
     {
       "name": "deepseek-v4-compressor-c128-fp8-ue8m0",
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.4635468139895238,
+      "seconds": 0.4375133560388349,
       "metrics": {}
     },
     {
@@ -15,7 +15,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.008841087983455509,
+      "seconds": 0.008442183956503868,
       "metrics": {}
     },
     {
@@ -23,7 +23,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.12969446502393112,
+      "seconds": 0.12042150303022936,
       "metrics": {}
     },
     {
@@ -31,7 +31,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.002821572998072952,
+      "seconds": 0.002523030969314277,
       "metrics": {}
     },
     {
@@ -39,7 +39,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.05550334800500423,
+      "seconds": 0.049780199013184756,
       "metrics": {}
     },
     {
@@ -47,7 +47,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.01469677098793909,
+      "seconds": 0.012942210014443845,
       "metrics": {}
     },
     {
@@ -55,7 +55,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.004494636959861964,
+      "seconds": 0.003947063989471644,
       "metrics": {}
     },
     {
@@ -63,7 +63,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.08560054103145376,
+      "seconds": 0.07818782998947427,
       "metrics": {}
     },
     {
@@ -71,7 +71,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.11602875299286097,
+      "seconds": 0.1064607709995471,
       "metrics": {}
     },
     {
@@ -79,7 +79,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.1669587519718334,
+      "seconds": 0.15302707895170897,
       "metrics": {}
     },
     {
@@ -87,7 +87,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.01583344500977546,
+      "seconds": 0.013981529977172613,
       "metrics": {}
     },
     {
@@ -95,7 +95,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.00150074198609218,
+      "seconds": 0.0013128510327078402,
       "metrics": {}
     },
     {
@@ -103,7 +103,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.003696954983752221,
+      "seconds": 0.0035923609975725412,
       "metrics": {}
     },
     {
@@ -111,7 +111,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.004201108007691801,
+      "seconds": 0.0037790100323036313,
       "metrics": {}
     },
     {
@@ -119,7 +119,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.0006562780472449958,
+      "seconds": 0.0006157160387374461,
       "metrics": {}
     },
     {
@@ -127,7 +127,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.0035039240028709173,
+      "seconds": 0.0032012599986046553,
       "metrics": {}
     },
     {
@@ -135,7 +135,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.003617578011471778,
+      "seconds": 0.0033363349502906203,
       "metrics": {}
     },
     {
@@ -143,7 +143,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.005758624989539385,
+      "seconds": 0.005447285016998649,
       "metrics": {}
     },
     {
@@ -151,7 +151,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.00787519896402955,
+      "seconds": 0.0074202679679729044,
       "metrics": {}
     },
     {
@@ -159,7 +159,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.009301648999098688,
+      "seconds": 0.009140609006863087,
       "metrics": {}
     },
     {
@@ -167,7 +167,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.0036382629768922925,
+      "seconds": 0.003584127000067383,
       "metrics": {}
     },
     {
@@ -175,7 +175,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.001297588984016329,
+      "seconds": 0.001264401013031602,
       "metrics": {
         "max_quantization_error": 0.10925126075744629
       }
@@ -185,7 +185,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.001280141994357109,
+      "seconds": 0.0012593180290423334,
       "metrics": {
         "max_quantization_error": 0.183526873588562
       }
@@ -195,7 +195,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.0013718429836444557,
+      "seconds": 0.0015135669964365661,
       "metrics": {
         "max_quantization_error": 0.019685029983520508
       }
@@ -205,7 +205,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.003771707008127123,
+      "seconds": 0.0034877040307037532,
       "metrics": {
         "max_quantization_error": 1.0
       }
@@ -215,7 +215,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.0014484309940598905,
+      "seconds": 0.0014422370004467666,
       "metrics": {
         "max_quantization_error": 0.1169440746307373
       }
@@ -225,17 +225,209 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.003995409002527595,
+      "seconds": 0.003874974965583533,
       "metrics": {
         "max_quantization_error": 0.36449313163757324
       }
+    },
+    {
+      "name": "qwen3.5-27b-dense-decode-m1-ffn-bf16",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.022118601016700268,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-27b-dense-decode-m1-ffn-fp8-e4m3",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.005365455988794565,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-27b-dense-decode-m1-ffn-mxfp4-fp8-w4a8",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.013599294994492084,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-27b-dense-decode-m1-ffn-nvfp4-w4a4",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.024283025006297976,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-27b-dense-decode-m1-gate-up-bf16",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.001618733978830278,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-27b-dense-decode-m1-gate-up-fp8-e4m3",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0024825379950925708,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-27b-dense-decode-m1-gate-up-mxfp4-fp8-w4a8",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.006377040990628302,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-27b-dense-decode-m1-gate-up-nvfp4-w4a4",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.01148066995665431,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-27b-dense-decode-m16-down-bf16",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0016096709878183901,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-27b-dense-decode-m16-down-fp8-e4m3",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.002830266021192074,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-27b-dense-decode-m16-down-mxfp4-fp8-w4a8",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.007590647030156106,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-27b-dense-decode-m16-down-nvfp4-w4a4",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.013561008963733912,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-27b-dense-prefill-m128-down-bf16",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0015902930172160268,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-27b-dense-prefill-m128-down-fp8-e4m3",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.002828391967341304,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-27b-dense-prefill-m128-down-mxfp4-fp8-w4a8",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.007748990028630942,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-27b-dense-prefill-m128-down-nvfp4-w4a4",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.013549778959713876,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-27b-dense-prefill-m128-ffn-bf16",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.003131653997115791,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-27b-dense-prefill-m128-ffn-fp8-e4m3",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.005002813006285578,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-27b-dense-prefill-m128-ffn-mxfp4-fp8-w4a8",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.01375577598810196,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-27b-dense-prefill-m128-ffn-nvfp4-w4a4",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.02444745704997331,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-27b-dense-prefill-m2048-gate-up-bf16",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0016050729900598526,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-27b-dense-prefill-m2048-gate-up-fp8-e4m3",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0024520219885744154,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-27b-dense-prefill-m2048-gate-up-mxfp4-fp8-w4a8",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.006887287017889321,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-27b-dense-prefill-m2048-gate-up-nvfp4-w4a4",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.01108631701208651,
+      "metrics": {}
     },
     {
       "name": "qwen3.5-35b-a3b-decode-lm-head-fp8",
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.0020638290443457663,
+      "seconds": 0.001997701998334378,
       "metrics": {}
     },
     {
@@ -243,7 +435,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.002062144980300218,
+      "seconds": 0.0020053070038557053,
       "metrics": {}
     },
     {
@@ -251,7 +443,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.002189285005442798,
+      "seconds": 0.002331178984604776,
       "metrics": {}
     },
     {
@@ -259,7 +451,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.002136391995009035,
+      "seconds": 0.00205188401741907,
       "metrics": {}
     },
     {
@@ -267,7 +459,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.00768031197367236,
+      "seconds": 0.007297358999494463,
       "metrics": {}
     },
     {
@@ -275,7 +467,471 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.009059153962880373,
+      "seconds": 0.008888635027687997,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-4b-dense-decode-m1-ffn-bf16",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0030558000435121357,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-4b-dense-decode-m1-ffn-fp8-e4m3",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.004500187991652638,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-4b-dense-decode-m1-ffn-mxfp4-fp8-w4a8",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.011200954031664878,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-4b-dense-decode-m1-ffn-nvfp4-w4a4",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.01931842096382752,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-4b-dense-decode-m1-gate-up-bf16",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0015871329815126956,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-4b-dense-decode-m1-gate-up-fp8-e4m3",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.002262473979499191,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-4b-dense-decode-m1-gate-up-mxfp4-fp8-w4a8",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.005530641006771475,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-4b-dense-decode-m1-gate-up-nvfp4-w4a4",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.009086509991902858,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-4b-dense-decode-m16-down-bf16",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0015996129950508475,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-4b-dense-decode-m16-down-fp8-e4m3",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0024607290397398174,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-4b-dense-decode-m16-down-mxfp4-fp8-w4a8",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0061727159772999585,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-4b-dense-decode-m16-down-nvfp4-w4a4",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.010587388009298593,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-4b-dense-prefill-m128-down-bf16",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0015875250101089478,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-4b-dense-prefill-m128-down-fp8-e4m3",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.002448955026920885,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-4b-dense-prefill-m128-down-mxfp4-fp8-w4a8",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.006159993994515389,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-4b-dense-prefill-m128-down-nvfp4-w4a4",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.010614275000989437,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-4b-dense-prefill-m128-ffn-bf16",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.002939093974418938,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-4b-dense-prefill-m128-ffn-fp8-e4m3",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.004497869987972081,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-4b-dense-prefill-m128-ffn-mxfp4-fp8-w4a8",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.011267261987086385,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-4b-dense-prefill-m128-ffn-nvfp4-w4a4",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.019429831998422742,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-4b-dense-prefill-m2048-gate-up-bf16",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0015807559830136597,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-4b-dense-prefill-m2048-gate-up-fp8-e4m3",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0022510350099764764,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-4b-dense-prefill-m2048-gate-up-mxfp4-fp8-w4a8",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.005527377943508327,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-4b-dense-prefill-m2048-gate-up-nvfp4-w4a4",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.009072243992704898,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-decode-m1-down-fp32",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0014372890000231564,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-decode-m1-down-fp8-e5m2",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.004251072998158634,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-decode-m1-down-int8-w8a8",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0046562450006604195,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-decode-m1-down-mxfp4-w4a4",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.008716303971596062,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-decode-m1-down-mxfp8-w8a8",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0046959760366007686,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-decode-m1-ffn-bf16",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.002958243014290929,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-decode-m1-ffn-fp8-e4m3",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.004306129005271941,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-decode-m1-ffn-mxfp4-fp8-w4a8",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.012441398052033037,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-decode-m1-ffn-nvfp4-w4a4",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.02144835703074932,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-decode-m1-gate-up-bf16",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0015999730094335973,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-decode-m1-gate-up-fp32",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0014504760038107634,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-decode-m1-gate-up-fp8-e4m3",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0022380619775503874,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-decode-m1-gate-up-fp8-e5m2",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0035344999632798135,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-decode-m1-gate-up-int8-w8a8",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0036662789643742144,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-decode-m1-gate-up-mxfp4-fp8-w4a8",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.006022652029059827,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-decode-m1-gate-up-mxfp4-w4a4",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.007963168958667666,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-decode-m1-gate-up-mxfp8-w8a8",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0038462820230051875,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-decode-m1-gate-up-nvfp4-w4a4",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.010226977989077568,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-decode-m16-down-bf16",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0015971210086718202,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-decode-m16-down-fp8-e4m3",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.002389456029050052,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-decode-m16-down-mxfp4-fp8-w4a8",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.00682067999150604,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-decode-m16-down-nvfp4-w4a4",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.011657633003778756,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-prefill-m128-down-bf16",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0015996710280887783,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-prefill-m128-down-fp8-e4m3",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.002419230993837118,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-prefill-m128-down-mxfp4-fp8-w4a8",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.006623558001592755,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-prefill-m128-down-nvfp4-w4a4",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.011656510992906988,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-prefill-m128-ffn-bf16",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0029630899662151933,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-prefill-m128-ffn-fp8-e4m3",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.004314384015742689,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-prefill-m128-ffn-mxfp4-fp8-w4a8",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.012128656031563878,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-prefill-m128-ffn-nvfp4-w4a4",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.021707628038711846,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-prefill-m2048-gate-up-bf16",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0016566009726375341,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-prefill-m2048-gate-up-fp8-e4m3",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.0022202800028026104,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-prefill-m2048-gate-up-mxfp4-fp8-w4a8",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.006004958995617926,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-9b-dense-prefill-m2048-gate-up-nvfp4-w4a4",
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "device": "cuda:0",
+      "seconds": 0.010203239042311907,
       "metrics": {}
     },
     {
@@ -283,7 +939,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.012557137000840157,
+      "seconds": 0.004007155017461628,
       "metrics": {}
     },
     {
@@ -291,7 +947,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.0008538910187780857,
+      "seconds": 0.0008376719779334962,
       "metrics": {}
     },
     {
@@ -299,7 +955,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.050323167990427464,
+      "seconds": 0.049548036011401564,
       "metrics": {
         "online_vs_vllm_max_abs": 3.5762786865234375e-07
       }
@@ -309,7 +965,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.03508779301773757,
+      "seconds": 0.022111480007879436,
       "metrics": {
         "online_vs_vllm_max_abs": 1.4901161193847656e-07
       }
@@ -319,7 +975,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.026130740996450186,
+      "seconds": 0.023023808025754988,
       "metrics": {
         "online_vs_vllm_max_abs": 1.1920928955078125e-07
       }
@@ -329,7 +985,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.010903857997618616,
+      "seconds": 0.010754355986136943,
       "metrics": {
         "online_vs_vllm_max_abs": 5.960464477539062e-07
       }
@@ -339,7 +995,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.024203558976296335,
+      "seconds": 0.023132152971811593,
       "metrics": {
         "online_vs_vllm_max_abs": 2.384185791015625e-07
       }
@@ -349,7 +1005,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.0009466659976169467,
+      "seconds": 0.0009316850337199867,
       "metrics": {}
     },
     {
@@ -357,7 +1013,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.01216447597835213,
+      "seconds": 0.021798030997160822,
       "metrics": {}
     },
     {
@@ -365,7 +1021,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.00955644203349948,
+      "seconds": 0.009953834000043571,
       "metrics": {}
     },
     {
@@ -373,7 +1029,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.011915080016478896,
+      "seconds": 0.011672525957692415,
       "metrics": {}
     },
     {
@@ -381,7 +1037,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.04084719100501388,
+      "seconds": 0.04347276099724695,
       "metrics": {}
     },
     {
@@ -389,7 +1045,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.037000358977820724,
+      "seconds": 0.035847847000695765,
       "metrics": {}
     },
     {
@@ -397,7 +1053,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.1712312640156597,
+      "seconds": 0.1662242190213874,
       "metrics": {}
     },
     {
@@ -405,7 +1061,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.0028248439775779843,
+      "seconds": 0.0028039300232194364,
       "metrics": {}
     },
     {
@@ -413,7 +1069,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.0006703350227326155,
+      "seconds": 0.000662936014123261,
       "metrics": {}
     },
     {
@@ -421,7 +1077,7 @@
       "max_abs_diff": 0.0,
       "status": "PASS",
       "device": "cuda:0",
-      "seconds": 0.0010401069885119796,
+      "seconds": 0.0010260080453008413,
       "metrics": {}
     }
   ]

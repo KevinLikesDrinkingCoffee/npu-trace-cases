@@ -900,6 +900,14 @@ def rms_norm_gated(
     return out.to(orig_dtype)
 
 
+# Upstream: https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/activation.py#L141-L144
+
+def silu_and_mul(x: torch.Tensor) -> torch.Tensor:
+    """PyTorch-native implementation equivalent to forward()."""
+    d = x.shape[-1] // 2
+    return F.silu(x[..., :d]) * x[..., d:]
+
+
 # Upstream: https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/activation.py#L239-L243
 
 def silu_clamp(self, x: torch.Tensor) -> torch.Tensor:

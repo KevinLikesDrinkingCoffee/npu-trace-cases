@@ -1,6 +1,7 @@
 # NPU operator reference cases — Qwen3.5 / DeepSeek-V4 / FP4 / FP8
 
-当前活动矩阵为 **50 个 case**：Qwen3.5 23 个、DeepSeek-V4 15 个、通用低精度及缓存 12 个。
+当前活动矩阵为 **132 个 case**：Qwen3.5 105 个、DeepSeek-V4 15 个、通用低精度及缓存 12 个。
+新增 **58 个模型 GEMM + 24 个 dense FFN**，来源、精度矩阵和 shape 提取方法见 [WORKLOADS.md](docs/WORKLOADS.md)。
 动机、选择规则及逐 case 的带 dtype 接口与 default/small shape，见 [Case List 技术文档](docs/CASE_LIST.md)；完整 small 张量字段见 [I/O schema](docs/CASE_IO_SCHEMA.json)。
 旧版 36 个目录已退役，其中 16 个程序直接使用 `torch.float16`。活动 case 不再产生 FP16 张量。
 迁移记录见 `migration.json`；迁移前的旧库归档仅保存在维护者本地，不随公开仓库分发。
@@ -25,7 +26,7 @@ python -m pip install -r requirements.txt
 # 数学、数据格式与失败行为回归
 python -m unittest discover -s tests -v
 
-# 首次克隆后生成 small golden，再回读比较全部 50 个 case
+# 首次克隆后生成 small golden，再回读比较全部 132 个 case
 python verify_all.py --save-dir golden/small
 python verify_all.py --compare-dir golden/small
 ```
@@ -49,7 +50,7 @@ python ref.py --device cuda --compare gdn.pt
 `ref_gated_delta_rule` 包含逐 token 状态更新，MoE 包含专家选择、三 GEMM 和共享专家组合，
 低精度 GEMM 的 `scaled_mm` / `native_w8a8_block_matmul` 包含量化、分块乘法及累加。
 
-CUDA 路径已在 RTX 5060 Ti、PyTorch 2.10.0+cu128 / CUDA 12.8 上验证全部 50 个 small case。
+CUDA 路径已在 RTX 5060 Ti、PyTorch 2.10.0+cu128 / CUDA 12.8 上验证全部 132 个 small case。
 它使用 PyTorch CUDA 运算执行数学 reference，未实现专门优化的 CUDA/Triton kernel。
 需要 CUDA 版 PyTorch；CPU 版环境请求 `--device cuda` 会明确失败，不会静默回退。
 CUDA 路径关闭 TF32 并使用确定性算法；GDN、compressor 等 Python 循环会触发同步，不应用其耗时评价 NPU/GPU 性能。
@@ -69,15 +70,16 @@ CPU/CUDA 交叉数值一致性没有由上述同后端 golden 回读测试证明
 - vLLM commit：`3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d`（2026-11-28）。
 - Qwen/Qwen3.5-35B-A3B 配置 revision：`2508b2437e382c605eb0fc52b83f5545960f6b4a`。
 - deepseek-ai/DeepSeek-V4-Flash 配置 revision：`60d8d70770c6776ff598c94bb586a859a38244f1`。
+- 新增 Qwen3.5-4B/9B/27B 与 27B-FP8 的固定 revision 配置；dense MLP 原文和 meta shape 记录位于 `upstream/workloads/`。
 - `upstream/models/LOCK.json` 保存模型配置 URL/revision/SHA256，配置文件随库保存；不下载模型权重。
-- `_support/vendor.py` 摘取了 **30 个上游参考函数**。来源主要是 vLLM kernel tests，以及其 native/emulation 实现。
+- `_support/vendor.py` 摘取了 **31 个上游参考函数**。来源主要是 vLLM kernel tests，以及其 native/emulation 实现。
 - `upstream/SOURCES.json` 逐函数记录原文件、符号、行号、固定 commit URL、源文件 SHA256、原始摘录 SHA256 和导出代码 SHA256。
 - `upstream/excerpts/*.py.txt` 保留摘录原文；`upstream/LICENSE.vllm` 保留 Apache-2.0 许可证。
   mHC 的上游 TileLang 来源、稀疏 MLA 的 FlashMLA 来源也保留了归属说明。
 
 摘取函数包括 GDN recurrence/gating/L2Norm、causal conv、NVFP4 quant、FP4 unpack、block-scaled GEMM、
 softmax/top-k、DeepSeek sqrt-softplus/hash router、sparse/paged attention、compressed cache、mHC/Sinkhorn、
-gated RMSNorm、mRoPE interleave 和 clamped SwiGLU。函数体保持上游代码；类方法只去缩进和改名，模块导入被最小 CPU 依赖替代。
+gated RMSNorm、mRoPE interleave、native SiluAndMul 和 clamped SwiGLU。函数体保持上游代码；类方法只去缩进和改名，模块导入被最小 CPU 依赖替代。
 
 生成模板位于 `_support/lowp.py`、`_support/operators.py`：生成输入、配置形状、打包、组合子图、
 连接共享专家、建立随机页表，以及独立的在线 softmax 对照实现。MXFP4 的 scale 位运算从上游 Triton 函数
@@ -87,6 +89,7 @@ gated RMSNorm、mRoPE interleave 和 clamped SwiGLU。函数体保持上游代�
 
 ```bash
 python tools/vendor_vllm.py /path/to/pinned/vllm
+python tools/mine_dense_workloads.py --checkout /path/to/pinned/vllm
 python tools/build_catalog.py
 ```
 
@@ -98,7 +101,8 @@ python tools/build_catalog.py
 
 | 类别 | 数量 | 覆盖内容 |
 |---|---:|---|
-| Linear | 13 | Qwen QKV+gate、O projection、LM head；DeepSeek Q-LoRA/Q-up；FP4/FP8/INT8 非对齐尾块 |
+| Linear | 71 | Qwen QKV+gate、O projection、LM head；DeepSeek Q-LoRA/Q-up；FP4/FP8/INT8 非对齐尾块；新增 dense 模型真实层的 58 个 GEMM |
+| Dense FFN | 24 | Qwen3.5-4B/9B/27B；gate/up → native SiLU×up → down；BF16/E4M3/NVFP4/MXFP4-FP8，decode/prefill |
 | MoE | 6 | Qwen softmax top-8 + gated shared expert；DeepSeek sqrt-softplus top-6 + shared expert；完整 gate/up/down 三 GEMM |
 | Router | 3 | softmax top-8、sqrt-softplus top-6、hash top-6；修正偏置只影响选择，权重按原始 score 归一化 |
 | Gated DeltaNet | 3 | prefill、decode、FP8 输入设计变体；BF16 运算接口、FP32 持久状态 |
@@ -112,7 +116,7 @@ python tools/build_catalog.py
 | Paged KV I/O | 1 | token-major 页布局、乱序物理页、跨页与页内 append、K/V gather 与 pad mask |
 | Quantization primitives | 6 | NVFP4、MXFP4、E4M3、E5M2、MXFP8、INT8；零值、舍入边界、尾块 |
 
-Qwen3.5 的配置为 hidden=2048、full-attention Q heads=16 / KV heads=2、head_dim=256。
+Qwen3.5-35B-A3B 的配置为 hidden=2048、full-attention Q heads=16 / KV heads=2、head_dim=256。
 QKV 投影还包含逐 head 的 output gate，因此输出宽度为 **9216**。GDN 有 16 个 key head、32 个 value head，
 head_dim=128，短卷积通道数 8192。MoE 为 256 个 routed expert、top-8、intermediate=512，并带 shared expert 的 sigmoid gate。
 
@@ -128,7 +132,7 @@ NoPE=448、RoPE=64。MoE 为 256 个 routed expert、top-6、intermediate=2048�
 | MXFP4 | E2M1，32 元素/group；UE8M0 scale | DeepSeek W4A8，以及 W4A4 设计变体 |
 | FP8 E4M3FN | 实际 `torch.float8_e4m3fn` 编码，max=448；per-group 或二维 block scale | FP8 projection/MoE/KV/indexer |
 | FP8 E5M2 | 实际 `torch.float8_e5m2` 编码，max=57344 | 独立线性与量化设计变体；不声称是 Qwen/DeepSeek 默认 checkpoint 格式 |
-| MXFP8 | E4M3 数据，32 元素/group，UE8M0 scale，明确的 ceil-to-power-of-two 策略 | 独立量化设计变体 |
+| MXFP8 | E4M3 数据，32 元素/group，UE8M0 scale，明确的 ceil-to-power-of-two 策略 | 真实 dense 层 GEMM 与量化设计变体 |
 | INT8 | signed INT8、per-group scale、nearest-even rounding | 线性与量化原语的补充覆盖 |
 | BF16 | 激活接口、敏感算子输出、KV 的 RoPE 部分 | 保留数学基线和高精度边界；与 FP16 分开处理 |
 | FP32 | scale、归约、GDN state、router、softmax、参考累加 | 混合精度语义中的必要中间值 |
@@ -164,7 +168,7 @@ migration.json            # 旧 case 退役记录
 verify_all.py             # 批量执行、保存/比较、元数据导出
 tests/test_regressions.py  # 数学/格式/负向回归
 reports/                  # 检查结果与实际环境
-golden/small/*.pt          # 生成的 50 份 small 输入/输出包；不纳入 git
+golden/small/*.pt          # 生成的 132 份 small 输入/输出包；不纳入 git
 ```
 
 依赖仅为 PyTorch 和 NumPy，无需安装 vLLM、Triton、CUDA，也不下载模型权重。
@@ -235,10 +239,15 @@ ISA、内存地址映射和 RTL 驱动尚未定义。
 
 测试包含 FP4 全部 256 种 packed byte、正负 ties-to-even、scale 边界、非整组尾部、零值、独立 FP64 GEMM 对照、
 GDN/卷积连续状态、mHC mixing、稀疏 attention sink、缓存字节，以及损坏/缺失 golden 的失败行为。
-结果见 `reports/regressions.txt` 和 `reports/small-compare.json`。
+37 项回归通过；CPU 和 CUDA 各 132/132 个 small case 保存/回读通过，同后端最大绝对差为 0。
+结果见 `reports/regressions.txt`、`reports/small-compare.json` 和 `reports/standalone-cuda-compare.json`。
+另有 12/12 个真实模型 default shape 的 CUDA 执行检查通过，覆盖 4B 四种精度的 decode/prefill FFN、
+9B/27B 的 BF16 decode FFN，以及 4B 的 M=2048 BF16/FP8 gate/up GEMM。
+范围与实际 shape 见 [完整尺寸报告](reports/dense-full-cuda.json)，复现命令为 `python tools/verify_dense_full.py`。
+这是执行、有限数值和接口检查，不是外部 kernel 对拍或性能测评。
 单文件重构的 CPU 输入/输出与重构前 golden 以零容差比较，50/50 通过，见 `reports/standalone-cpu-equivalence.json`。
 CUDA 的保存/回读结果见 `reports/standalone-cuda-save.json` 和 `reports/standalone-cuda-compare.json`。
-额外检查覆盖：50 个文件逐个复制到空目录后独立启动、修改本地算子后批量执行随之变化、内嵌上游函数哈希保持一致。
+额外检查覆盖：132 个文件逐个复制到空目录后独立启动、修改本地算子后批量执行随之变化、内嵌上游函数哈希保持一致。
 
 尚未进行 CUDA kernel 对拍、NPU/RTL 仿真或真实权重端到端精度评测。Sparse MQA 接收外部 indices；compressor 接收外部
 RoPE cache，fixture 使用上游 kernel test 的 cache builder；完整模型 YaRN/压缩索引调度不包含在该 case 内。
@@ -257,19 +266,19 @@ RoPE cache，fixture 使用上游 kernel test 的 cache builder；完整模型 Y
 | `deepseek-v4-indexer-fp8-topk` | indexer | fp8-e4m3, fp32, int64 | model_operator |
 | `deepseek-v4-mhc-post-bf16` | mhc | bf16, fp32 | model_operator |
 | `deepseek-v4-mhc-pre-bf16` | mhc | bf16, fp32 | model_operator |
-| `deepseek-v4-moe-fp8` | moe | fp8-e4m3, bf16, fp32 | npu_design_variant |
+| `deepseek-v4-moe-fp8` | moe | fp8-e4m3, fp8-e4m3, bf16, fp32 | npu_design_variant |
 | `deepseek-v4-moe-mxfp4-fp8` | moe | fp8-e4m3, mxfp4, bf16, fp32 | model_operator |
-| `deepseek-v4-moe-nvfp4` | moe | nvfp4, bf16, fp32 | npu_design_variant |
+| `deepseek-v4-moe-nvfp4` | moe | nvfp4, nvfp4, bf16, fp32 | npu_design_variant |
 | `deepseek-v4-router-hash-top6-fp32` | routing | fp32, int32 | model_operator |
 | `deepseek-v4-router-sqrtsoftplus-top6-fp32` | routing | fp32, int32 | model_operator |
 | `deepseek-v4-sparse-mqa-bf16` | sparse_attention | bf16, fp32 | model_operator |
 | `deepseek-v4-sparse-mqa-fp8-ue8m0-kv` | sparse_attention | bf16, fp32, fp8-e4m3, ue8m0 | model_operator |
 | `deepseek-v4-swiglu-clamp-bf16` | swiglu | bf16, fp32 | model_operator |
-| `linear-fp8-e5m2-w8a8-tails` | linear | fp8-e5m2, fp32 | npu_design_variant |
-| `linear-int8-w8a8-tails` | linear | int8, fp32 | npu_design_variant |
+| `linear-fp8-e5m2-w8a8-tails` | linear | fp8-e5m2, fp8-e5m2, fp32 | npu_design_variant |
+| `linear-int8-w8a8-tails` | linear | int8, int8, fp32 | npu_design_variant |
 | `linear-mxfp4-fp8-w4a8-tails` | linear | fp8-e4m3, mxfp4, fp32 | npu_design_variant |
-| `linear-mxfp4-w4a4-tails` | linear | mxfp4, fp32 | npu_design_variant |
-| `linear-nvfp4-w4a4-tails` | linear | nvfp4, fp32 | npu_design_variant |
+| `linear-mxfp4-w4a4-tails` | linear | mxfp4, mxfp4, fp32 | npu_design_variant |
+| `linear-nvfp4-w4a4-tails` | linear | nvfp4, nvfp4, fp32 | npu_design_variant |
 | `paged-kv-cache-append-gather-bf16` | cache_io | bf16, fp32 | model_operator |
 | `quant-fp8-e4m3-roundtrip-boundaries` | quant_primitive | fp8-e4m3, fp32 | npu_design_variant |
 | `quant-fp8-e5m2-roundtrip-boundaries` | quant_primitive | fp8-e5m2, fp32 | npu_design_variant |
@@ -277,12 +286,94 @@ RoPE cache，fixture 使用上游 kernel test 的 cache builder；完整模型 Y
 | `quant-mxfp4-roundtrip-boundaries` | quant_primitive | mxfp4, fp32 | npu_design_variant |
 | `quant-mxfp8-roundtrip-boundaries` | quant_primitive | mxfp8, fp32 | npu_design_variant |
 | `quant-nvfp4-roundtrip-boundaries` | quant_primitive | nvfp4, fp32 | npu_design_variant |
+| `qwen3.5-27b-dense-decode-m1-ffn-bf16` | dense_ffn | bf16, fp32 | model_operator |
+| `qwen3.5-27b-dense-decode-m1-ffn-fp8-e4m3` | dense_ffn | fp8-e4m3, bf16, fp32 | deployment_precision |
+| `qwen3.5-27b-dense-decode-m1-ffn-mxfp4-fp8-w4a8` | dense_ffn | fp8-e4m3, mxfp4, bf16, fp32, ue8m0 | npu_design_variant |
+| `qwen3.5-27b-dense-decode-m1-ffn-nvfp4-w4a4` | dense_ffn | nvfp4, bf16, fp32 | npu_design_variant |
+| `qwen3.5-27b-dense-decode-m1-gate-up-bf16` | linear | bf16, fp32 | model_operator |
+| `qwen3.5-27b-dense-decode-m1-gate-up-fp8-e4m3` | linear | fp8-e4m3, bf16, fp32 | deployment_precision |
+| `qwen3.5-27b-dense-decode-m1-gate-up-mxfp4-fp8-w4a8` | linear | fp8-e4m3, mxfp4, bf16, fp32, ue8m0 | npu_design_variant |
+| `qwen3.5-27b-dense-decode-m1-gate-up-nvfp4-w4a4` | linear | nvfp4, bf16, fp32 | npu_design_variant |
+| `qwen3.5-27b-dense-decode-m16-down-bf16` | linear | bf16, fp32 | model_operator |
+| `qwen3.5-27b-dense-decode-m16-down-fp8-e4m3` | linear | fp8-e4m3, bf16, fp32 | deployment_precision |
+| `qwen3.5-27b-dense-decode-m16-down-mxfp4-fp8-w4a8` | linear | fp8-e4m3, mxfp4, bf16, fp32, ue8m0 | npu_design_variant |
+| `qwen3.5-27b-dense-decode-m16-down-nvfp4-w4a4` | linear | nvfp4, bf16, fp32 | npu_design_variant |
+| `qwen3.5-27b-dense-prefill-m128-down-bf16` | linear | bf16, fp32 | model_operator |
+| `qwen3.5-27b-dense-prefill-m128-down-fp8-e4m3` | linear | fp8-e4m3, bf16, fp32 | deployment_precision |
+| `qwen3.5-27b-dense-prefill-m128-down-mxfp4-fp8-w4a8` | linear | fp8-e4m3, mxfp4, bf16, fp32, ue8m0 | npu_design_variant |
+| `qwen3.5-27b-dense-prefill-m128-down-nvfp4-w4a4` | linear | nvfp4, bf16, fp32 | npu_design_variant |
+| `qwen3.5-27b-dense-prefill-m128-ffn-bf16` | dense_ffn | bf16, fp32 | model_operator |
+| `qwen3.5-27b-dense-prefill-m128-ffn-fp8-e4m3` | dense_ffn | fp8-e4m3, bf16, fp32 | deployment_precision |
+| `qwen3.5-27b-dense-prefill-m128-ffn-mxfp4-fp8-w4a8` | dense_ffn | fp8-e4m3, mxfp4, bf16, fp32, ue8m0 | npu_design_variant |
+| `qwen3.5-27b-dense-prefill-m128-ffn-nvfp4-w4a4` | dense_ffn | nvfp4, bf16, fp32 | npu_design_variant |
+| `qwen3.5-27b-dense-prefill-m2048-gate-up-bf16` | linear | bf16, fp32 | model_operator |
+| `qwen3.5-27b-dense-prefill-m2048-gate-up-fp8-e4m3` | linear | fp8-e4m3, bf16, fp32 | deployment_precision |
+| `qwen3.5-27b-dense-prefill-m2048-gate-up-mxfp4-fp8-w4a8` | linear | fp8-e4m3, mxfp4, bf16, fp32, ue8m0 | npu_design_variant |
+| `qwen3.5-27b-dense-prefill-m2048-gate-up-nvfp4-w4a4` | linear | nvfp4, bf16, fp32 | npu_design_variant |
 | `qwen3.5-35b-a3b-decode-lm-head-fp8` | linear | fp8-e4m3, bf16, fp32 | npu_design_variant |
 | `qwen3.5-35b-a3b-decode-o-proj-fp8` | linear | fp8-e4m3, bf16, fp32 | npu_design_variant |
 | `qwen3.5-35b-a3b-decode-qkv-gate-fp8-e4m3` | linear | fp8-e4m3, bf16, fp32 | deployment_precision |
 | `qwen3.5-35b-a3b-prefill-qkv-gate-fp8-e4m3` | linear | fp8-e4m3, bf16, fp32 | deployment_precision |
 | `qwen3.5-35b-a3b-prefill-qkv-gate-mxfp4` | linear | mxfp4, bf16, fp32 | npu_design_variant |
 | `qwen3.5-35b-a3b-prefill-qkv-gate-nvfp4` | linear | nvfp4, bf16, fp32 | npu_design_variant |
+| `qwen3.5-4b-dense-decode-m1-ffn-bf16` | dense_ffn | bf16, fp32 | model_operator |
+| `qwen3.5-4b-dense-decode-m1-ffn-fp8-e4m3` | dense_ffn | fp8-e4m3, bf16, fp32 | npu_design_variant |
+| `qwen3.5-4b-dense-decode-m1-ffn-mxfp4-fp8-w4a8` | dense_ffn | fp8-e4m3, mxfp4, bf16, fp32, ue8m0 | npu_design_variant |
+| `qwen3.5-4b-dense-decode-m1-ffn-nvfp4-w4a4` | dense_ffn | nvfp4, bf16, fp32 | npu_design_variant |
+| `qwen3.5-4b-dense-decode-m1-gate-up-bf16` | linear | bf16, fp32 | model_operator |
+| `qwen3.5-4b-dense-decode-m1-gate-up-fp8-e4m3` | linear | fp8-e4m3, bf16, fp32 | npu_design_variant |
+| `qwen3.5-4b-dense-decode-m1-gate-up-mxfp4-fp8-w4a8` | linear | fp8-e4m3, mxfp4, bf16, fp32, ue8m0 | npu_design_variant |
+| `qwen3.5-4b-dense-decode-m1-gate-up-nvfp4-w4a4` | linear | nvfp4, bf16, fp32 | npu_design_variant |
+| `qwen3.5-4b-dense-decode-m16-down-bf16` | linear | bf16, fp32 | model_operator |
+| `qwen3.5-4b-dense-decode-m16-down-fp8-e4m3` | linear | fp8-e4m3, bf16, fp32 | npu_design_variant |
+| `qwen3.5-4b-dense-decode-m16-down-mxfp4-fp8-w4a8` | linear | fp8-e4m3, mxfp4, bf16, fp32, ue8m0 | npu_design_variant |
+| `qwen3.5-4b-dense-decode-m16-down-nvfp4-w4a4` | linear | nvfp4, bf16, fp32 | npu_design_variant |
+| `qwen3.5-4b-dense-prefill-m128-down-bf16` | linear | bf16, fp32 | model_operator |
+| `qwen3.5-4b-dense-prefill-m128-down-fp8-e4m3` | linear | fp8-e4m3, bf16, fp32 | npu_design_variant |
+| `qwen3.5-4b-dense-prefill-m128-down-mxfp4-fp8-w4a8` | linear | fp8-e4m3, mxfp4, bf16, fp32, ue8m0 | npu_design_variant |
+| `qwen3.5-4b-dense-prefill-m128-down-nvfp4-w4a4` | linear | nvfp4, bf16, fp32 | npu_design_variant |
+| `qwen3.5-4b-dense-prefill-m128-ffn-bf16` | dense_ffn | bf16, fp32 | model_operator |
+| `qwen3.5-4b-dense-prefill-m128-ffn-fp8-e4m3` | dense_ffn | fp8-e4m3, bf16, fp32 | npu_design_variant |
+| `qwen3.5-4b-dense-prefill-m128-ffn-mxfp4-fp8-w4a8` | dense_ffn | fp8-e4m3, mxfp4, bf16, fp32, ue8m0 | npu_design_variant |
+| `qwen3.5-4b-dense-prefill-m128-ffn-nvfp4-w4a4` | dense_ffn | nvfp4, bf16, fp32 | npu_design_variant |
+| `qwen3.5-4b-dense-prefill-m2048-gate-up-bf16` | linear | bf16, fp32 | model_operator |
+| `qwen3.5-4b-dense-prefill-m2048-gate-up-fp8-e4m3` | linear | fp8-e4m3, bf16, fp32 | npu_design_variant |
+| `qwen3.5-4b-dense-prefill-m2048-gate-up-mxfp4-fp8-w4a8` | linear | fp8-e4m3, mxfp4, bf16, fp32, ue8m0 | npu_design_variant |
+| `qwen3.5-4b-dense-prefill-m2048-gate-up-nvfp4-w4a4` | linear | nvfp4, bf16, fp32 | npu_design_variant |
+| `qwen3.5-9b-dense-decode-m1-down-fp32` | linear | fp32 | npu_design_variant |
+| `qwen3.5-9b-dense-decode-m1-down-fp8-e5m2` | linear | fp8-e5m2, bf16, fp32 | npu_design_variant |
+| `qwen3.5-9b-dense-decode-m1-down-int8-w8a8` | linear | int8, bf16, fp32 | npu_design_variant |
+| `qwen3.5-9b-dense-decode-m1-down-mxfp4-w4a4` | linear | mxfp4, bf16, fp32, ue8m0 | npu_design_variant |
+| `qwen3.5-9b-dense-decode-m1-down-mxfp8-w8a8` | linear | mxfp8, bf16, fp32, ue8m0 | npu_design_variant |
+| `qwen3.5-9b-dense-decode-m1-ffn-bf16` | dense_ffn | bf16, fp32 | model_operator |
+| `qwen3.5-9b-dense-decode-m1-ffn-fp8-e4m3` | dense_ffn | fp8-e4m3, bf16, fp32 | npu_design_variant |
+| `qwen3.5-9b-dense-decode-m1-ffn-mxfp4-fp8-w4a8` | dense_ffn | fp8-e4m3, mxfp4, bf16, fp32, ue8m0 | npu_design_variant |
+| `qwen3.5-9b-dense-decode-m1-ffn-nvfp4-w4a4` | dense_ffn | nvfp4, bf16, fp32 | npu_design_variant |
+| `qwen3.5-9b-dense-decode-m1-gate-up-bf16` | linear | bf16, fp32 | model_operator |
+| `qwen3.5-9b-dense-decode-m1-gate-up-fp32` | linear | fp32 | npu_design_variant |
+| `qwen3.5-9b-dense-decode-m1-gate-up-fp8-e4m3` | linear | fp8-e4m3, bf16, fp32 | npu_design_variant |
+| `qwen3.5-9b-dense-decode-m1-gate-up-fp8-e5m2` | linear | fp8-e5m2, bf16, fp32 | npu_design_variant |
+| `qwen3.5-9b-dense-decode-m1-gate-up-int8-w8a8` | linear | int8, bf16, fp32 | npu_design_variant |
+| `qwen3.5-9b-dense-decode-m1-gate-up-mxfp4-fp8-w4a8` | linear | fp8-e4m3, mxfp4, bf16, fp32, ue8m0 | npu_design_variant |
+| `qwen3.5-9b-dense-decode-m1-gate-up-mxfp4-w4a4` | linear | mxfp4, bf16, fp32, ue8m0 | npu_design_variant |
+| `qwen3.5-9b-dense-decode-m1-gate-up-mxfp8-w8a8` | linear | mxfp8, bf16, fp32, ue8m0 | npu_design_variant |
+| `qwen3.5-9b-dense-decode-m1-gate-up-nvfp4-w4a4` | linear | nvfp4, bf16, fp32 | npu_design_variant |
+| `qwen3.5-9b-dense-decode-m16-down-bf16` | linear | bf16, fp32 | model_operator |
+| `qwen3.5-9b-dense-decode-m16-down-fp8-e4m3` | linear | fp8-e4m3, bf16, fp32 | npu_design_variant |
+| `qwen3.5-9b-dense-decode-m16-down-mxfp4-fp8-w4a8` | linear | fp8-e4m3, mxfp4, bf16, fp32, ue8m0 | npu_design_variant |
+| `qwen3.5-9b-dense-decode-m16-down-nvfp4-w4a4` | linear | nvfp4, bf16, fp32 | npu_design_variant |
+| `qwen3.5-9b-dense-prefill-m128-down-bf16` | linear | bf16, fp32 | model_operator |
+| `qwen3.5-9b-dense-prefill-m128-down-fp8-e4m3` | linear | fp8-e4m3, bf16, fp32 | npu_design_variant |
+| `qwen3.5-9b-dense-prefill-m128-down-mxfp4-fp8-w4a8` | linear | fp8-e4m3, mxfp4, bf16, fp32, ue8m0 | npu_design_variant |
+| `qwen3.5-9b-dense-prefill-m128-down-nvfp4-w4a4` | linear | nvfp4, bf16, fp32 | npu_design_variant |
+| `qwen3.5-9b-dense-prefill-m128-ffn-bf16` | dense_ffn | bf16, fp32 | model_operator |
+| `qwen3.5-9b-dense-prefill-m128-ffn-fp8-e4m3` | dense_ffn | fp8-e4m3, bf16, fp32 | npu_design_variant |
+| `qwen3.5-9b-dense-prefill-m128-ffn-mxfp4-fp8-w4a8` | dense_ffn | fp8-e4m3, mxfp4, bf16, fp32, ue8m0 | npu_design_variant |
+| `qwen3.5-9b-dense-prefill-m128-ffn-nvfp4-w4a4` | dense_ffn | nvfp4, bf16, fp32 | npu_design_variant |
+| `qwen3.5-9b-dense-prefill-m2048-gate-up-bf16` | linear | bf16, fp32 | model_operator |
+| `qwen3.5-9b-dense-prefill-m2048-gate-up-fp8-e4m3` | linear | fp8-e4m3, bf16, fp32 | npu_design_variant |
+| `qwen3.5-9b-dense-prefill-m2048-gate-up-mxfp4-fp8-w4a8` | linear | fp8-e4m3, mxfp4, bf16, fp32, ue8m0 | npu_design_variant |
+| `qwen3.5-9b-dense-prefill-m2048-gate-up-nvfp4-w4a4` | linear | nvfp4, bf16, fp32 | npu_design_variant |
 | `qwen3.5-causal-conv1d-decode-bf16` | convolution | bf16, fp32 | model_operator |
 | `qwen3.5-causal-conv1d-prefill-bf16` | convolution | bf16, fp32 | model_operator |
 | `qwen3.5-gated-attn-chunked-prefill-bf16` | paged_attention | bf16, fp32 | model_operator |
@@ -294,9 +385,9 @@ RoPE cache，fixture 使用上游 kernel test 的 cache builder；完整模型 Y
 | `qwen3.5-gdn-decode-bf16-state-fp32` | gdn | bf16, fp32 | model_operator |
 | `qwen3.5-gdn-prefill-bf16-state-fp32` | gdn | bf16, fp32 | model_operator |
 | `qwen3.5-gdn-prefill-fp8-input-state-fp32` | gdn | bf16, fp32, fp8-e4m3 | npu_design_variant |
-| `qwen3.5-moe-bf16` | moe | bf16, fp32 | model_operator |
-| `qwen3.5-moe-fp8` | moe | fp8-e4m3, bf16, fp32 | npu_design_variant |
-| `qwen3.5-moe-nvfp4` | moe | nvfp4, bf16, fp32 | npu_design_variant |
+| `qwen3.5-moe-bf16` | moe | bf16, bf16, bf16, fp32 | model_operator |
+| `qwen3.5-moe-fp8` | moe | fp8-e4m3, fp8-e4m3, bf16, fp32 | npu_design_variant |
+| `qwen3.5-moe-nvfp4` | moe | nvfp4, nvfp4, bf16, fp32 | npu_design_variant |
 | `qwen3.5-mrope-interleaved-bf16` | mrope | bf16, fp32 | model_operator |
 | `qwen3.5-rmsnorm-bf16` | normalization | bf16, fp32 | model_operator |
 | `qwen3.5-router-softmax-top8-fp32` | routing | fp32, int32 | model_operator |

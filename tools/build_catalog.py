@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 COMMIT = "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d"
 REFS = {
     "linear": ["native_w8a8_block_matmul"],
+    "dense_ffn": ["silu_and_mul", "native_w8a8_block_matmul"],
     "moe": ["torch_topk", "_torch_topk_softplus_sqrt", "silu_clamp", "native_w8a8_block_matmul"],
     "routing": ["torch_topk", "_torch_topk_softplus_sqrt"],
     "gdn": ["ref_gated_delta_rule", "ref_l2norm", "ref_gdn_gating"],
@@ -28,6 +29,7 @@ REFS = {
 }
 ADAPTATIONS = {
     "linear": "Synthetic model-dimensional matrices; vLLM ascending-K block-scaled GEMM; packed scale adapters.",
+    "dense_ffn": "Dense Qwen3.5 TP=1 MLP topology mined by executing the pinned vLLM class on meta tensors; extracted native SiluAndMul; local synthetic fixture, BF16 GEMM boundaries, explicit second activation quantization; no bias, routing, shared expert or residual. Unfused native activation rounding, not a fused-kernel bit oracle.",
     "moe": "vLLM routing and clamped activation; local expert gather/scatter fixture; three GEMMs, second activation requantization, explicit shared expert; excludes decoder residual.",
     "routing": "Call extracted vLLM routing function with synthetic logits; no group-router approximation.",
     "gdn": "Call extracted recurrent reference; BF16 Q/K/V, FP32 persistent state; kernel tuning/chunk implementation excluded.",
@@ -60,14 +62,14 @@ def catalog():
     result = []
 
     def add(name, op, default, small, *, family="generic", stage="primitive", precision=None,
-            variant="model_operator", **extra):
+            variant="model_operator", model_key=None, **extra):
         functions = list(REFS[op])
         fmts = str(extra.get("quantization", {})) + str(extra.get("format", ""))
         if "nvfp4" in fmts:
             functions += ["ref_nvfp4_quant", "cast_to_fp4", "break_fp4_bytes"]
         if "mxfp4" in fmts:
             functions += ["cast_to_fp4", "break_fp4_bytes"]
-        key = "qwen3.5-35b-a3b" if family == "qwen3.5" else "deepseek-v4-flash" if family == "deepseek-v4" else None
+        key = model_key or ("qwen3.5-35b-a3b" if family == "qwen3.5" else "deepseek-v4-flash" if family == "deepseek-v4" else None)
         refs = {f: sources["functions"][f]["url"] for f in dict.fromkeys(functions)}
         item = dict(schema_version=2, name=name, seed=2000 + len(result), operator=op,
                     model_family=family, stage=stage, precision=precision or ["bf16", "fp32"],
@@ -167,6 +169,61 @@ def catalog():
         add(f"quant-{fmt}-roundtrip-boundaries", "quant_primitive", dict(rows=128, cols=4096),
             dict(rows=7, cols=131), precision=[fmt, "fp32"], format=fmt,
             group=16 if fmt == "nvfp4" else 32, variant="npu_design_variant")
+
+    # Append to preserve the original cases' seeds. N/K come from actual model
+    # construction + meta forward, M from pinned vLLM benchmark scenarios.
+    workloads = json.loads((ROOT / "upstream/workloads/dense_ffn.json").read_text())
+    specs = [("bf16", quant("bf16")), ("fp8-e4m3", qf8),
+             ("mxfp4-fp8-w4a8", dmx), ("nvfp4-w4a4", quant("nvfp4"))]
+    reduced = {"qwen3.5-4b": (160, 288), "qwen3.5-9b": (256, 384),
+               "qwen3.5-27b": (320, 544)}
+
+    def add_dense(key, label, spec, role, stage, m):
+        model = workloads["models"][key]
+        h, inter = model["hidden"], model["intermediate"]
+        hs, ins = reduced[key]
+        ms = 1 if m == 1 else 7
+        if role == "ffn":
+            op = "dense_ffn"
+            default = dict(tokens=m, hidden=h, intermediate=inter)
+            small = dict(tokens=ms, hidden=hs, intermediate=ins)
+        else:
+            op = "linear"
+            record = model["runs"][str(m)]["gemms"][0 if role == "gate-up" else 1]
+            default = {axis: record[axis] for axis in ("m", "k", "n")}
+            small = dict(m=ms, k=hs if role == "gate-up" else ins,
+                         n=2 * ins if role == "gate-up" else hs)
+        deployment_fp8 = key == "qwen3.5-27b" and label == "fp8-e4m3"
+        variant = "model_operator" if label == "bf16" else "deployment_precision" if deployment_fp8 else "npu_design_variant"
+        extra = {"precision_model_config": locks["qwen3.5-27b-fp8"]} if deployment_fp8 else {}
+        precision = list(dict.fromkeys([spec["activation"], spec["weight"],
+                                        *([] if label == "fp32" else ["bf16"]), "fp32"]))
+        if spec["scale_mode"] == "ue8m0":
+            precision.append("ue8m0")
+        add(f"{key}-dense-{stage}-m{m}-{role}-{label}", op, default, small,
+            family="qwen3.5", model_key=key, stage=stage, precision=precision,
+            variant=variant, quantization=spec,
+            input_dtype="fp32" if label == "fp32" else "bf16",
+            workload=dict(model_key=key, role=role, tensor_parallel_size=1,
+                          evidence="upstream/workloads/dense_ffn.json", evidence_kind=workloads["evidence_kind"],
+                          m=m, m_origin=workloads["sources"]["benchmark_m"]["url"],
+                          m_scenario=workloads["m_semantics"][str(m)],
+                          layer="model.layers.*.mlp", repeated_layers=model["layers"],
+                          topology_source=workloads["sources"]["dense_mlp"]["url"]), **extra)
+
+    for key in workloads["models"]:
+        for label, spec in specs:
+            for role, stage, m in (("gate-up", "decode", 1), ("gate-up", "prefill", 2048),
+                                   ("down", "decode", 16), ("down", "prefill", 128),
+                                   ("ffn", "decode", 1), ("ffn", "prefill", 128)):
+                add_dense(key, label, spec, role, stage, m)
+    # Additional precision axes use one real dense model rather than artificial
+    # square matrices. All are explicitly design variants, including FP32.
+    for label, spec in (("fp32", quant("fp32")), ("fp8-e5m2", quant("fp8-e5m2")),
+                        ("int8-w8a8", quant("int8")), ("mxfp8-w8a8", quant("mxfp8", ue=True)),
+                        ("mxfp4-w4a4", quant("mxfp4", ue=True))):
+        for role in ("gate-up", "down"):
+            add_dense("qwen3.5-9b", label, spec, role, "decode", 1)
     return result
 
 

@@ -381,6 +381,19 @@
       "executable_excerpt_sha256": "406f46c069b251a05391684b5c574deb192d6bbe6c54ec0a266349da62541888",
       "adaptation": "dedent method; rename exported function; omit decorator"
     },
+    "silu_and_mul": {
+      "path": "vllm/model_executor/layers/activation.py",
+      "symbol": "SiluAndMul.forward_native",
+      "lines": [
+        141,
+        144
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/activation.py#L141-L144",
+      "source_file_sha256": "ad0c12977ac901c38bffd94b0068236a639647e5f65e9c1b78d97e30d27d590a",
+      "original_excerpt_sha256": "f37c4490352427962ed846474edf8394fa4cc0411b0802dfde30d5428680c3f8",
+      "executable_excerpt_sha256": "d064209f59acaa7b78feeb497ff5a10966af7ee793c37078851d763eb9e5675e",
+      "adaptation": "dedent method; rename exported function; omit decorator"
+    },
     "silu_clamp": {
       "path": "vllm/model_executor/layers/activation.py",
       "symbol": "SiluAndMulWithClamp.forward_native",

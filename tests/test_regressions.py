@@ -38,7 +38,7 @@ class NumericalRegressions(unittest.TestCase):
             fn = functions[name]
             actual = '\n'.join(src.splitlines()[fn.lineno - 1:fn.end_lineno]) + '\n'
             self.assertEqual(hashlib.sha256(actual.encode()).hexdigest(), record['executable_excerpt_sha256'])
-        self.assertEqual(len(info['functions']), 30)
+        self.assertEqual(len(info['functions']), 31)
 
     def test_model_config_hashes_and_dimensions(self):
         locks = json.loads((ROOT / 'upstream/models/LOCK.json').read_text())
@@ -53,7 +53,7 @@ class NumericalRegressions(unittest.TestCase):
         self.assertEqual(ds['expert_dtype'], 'fp4')
 
     def test_active_catalog_precision_and_manifest(self):
-        self.assertEqual(len(self.cases), 50)
+        self.assertEqual(len(self.cases), 132)
         self.assertEqual(sorted(self.cases.values(), key=lambda x: x['name']), json.loads((ROOT / 'manifest.json').read_text()))
         for case in self.cases.values():
             self.assertFalse(any(p in ('fp16', 'float16', 'half') for p in case['precision']))

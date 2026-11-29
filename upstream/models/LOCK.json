@@ -10,5 +10,29 @@
     "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
     "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/raw/60d8d70770c6776ff598c94bb586a859a38244f1/config.json",
     "sha256": "b628e63398a645abc711d92207f8737dd8140f7a4ef1e0a5b3616019e0ddd818"
+  },
+  "qwen3.5-4b": {
+    "model": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "url": "https://huggingface.co/Qwen/Qwen3.5-4B/raw/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/config.json",
+    "sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670"
+  },
+  "qwen3.5-9b": {
+    "model": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "url": "https://huggingface.co/Qwen/Qwen3.5-9B/raw/c202236235762e1c871ad0ccb60c8ee5ba337b9a/config.json",
+    "sha256": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05"
+  },
+  "qwen3.5-27b": {
+    "model": "Qwen/Qwen3.5-27B",
+    "revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+    "url": "https://huggingface.co/Qwen/Qwen3.5-27B/raw/81a287ca484a5e71148f5beb7f367bb5286d70f9/config.json",
+    "sha256": "f8d190c5b89c1521220f935d2567a587d6e291ed69066a45a106560b05a2174c"
+  },
+  "qwen3.5-27b-fp8": {
+    "model": "Qwen/Qwen3.5-27B-FP8",
+    "revision": "97f5941bf617e31c5e237364a8602ce3f03a551a",
+    "url": "https://huggingface.co/Qwen/Qwen3.5-27B-FP8/raw/97f5941bf617e31c5e237364a8602ce3f03a551a/config.json",
+    "sha256": "53f7e06eebbfe64e70eb0b0979f3da31de9aff6870594e9cf731ba3961501adc"
   }
 }

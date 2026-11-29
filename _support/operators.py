@@ -28,8 +28,9 @@ def mm(x, w, spec):
 
 
 def linear(case, sh):
-    x = rand(sh["m"], sh["k"])
-    w = rand(sh["n"], sh["k"], scale=sh["k"] ** -0.5)
+    dtype = torch.float32 if case.get("input_dtype") == "fp32" else torch.bfloat16
+    x = rand(sh["m"], sh["k"], dtype=dtype)
+    w = rand(sh["n"], sh["k"], scale=sh["k"] ** -0.5, dtype=dtype)
     y, storage = mm(x, w, case["quantization"])
     inputs, outputs = {"x": x, "weight": w}, {"y": y}
     add_storage(inputs, "quant.", storage)
@@ -39,6 +40,29 @@ def linear(case, sh):
         q, gate = qg.reshape(sh["m"], hq, 2 * d).chunk(2, -1)
         outputs.update(q=q, gate=gate, k=k.reshape(sh["m"], hk, d), v=v.reshape(sh["m"], hk, d))
     return inputs, outputs, {}
+
+
+def dense_ffn(case, sh):
+    """Qwen3.5 dense MLP: fused gate/up -> native SiLU*up -> down.
+
+    TP=1, bias=False. Model topology is mined from Qwen3MoeMLP (the class
+    reused by the dense decoder, despite its name). BF16 boundaries follow
+    the unfused native activation path; this is not a fused-kernel bit oracle.
+    Both GEMMs quantize their own activation and export physical storage.
+    """
+    m, h, inter = (sh[k] for k in ("tokens", "hidden", "intermediate"))
+    x = rand(m, h)
+    wgu = rand(2 * inter, h, scale=h ** -.5)
+    wd = rand(h, inter, scale=inter ** -.5)
+    inputs = {"x": x, "gate_up_weight": wgu, "down_weight": wd}
+    gate_up, q1 = mm(x, wgu, case["quantization"])
+    gate_up = gate_up.to(torch.bfloat16)
+    activated = V.silu_and_mul(gate_up)
+    y, q2 = mm(activated, wd, case["quantization"])
+    add_storage(inputs, "gate_up.quant.", q1)
+    add_storage(inputs, "down.quant.", q2)
+    return inputs, {"gate_up": gate_up, "activated": activated,
+                    "y": y.to(torch.bfloat16)}, {}
 
 
 def routing(case, sh):
@@ -367,7 +391,7 @@ def swiglu(case, sh):
 
 
 OPERATORS = {fn.__name__: fn for fn in (
-    linear, routing, moe, gdn, convolution, paged_attention, cache_io,
+    linear, dense_ffn, routing, moe, gdn, convolution, paged_attention, cache_io,
     sparse_attention, indexer, compressor, mhc, normalization, mrope,
     quant_primitive, swiglu)}
 

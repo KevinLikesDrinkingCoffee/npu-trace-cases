@@ -10,6 +10,7 @@ import html
 import json
 import sys
 import re
+from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -19,19 +20,19 @@ from _support.runtime import fingerprint, implementation_fingerprint
 DT = {"torch.bfloat16": "bf16", "torch.float32": "fp32", "torch.float8_e4m3fn": "f8e4m3", "torch.float8_e5m2": "f8e5m2", "torch.int64": "i64", "torch.int32": "i32", "torch.int8": "i8", "torch.uint8": "u8", "torch.bool": "bool"}
 VARIANT = {"model_operator": "模型算子", "deployment_precision": "部署精度", "npu_design_variant": "设计变体"}
 
-INTRO = '''面向 NPU 架构、编译器/算子开发和验证工程师。本文件说明当前 50 个算子/子图 case 的选择依据与输入输出契约，帮助选择验证负载、准备 DUT 数据接口和解释比较结果。依据是当前 manifest、实际 reference 实现和已保存的 small golden；不是整模型性能或任务精度报告。
+INTRO = '''面向 NPU 架构、编译器/算子开发和验证工程师。本文件说明当前 {total} 个算子/子图 case 的选择依据与输入输出契约，帮助选择验证负载、准备 DUT 数据接口和解释比较结果。依据是当前 manifest、实际 reference 实现和已保存的 small golden；不是整模型性能或任务精度报告。
 
-文档快照：2026-11-29；case schema=2；Qwen3.5 23 个、DeepSeek-V4 15 个、通用低精度/缓存 12 个。表中的 dtype 从 golden 的真实张量读取；default shape 来自 manifest，small shape 对照已保存张量核验。
+文档快照：2026-11-29；case schema=2；Qwen3.5 {qwen} 个、DeepSeek-V4 {deepseek} 个、通用低精度/缓存 {generic} 个。表中的 dtype 从 golden 的真实张量读取；default shape 来自 manifest，small shape 对照已保存张量核验。
 '''
 MOTIVATION = '''我们需要在 NPU 设计阶段，把模型中的真实计算模式转成可复现、可检查的数据与数学契约。case 要能帮助回答：矩阵单元需要支持哪些低精度表示和 scale 粒度，向量单元需要哪些非线性与归约，片上状态和分页缓存应如何读写，以及这些单元组合后能否得到一致结果。
 
-模型侧覆盖 Qwen3.5 的 gated attention、Gated DeltaNet、短卷积和 MoE，以及 DeepSeek-V4 的稀疏 MQA、压缩 KV、不同 router 和 mHC，使验证范围包含矩阵乘、递归状态、稀疏选择、归约及数据搬运。
+模型侧覆盖 Qwen3.5 的 gated attention、Gated DeltaNet、短卷积、MoE，以及 4B/9B/27B dense FFN 的独立 GEMM 和完整子图；另覆盖 DeepSeek-V4 的稀疏 MQA、压缩 KV、不同 router 和 mHC，使验证范围包含矩阵乘、递归状态、稀疏选择、归约及数据搬运。
 
 精度侧根据当前 NPU 方向排除 FP16，加入 NVFP4、MXFP4、FP8 E4M3FN/E5M2、MXFP8，并补充 INT8。保留 BF16 接口及 FP32 状态/累加，明确低精度存储与计算边界；实际打包字节、scale、舍入和尾块也是验证对象。
 
 参考实现优先采用固定版本的 vLLM native/emulation 与 kernel-test reference。沿用上游数学并记录本地适配，降低从零重写带来的语义漂移。确定性输入、完整输入输出包和失败即非零退出码，使这些 case 可以作为后续 NPU/RTL 对拍的起点。
 '''
-RULES = '''1. 架构来源可追溯：模型维度来自固定 revision 的 Qwen3.5-35B-A3B 和 DeepSeek-V4-Flash 配置；算子语义关联固定 vLLM commit。batch、序列长度和随机数据是人为选择的验证场景，没有标成真实 serving trace。
+RULES = '''1. 架构来源可追溯：模型维度来自固定 revision 的 Qwen3.5-35B-A3B、dense 4B/9B/27B 和 DeepSeek-V4-Flash 配置；算子语义关联固定 vLLM commit。dense FFN 通过上游 MLP 的 meta 执行提取实际层的 N/K；M 从上游 GEMM benchmark 取 1/16/128/2048。batch、序列长度和随机数据是选定验证场景，没有标成真实 serving trace。
 2. 按计算机制选择：覆盖 GEMM、MoE dispatch/组合、router、递归状态、因果卷积、attention、索引/压缩、归一化、位置编码、激活和缓存 I/O。相同数学仅在精度、规模、阶段或边界行为有区别时拆成独立 case。
 3. 精度必须有具体格式：区分 E2M1、E4M3FN、E5M2、UE8M0，以及 group/block/global scale；不能只写“FP4/FP8”。FP16 不入选；BF16 与 FP16 分开处理。
 4. 区分来源与扩展：模型算子表示对应的模型计算边界；部署精度表示该部署格式；设计变体用于探索 NPU 精度。后两者以及合成 BF16 基线不能被解释为官方 checkpoint 的全套实际部署。
@@ -61,6 +62,7 @@ NVFP4：G=16；packed:u8[R,Kp/2]、block_scale_e4m3:f8e4m3[R,J]、global_multipl
 
 GROUPS = [
  ("linear", "Linear / projection（13）", "M,K,N 分别为行数、输入维度、输出维度：x[M,K]、weight[N,K]、y[M,N]。QKV+gate 额外输出 q/gate[M,Hq,D]、k/v[M,Hkv,D]，N=(2Hq+2Hkv)D；按每个 Q head 分出 Q 与 gate。所有 y 和拆分输出均为 FP32。"),
+ ("dense_ffn", "Dense FFN", "M,H,I 分别为 token 数、hidden、intermediate：x[M,H]、gate_up_weight[2I,H]、down_weight[H,I]；输出 gate_up[M,2I]、activated[M,I]、y[M,H] 均为 BF16。TP=1，无 bias；gate_up 沿最后一维先 gate 后 up，调用上游 native SiLU(gate)×up；两段 GEMM 各自量化激活和权重。两段量化存储分别为 gate_up.quant.*、down.quant.*。"),
  ("moe", "MoE（6）", "T,H,I,E,J 为 token、hidden、intermediate、expert 数、top-k：x[T,H]；logits[T,E]；expert_gate_up[E,2I,H]；expert_down[E,H,I]；shared_gate_up[2I,H]；shared_down[H,I]；Qwen shared_expert_gate[1,H]；DeepSeek correction_bias[E]。weights/expert_ids[T,J]；routed/shared/y[T,H]。"),
  ("routing", "Router（3）", "T,E,J 为 token、expert 数、top-k：logits[T,E]；correction_bias[E]（DeepSeek）；weights/expert_ids[T,J]。Hash fixture 的 input_ids[T]、hash_table[64,J]；64 是合成查表行数，不是模型词表大小。Qwen expert_ids 为 i64，DeepSeek 为 i32。"),
  ("gdn", "Gated DeltaNet（3）", "B,T,Hk,Hv,Dk,Dv 为 batch、名义每序列长度和 head/dim。T=1 时每序列长为 1，否则 length_i=max(1,T−i%3)，U=sum(length_i)。query/key[1,U,Hk,Dk]；value/y[1,U,Hv,Dv]；a/b[U,Hv]；A_log/dt_bias[Hv]；initial_state/final_state[B,Hv,Dv,Dk]；cu_seqlens[B+1]。"),
@@ -79,6 +81,7 @@ GROUPS = [
 
 AXES = {
  "linear": [("M","m"),("K","k"),("N","n"),("Hq","q_heads"),("Hkv","kv_heads"),("D","head_dim")],
+ "dense_ffn": [("M","tokens"),("H","hidden"),("I","intermediate")],
  "moe": [("T","tokens"),("H","hidden"),("I","intermediate"),("E","experts"),("J","topk")],
  "routing": [("T","tokens"),("E","experts"),("J","topk")],
  "gdn": [("B","batch"),("T","tokens"),("Hk","key_heads"),("Hv","value_heads"),("Dk","key_dim"),("Dv","value_dim")],
@@ -98,6 +101,7 @@ AXES = {
 def quant_desc(q):
     a,w=q['activation'],q['weight']
     if a == w == 'bf16': return 'BF16×BF16；FP32 累加'
+    if a == w == 'fp32': return 'FP32×FP32；FP32 输入、输出与累加'
     suffix = f"A group={q['activation_group']}；" + (f"W block={q['weight_block']}×{q['weight_block']}" if q['weight_block'] else f"W group={q['weight_group']}")
     modes = '；scale=UE8M0' if q['scale_mode']=='ue8m0' else '；FP8/INT8 scale=FP32' if 'fp8' in a or a=='int8' else ''
     return f"A={a}，W={w}；{suffix}{modes}；FP32 累加"
@@ -105,12 +109,18 @@ def quant_desc(q):
 def description(c):
     op,n=c['operator'],c['name']; out=[]
     if op=='linear':
-        if c.get('projection')=='qkv_gate': out.append('Qwen '+c['stage']+' 的 QKV+output gate 联合投影；Q 与 gate 按 head 拆分。')
+        if 'workload' in c:
+            w=c['workload'];role='gate/up 合并投影，N=2I、K=H' if w['role']=='gate-up' else 'down 投影，N=H、K=I'
+            out.append(w['model_key']+' dense FFN '+role+'；TP=1；'+w['m_scenario']+'。N/K 由锁定 vLLM MLP meta 执行提取；M 为上游 benchmark 场景值。独立 GEMM 保留 FP32 输出，完整 FFN 另测 BF16 层间舍入。')
+        elif c.get('projection')=='qkv_gate': out.append('Qwen '+c['stage']+' 的 QKV+output gate 联合投影；Q 与 gate 按 head 拆分。')
         elif 'o-proj' in n: out.append('Decode attention 输出投影，4096→2048。')
         elif 'lm-head' in n: out.append('Decode hidden→词表 logits，2048→248320；不含 softmax/sampling。')
         elif 'q-lora' in n: out.append('Query 低秩下投影，4096→1024；不含相邻 norm。')
         elif 'q-up' in n: out.append('Query 上投影，1024→64×512；不含后续 norm/RoPE。')
         else: out.append('通用低精度 GEMM；default 的 M=127，small 的 K=131/N=37 覆盖非对齐尾块。')
+        out.append(quant_desc(c['quantization'])+'。')
+    elif op=='dense_ffn':
+        out.append(c['workload']['model_key']+' dense FFN：gate/up GEMM → BF16 → 上游 native SiLU×up → down 激活再量化 → down GEMM → BF16。无 router/shared expert/residual；保留 native BF16 SiLU 舍入，不保证 fused kernel 逐位一致。'+c['workload']['m_scenario']+'；TP=1。')
         out.append(quant_desc(c['quantization'])+'。')
     elif op=='moe':
         out.append('包含 routed/shared expert 的 gate/up/down、激活、第二次量化和加权合并；GEMM 之间有 BF16 舍入，不包含 decoder residual。')
@@ -146,7 +156,7 @@ def shape_text(c):
     return '\n'.join(rows)
 
 def storage_type(c):
-    if c['operator'] in ('linear','moe'):
+    if c['operator'] in ('linear','moe','dense_ffn'):
         q=c['quantization'];label='A='+q['activation']+', W='+q['weight']
         if c['operator']=='moe':
             s=c['shared_quantization'];label+='; shared A='+s['activation']+', W='+s['weight']
@@ -182,20 +192,24 @@ def main():
     def section(title,text):
         blocks.append(('h1',title))
         for p in text.strip().split('\n\n'):blocks.append(('p',p))
-    blocks.extend(('p',p) for p in INTRO.strip().split('\n\n'))
+    counts=Counter(c['model_family'] for c in cases)
+    intro=INTRO.format(total=len(cases),qwen=counts['qwen3.5'],deepseek=counts['deepseek-v4'],generic=counts['generic'])
+    blocks.extend(('p',p) for p in intro.strip().split('\n\n'))
     section('Motivation',MOTIVATION);section('选择规则',RULES)
     section('函数签名、dtype 与 shape 的阅读约定',CONVENTIONS)
     section('低精度存储结构',STORAGE)
-    section('Case list','共 50 行，按计算机制分组。每行包含 case name、函数签名（含 dtype）、shape、description。')
+    section('模型 GEMM 与 dense FFN 来源', '新增的 58 个 GEMM 和 24 个 dense FFN 来源于 Qwen3.5-4B/9B/27B 的真实层定义，包含 BF16、E4M3、NVFP4 W4A4、MXFP4/FP8 W4A8；9B 的独立 GEMM 额外覆盖 FP32、E5M2、INT8、MXFP8、MXFP4 W4A4。27B E4M3 对应官方 FP8 配置，其他非 BF16 格式按设计变体标记。shape 推导、来源、覆盖矩阵和运行方法见 docs/WORKLOADS.md；机器可读证据见 upstream/workloads/dense_ffn.json。')
+    section('Case list',f'共 {len(cases)} 行，按计算机制分组。每行包含 case name、函数签名（含 dtype）、shape、description。')
     allnames=[]
     for op,title,definition in GROUPS:
-        blocks.extend([('h2',title),('p',definition)])
         selected=[c for c in cases if c['operator']==op];allnames.extend(c['name'] for c in selected)
+        title=re.sub(r'（\d+）$', '', title)+f'（{len(selected)}）'
+        blocks.extend([('h2',title),('p',definition)])
         blocks.append(('table',[rows[c['name']] for c in selected]))
-    assert len(allnames)==50 and set(allnames)==set(rows)
-    section('来源、复现与验收边界', '''vLLM 固定 commit：3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d；30 个上游参考函数摘录。逐函数来源、哈希和适配见 upstream/SOURCES.json；模型配置 revision/哈希见 upstream/models/LOCK.json。函数体复用与本地组合的分界见各 CASE.source.adaptation。
+    assert len(allnames)==len(cases) and set(allnames)==set(rows)
+    section('来源、复现与验收边界', '''vLLM 固定 commit：3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d；31 个上游参考函数摘录。逐函数来源、哈希和适配见 upstream/SOURCES.json；模型配置 revision/哈希见 upstream/models/LOCK.json。函数体复用与本地组合的分界见各 CASE.source.adaptation。
 
-本库为可选 CPU/CUDA 的 PyTorch reference。原始 CPU 基线的已验证环境为 Python 3.13.5、PyTorch 2.8.0+cpu、NumPy 2.2.6，不需要模型权重、vLLM 安装或 GPU。当前已有 31 项回归通过，50 份 small golden 保存/回读通过，比较最大绝对差为 0。CPU 单文件重构与旧 golden 的输入/输出以零容差比较，50/50 通过。CUDA 路径使用 RTX 5060 Ti 与 PyTorch 2.10.0+cu128，全部 50 个 small case 已执行；结果见 reports/standalone-cuda-save.json 和 reports/standalone-cuda-compare.json。这里的 0 是同后端可复现性结果，不等于 CPU/CUDA 交叉一致性、优化 kernel 或整模型精度已验证；未执行全部 default shape。
+本库为可选 CPU/CUDA 的 PyTorch reference。CPU 验证环境为 Python 3.13.5、PyTorch 2.8.0+cpu、NumPy 2.2.6，不需要模型权重、vLLM 安装或 GPU。回归结果见 reports/regressions.txt；全部活动 case 的 small golden 保存/回读结果见 reports/small-save.json、reports/small-compare.json。CUDA 路径使用 RTX 5060 Ti 与 PyTorch 2.10.0+cu128，结果见 reports/standalone-cuda-save.json 和 reports/standalone-cuda-compare.json。这里的比较是同后端可复现性，不等于 CPU/CUDA 交叉一致性、优化 kernel 或整模型精度已验证；未执行全部 default shape。
 
 参考比较要求 case/实现指纹、shape、seed、输入字节一致；输出 key、shape、dtype 必须完整。FP4 打包字节、FP8 编码、整数/布尔严格相等；普通浮点使用每 case 的 atol=rtol=1e−5。这是参考回归容差，NPU 的累加顺序/舍入契约仍需单独确定。
 
@@ -222,7 +236,7 @@ def main():
     (docdir/'CASE_LIST.md').write_text('\n'.join(md))
     if args.xml:
         xml.extend(['<h1 seq="auto">可下载附件与上游版本</h1>',
-                    '<p>附件为本文本地 Markdown 版本，以及 50 个 case 展开的全部 small 输入输出字段、dtype 和 shape。</p>',
+                    f'<p>附件为本文本地 Markdown 版本，以及 {len(cases)} 个 case 展开的全部 small 输入输出字段、dtype 和 shape。</p>',
                     '<source path="@./docs/CASE_LIST.md" name="NPU_CASE_LIST.md"/>',
                     '<source path="@./docs/CASE_IO_SCHEMA.json" name="NPU_CASE_IO_SCHEMA.json"/>',
                     '<p><a href="https://github.com/vllm-project/vllm/tree/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d">固定版本 vLLM 源码</a></p>'])

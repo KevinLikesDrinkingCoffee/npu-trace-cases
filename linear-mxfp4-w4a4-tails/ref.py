@@ -67,8 +67,9 @@ CASE = {'schema_version': 2,
 # ---- Operator body: edit this implementation for this case ----
 
 def linear(case, sh):
-    x = rand(sh["m"], sh["k"])
-    w = rand(sh["n"], sh["k"], scale=sh["k"] ** -0.5)
+    dtype = torch.float32 if case.get("input_dtype") == "fp32" else torch.bfloat16
+    x = rand(sh["m"], sh["k"], dtype=dtype)
+    w = rand(sh["n"], sh["k"], scale=sh["k"] ** -0.5, dtype=dtype)
     y, storage = mm(x, w, case["quantization"])
     inputs, outputs = {"x": x, "weight": w}, {"y": y}
     add_storage(inputs, "quant.", storage)
@@ -450,6 +451,9 @@ def estimated_bytes(case, s):
     op = case["operator"]
     if op == "linear":
         return 40 * (s["m"] * s["k"] + s["n"] * s["k"] + s["m"] * s["n"])
+    if op == "dense_ffn":
+        return 40 * (3 * s["hidden"] * s["intermediate"] +
+                     s["tokens"] * (s["hidden"] + 3 * s["intermediate"]))
     if op == "moe":
         return 40 * (s["experts"] + 1) * 3 * s["hidden"] * s["intermediate"]
     if op == "paged_attention":

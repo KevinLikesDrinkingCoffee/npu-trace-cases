@@ -1,0 +1,46 @@
+{
+  "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+  "license": "Apache-2.0",
+  "excerpts": {
+    "dense_mlp": {
+      "path": "vllm/model_executor/models/qwen3_moe.py",
+      "symbol": "Qwen3MoeMLP",
+      "excerpt": "dense_mlp.py.txt",
+      "source_sha256": "dbe410c96a693f1d1d8af6f3b9136b6735d0741dc0cb493d226ffbdf714293cd",
+      "excerpt_sha256": "5dbf2ad181ed9f3e30794a03ec74ef2766ed17b678a400927598d332a1bc2086",
+      "line_start": 90,
+      "line_end": 137,
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/models/qwen3_moe.py#L90-L137"
+    },
+    "dense_decoder": {
+      "path": "vllm/model_executor/models/qwen3_5.py",
+      "symbol": "Qwen3_5DecoderLayer",
+      "excerpt": "dense_decoder.py.txt",
+      "source_sha256": "715bc3a0306f1679b2403f7c074dd804417c73911d78963e609c406c0c27ba02",
+      "excerpt_sha256": "be595c8584a81d4a080137412e4e5cf0a645e7df46b51e38e97768916734f24d",
+      "line_start": 126,
+      "line_end": 209,
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/models/qwen3_5.py#L126-L209"
+    },
+    "mlp_alias": {
+      "path": "vllm/model_executor/models/qwen3_5.py",
+      "symbol": "Qwen3NextMLP",
+      "excerpt": "mlp_alias.py.txt",
+      "source_sha256": "715bc3a0306f1679b2403f7c074dd804417c73911d78963e609c406c0c27ba02",
+      "excerpt_sha256": "b1c3eaee0da7f076a71f62b42b522dde4d5934a1965ac565b4b237da0c654a81",
+      "line_start": 61,
+      "line_end": 61,
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/models/qwen3_5.py#L61-L61"
+    },
+    "benchmark_m": {
+      "path": "benchmarks/kernels/benchmark_fp8_gemm.py",
+      "symbol": "x_vals",
+      "excerpt": "benchmark_m.py.txt",
+      "source_sha256": "a2f013c3c171899f27aa506a3f1b0b2e98b95be6f2a8ec95b3d5d7fd45cf703c",
+      "excerpt_sha256": "8a8618fceb432fef44b28e9830efae3b435bbc8526a9c467768e687dc78742e3",
+      "line_start": 92,
+      "line_end": 92,
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/benchmarks/kernels/benchmark_fp8_gemm.py#L92-L92"
+    }
+  }
+}

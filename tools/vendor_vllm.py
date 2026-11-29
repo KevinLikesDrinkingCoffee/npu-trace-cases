@@ -41,6 +41,7 @@ SPECS = {
     "vllm/model_executor/layers/layernorm.py": [
         ("RMSNormGated.forward_static", "rms_norm_gated")],
     "vllm/model_executor/layers/activation.py": [
+        ("SiluAndMul.forward_native", "silu_and_mul"),
         ("SiluAndMulWithClamp.forward_native", "silu_clamp")],
 }
 # These are inspected algorithm/model sources, not executable excerpts.
