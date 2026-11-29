@@ -1,0 +1,13 @@
+{
+  "python": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:50:00) [GCC 14.3.0]",
+  "torch": "2.10.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "compute_capability": [
+    12,
+    0
+  ],
+  "mode": "PyTorch eager CUDA reference; TF32 disabled; deterministic algorithms",
+  "scope": "small shapes; not optimized CUDA/Triton kernels",
+  "isolated_cuda_cli": "PASS: copied single GDN ref.py, CUDA output/state, golden readback"
+}

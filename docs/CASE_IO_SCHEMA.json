@@ -2,13 +2,15 @@
   {
     "case_name": "deepseek-v4-compressor-c128-fp8-ue8m0",
     "case_fingerprint": "35751e5d89d8d366f36bb0db987dcfe8c234795901c8641454f3e99f66355ea1",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "dab297f5d0075e747e8400231251464a4c5043a44c9b43698c0aee56f4874a3d",
     "profile": "small",
     "shape": {
       "compress_ratio": 128,
       "tokens": 3
     },
     "seed": 2037,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "state_cache": {
         "dtype": "torch.float32",
@@ -64,13 +66,15 @@
   {
     "case_name": "deepseek-v4-compressor-c4-fp8-ue8m0",
     "case_fingerprint": "befec9179308f715d7aea95ed5f4170ec550fa98fb28fe406ec1f2f03184a8e7",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "c7f80f5ee71fa59275b2464ef06015b89522b487e7b6bd57a3c00acf3c7501fe",
     "profile": "small",
     "shape": {
       "compress_ratio": 4,
       "tokens": 3
     },
     "seed": 2036,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "state_cache": {
         "dtype": "torch.float32",
@@ -126,7 +130,7 @@
   {
     "case_name": "deepseek-v4-flash-prefill-q-lora-fp8-ue8m0",
     "case_fingerprint": "87b9dde339c5fe251baa851eac027e6df3886e6f7a5ab5184788ef7f7f66ab95",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "5c8e2f0921711955cc71191000e8f61c3b3327f73557d5ff7e32d61373d386d7",
     "profile": "small",
     "shape": {
       "m": 7,
@@ -134,6 +138,8 @@
       "n": 256
     },
     "seed": 2006,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "x": {
         "dtype": "torch.bfloat16",
@@ -191,7 +197,7 @@
   {
     "case_name": "deepseek-v4-flash-prefill-q-up-fp8-ue8m0",
     "case_fingerprint": "ceb660561a58f9971e80c8176884d2c296e3dc5d46e9185a89736e6a891c6609",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "53f98b372c2ded21fc27a13ca674ee06e8927bb8635ef07fb59209fb5c52bd58",
     "profile": "small",
     "shape": {
       "m": 7,
@@ -199,6 +205,8 @@
       "n": 256
     },
     "seed": 2007,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "x": {
         "dtype": "torch.bfloat16",
@@ -256,7 +264,7 @@
   {
     "case_name": "deepseek-v4-indexer-fp8-topk",
     "case_fingerprint": "6dfa12d7292ea7b2a0b06fc0d99ee50518187f05743f57c6025d3f5484de12a9",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "c82778a090eae72d4cd107e373bb163117641f8876156ca6b792065d12bad170",
     "profile": "small",
     "shape": {
       "batch": 3,
@@ -266,6 +274,8 @@
       "topk": 8
     },
     "seed": 2035,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "query_fp8": {
         "dtype": "torch.float8_e4m3fn",
@@ -355,13 +365,15 @@
   {
     "case_name": "deepseek-v4-mhc-post-bf16",
     "case_fingerprint": "b73490f87bc5512ba20a5f69de2bdf9cf11543fe50d8a6296efb02e8d1dad351",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "2111e6ccb409449c67a70c72b1c98425f0d10a0b16533ea78f9f63a282523257",
     "profile": "small",
     "shape": {
       "tokens": 7,
       "hidden": 128
     },
     "seed": 2039,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "residual": {
         "dtype": "torch.bfloat16",
@@ -428,13 +440,15 @@
   {
     "case_name": "deepseek-v4-mhc-pre-bf16",
     "case_fingerprint": "58299d0678a9a91f4fb1257269187d6088b5bf877847e9e3fade74fc5ada97f1",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "097c087f685761b65a1b40bfbac81783b3b3ab05d9c0c76a81c16318499df915",
     "profile": "small",
     "shape": {
       "tokens": 7,
       "hidden": 128
     },
     "seed": 2038,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "residual": {
         "dtype": "torch.bfloat16",
@@ -493,7 +507,7 @@
   {
     "case_name": "deepseek-v4-moe-fp8",
     "case_fingerprint": "d3f3fe71216a6b25cf773c7009d8866510b4e99b40bc79521ae516fe2d68869c",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "bc4c6db649ec6e367b58551b8d660d5ed0d741c5f441e34f3159ca8035fe4915",
     "profile": "small",
     "shape": {
       "tokens": 9,
@@ -503,6 +517,8 @@
       "topk": 6
     },
     "seed": 2017,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "logits": {
         "dtype": "torch.float32",
@@ -1100,7 +1116,7 @@
   {
     "case_name": "deepseek-v4-moe-mxfp4-fp8",
     "case_fingerprint": "16fcd9366a2107f3b3142b9ed0f508fb21d5587c104860bc989cef7dd020a711",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "67f08e89c84e07e6498f59d404c65faf5a974bd830b2b1fd56674bda0e4a4768",
     "profile": "small",
     "shape": {
       "tokens": 9,
@@ -1110,6 +1126,8 @@
       "topk": 6
     },
     "seed": 2016,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "logits": {
         "dtype": "torch.float32",
@@ -1707,7 +1725,7 @@
   {
     "case_name": "deepseek-v4-moe-nvfp4",
     "case_fingerprint": "dadec1d6affd2be2b4e552ac3980ca081737605b1d2e933e94fb4cea0594ecff",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "5e30f5a116aeb7407b08296277f95f52aa50e16326cfd49dc386f170fb49ba9f",
     "profile": "small",
     "shape": {
       "tokens": 9,
@@ -1717,6 +1735,8 @@
       "topk": 6
     },
     "seed": 2018,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "logits": {
         "dtype": "torch.float32",
@@ -2442,7 +2462,7 @@
   {
     "case_name": "deepseek-v4-router-hash-top6-fp32",
     "case_fingerprint": "73b54f029feebf29d8194246bf0e04e7695972abd707827e040ca1a83012872a",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "1ddb18d8f4da8acd7b84c12571a8763df672b975654818ae4dd0e76c2230e1d8",
     "profile": "small",
     "shape": {
       "tokens": 13,
@@ -2450,6 +2470,8 @@
       "topk": 6
     },
     "seed": 2021,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "logits": {
         "dtype": "torch.float32",
@@ -2498,7 +2520,7 @@
   {
     "case_name": "deepseek-v4-router-sqrtsoftplus-top6-fp32",
     "case_fingerprint": "9bf651653a445bed1de620fe0d01259e2c81aba71de8524abb59131deaecfe25",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "fa22a8c4cd81eccc0f060d6a842f5e6b986ee75706b56f8fdc5b3b45ed915c45",
     "profile": "small",
     "shape": {
       "tokens": 13,
@@ -2506,6 +2528,8 @@
       "topk": 6
     },
     "seed": 2020,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "logits": {
         "dtype": "torch.float32",
@@ -2541,7 +2565,7 @@
   {
     "case_name": "deepseek-v4-sparse-mqa-bf16",
     "case_fingerprint": "0c649c4d518858e7139debcfd0c98d013dacf6c6c8bb481f92f303ac073bd23b",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "f86d4190f8e5077b4d202a70aa8ac09c969fb68d0bc70da2a9f43f299abe9a6a",
     "profile": "small",
     "shape": {
       "tokens": 5,
@@ -2551,6 +2575,8 @@
       "topk": 17
     },
     "seed": 2033,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "query": {
         "dtype": "torch.bfloat16",
@@ -2597,7 +2623,7 @@
   {
     "case_name": "deepseek-v4-sparse-mqa-fp8-ue8m0-kv",
     "case_fingerprint": "6ba593b55cb9e8147f904b34180556261e978d0ddcc4609eeb982ec97d459331",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "6ba521df0e3fa161c893e7948127e6b3c0c5ddf230bb9cd17a38a7410b91ce91",
     "profile": "small",
     "shape": {
       "tokens": 5,
@@ -2607,6 +2633,8 @@
       "topk": 17
     },
     "seed": 2034,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "query": {
         "dtype": "torch.bfloat16",
@@ -2667,13 +2695,15 @@
   {
     "case_name": "deepseek-v4-swiglu-clamp-bf16",
     "case_fingerprint": "6c73691615db52af99aaeaaf7ec3163cdf9e2e5edb0d8b3d2c6d7a2190e81e44",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "1adb3c8cc2bddd0325d2b1e2840b3d46205e20a7525d261a51d2da700e241464",
     "profile": "small",
     "shape": {
       "tokens": 7,
       "intermediate": 128
     },
     "seed": 2043,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "gate_up": {
         "dtype": "torch.bfloat16",
@@ -2696,7 +2726,7 @@
   {
     "case_name": "linear-fp8-e5m2-w8a8-tails",
     "case_fingerprint": "ed3a2fbecb7ee5e2810441124e3a6c9bab9553350ca60559db09dffcb5330803",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "e68dc786588c9c90f045fec1c14268c3a820e65d622d4212b393593ce225bddb",
     "profile": "small",
     "shape": {
       "m": 7,
@@ -2704,6 +2734,8 @@
       "n": 37
     },
     "seed": 2011,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "x": {
         "dtype": "torch.bfloat16",
@@ -2761,7 +2793,7 @@
   {
     "case_name": "linear-int8-w8a8-tails",
     "case_fingerprint": "6b9259894ffe92fd36247049a3d9d7749f357fbd4d257684881d6f68f611224f",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "aaa2c8b3369a7b822447537ac403311601697f3f34dd65c114e142edf723c2e5",
     "profile": "small",
     "shape": {
       "m": 7,
@@ -2769,6 +2801,8 @@
       "n": 37
     },
     "seed": 2012,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "x": {
         "dtype": "torch.bfloat16",
@@ -2826,7 +2860,7 @@
   {
     "case_name": "linear-mxfp4-fp8-w4a8-tails",
     "case_fingerprint": "0614e8538b71a5c18c547e0673599d2dbd0a22e9e09e743256a6e968fc5ce63a",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "a7bd6f91bc0e98d3c4cf7dd08a7631ab795411a4b8cb8d1bac169ad1e0edb70a",
     "profile": "small",
     "shape": {
       "m": 7,
@@ -2834,6 +2868,8 @@
       "n": 37
     },
     "seed": 2010,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "x": {
         "dtype": "torch.bfloat16",
@@ -2891,7 +2927,7 @@
   {
     "case_name": "linear-mxfp4-w4a4-tails",
     "case_fingerprint": "add6aa0d54df48317b4f41a8efe684bf19bd478a59b79f66c237f111213377db",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "9a3ff762d06e62f001442661c5823acb6623c334d66dc23565f16612b037067b",
     "profile": "small",
     "shape": {
       "m": 7,
@@ -2899,6 +2935,8 @@
       "n": 37
     },
     "seed": 2009,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "x": {
         "dtype": "torch.bfloat16",
@@ -2956,7 +2994,7 @@
   {
     "case_name": "linear-nvfp4-w4a4-tails",
     "case_fingerprint": "f800455f22543e292c09f98006805ffe2ec410665723c234ddabaa15db327ae3",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "2a2cab7747932dca48b288c4884d26ab6d8872a615b2270851c24a79b92db90c",
     "profile": "small",
     "shape": {
       "m": 7,
@@ -2964,6 +3002,8 @@
       "n": 37
     },
     "seed": 2008,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "x": {
         "dtype": "torch.bfloat16",
@@ -3029,7 +3069,7 @@
   {
     "case_name": "paged-kv-cache-append-gather-bf16",
     "case_fingerprint": "db99da75228887ae650a4da287f2652f7d37aeb1edf7e5ee0241b49836d620e8",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "7f8920d876a8327b2ad230471f61b40eeda23a6e2f9f95cbef2b9677cccbc7d8",
     "profile": "small",
     "shape": {
       "batch": 4,
@@ -3038,6 +3078,8 @@
       "page": 16
     },
     "seed": 2032,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "key_cache": {
         "dtype": "torch.bfloat16",
@@ -3142,13 +3184,15 @@
   {
     "case_name": "quant-fp8-e4m3-roundtrip-boundaries",
     "case_fingerprint": "35da7f4bc7ddd5425c004e19a3f9a907da73b3dfd6de3bd1796220bdfb73e3b1",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "2107618937d3519bf49a6821fd4bcd704c438162edc75c2768b416d6b4f93d3a",
     "profile": "small",
     "shape": {
       "rows": 7,
       "cols": 131
     },
     "seed": 2046,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "x": {
         "dtype": "torch.float32",
@@ -3185,13 +3229,15 @@
   {
     "case_name": "quant-fp8-e5m2-roundtrip-boundaries",
     "case_fingerprint": "39c09fb9a5c63bdcc71a7a20dcb51c5cfc2d5922f129780fc2ead342eb045d73",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "1613ce07361cc0e58505e2ee492ccea7061a8e8e4a0d04819bbab2b8ed85c11a",
     "profile": "small",
     "shape": {
       "rows": 7,
       "cols": 131
     },
     "seed": 2047,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "x": {
         "dtype": "torch.float32",
@@ -3228,13 +3274,15 @@
   {
     "case_name": "quant-int8-roundtrip-boundaries",
     "case_fingerprint": "eea0cd1a1a540d0ff482ca05e058d60af1ab338176731b1a5c5c8a3639dee8a9",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "ac8725086cd9ede654a64ccaee8967fdc1e5aa3e09fe4a534a8ce80a079ed146",
     "profile": "small",
     "shape": {
       "rows": 7,
       "cols": 131
     },
     "seed": 2049,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "x": {
         "dtype": "torch.float32",
@@ -3271,13 +3319,15 @@
   {
     "case_name": "quant-mxfp4-roundtrip-boundaries",
     "case_fingerprint": "d09be27318979087b94393660e1bcbed56a592e5fa373ae02de75d0057037cde",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "079d8d185500d81a461ca23e4721d38654393b535a82b4569a90496967e45928",
     "profile": "small",
     "shape": {
       "rows": 7,
       "cols": 131
     },
     "seed": 2045,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "x": {
         "dtype": "torch.float32",
@@ -3314,13 +3364,15 @@
   {
     "case_name": "quant-mxfp8-roundtrip-boundaries",
     "case_fingerprint": "6e8664225a1fa35c5048378c0b19d89ea0efc610b9d2b767c2906e37e9f72c30",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "8a17a9561320e6bce4ccf9e6ac171cfd320dc48c2e9b454df6762dac6690d7bd",
     "profile": "small",
     "shape": {
       "rows": 7,
       "cols": 131
     },
     "seed": 2048,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "x": {
         "dtype": "torch.float32",
@@ -3357,13 +3409,15 @@
   {
     "case_name": "quant-nvfp4-roundtrip-boundaries",
     "case_fingerprint": "76750e4f4f49a2a0d19df85df242faad73034dd91673e9b8417bc67de3e4baf9",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "e559379e5fd62341f9e87166759980eaf83ca1d98f16097f53659ee43a580ef1",
     "profile": "small",
     "shape": {
       "rows": 7,
       "cols": 131
     },
     "seed": 2044,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "x": {
         "dtype": "torch.float32",
@@ -3404,7 +3458,7 @@
   {
     "case_name": "qwen3.5-35b-a3b-decode-lm-head-fp8",
     "case_fingerprint": "eb75c7fabf48ccb61226815086b4d0639230cc687af837e438c0645e38b9b036",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "d0caaaa3d7593b0a1efa6b23e25c1f600ef8ffcc42cfae222cf97dc1b5073368",
     "profile": "small",
     "shape": {
       "m": 5,
@@ -3412,6 +3466,8 @@
       "n": 1024
     },
     "seed": 2005,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "x": {
         "dtype": "torch.bfloat16",
@@ -3469,7 +3525,7 @@
   {
     "case_name": "qwen3.5-35b-a3b-decode-o-proj-fp8",
     "case_fingerprint": "9e1bc9ed58f357bc7d232fb42ff8af99a27ed8af84e46fbe847f0bf69564e940",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "038df4591af252b81b9bebb8679ece14711f0b0121c1701d845c96abfb6bfeca",
     "profile": "small",
     "shape": {
       "m": 5,
@@ -3477,6 +3533,8 @@
       "n": 256
     },
     "seed": 2004,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "x": {
         "dtype": "torch.bfloat16",
@@ -3534,7 +3592,7 @@
   {
     "case_name": "qwen3.5-35b-a3b-decode-qkv-gate-fp8-e4m3",
     "case_fingerprint": "0cb9735bc3299af463a9af1c76bba765c7e9211256c01c4f4d7dc48adc9a85e3",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "fe7f3e0d377a46a3c9d8c420866c0d1855726ac7c4f7094afef6174d63bead32",
     "profile": "small",
     "shape": {
       "m": 9,
@@ -3545,6 +3603,8 @@
       "head_dim": 32
     },
     "seed": 2001,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "x": {
         "dtype": "torch.bfloat16",
@@ -3634,7 +3694,7 @@
   {
     "case_name": "qwen3.5-35b-a3b-prefill-qkv-gate-fp8-e4m3",
     "case_fingerprint": "57c2760ac563499961d457c6e3311842a59bf8ee68b8eb47f778d112c4f71d19",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "12ee74b3bba3a7609b2e850274da4155cfb5ee3aa869247667edea5da777091b",
     "profile": "small",
     "shape": {
       "m": 9,
@@ -3645,6 +3705,8 @@
       "head_dim": 32
     },
     "seed": 2000,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "x": {
         "dtype": "torch.bfloat16",
@@ -3734,7 +3796,7 @@
   {
     "case_name": "qwen3.5-35b-a3b-prefill-qkv-gate-mxfp4",
     "case_fingerprint": "2c6bf40488574bcf3985d6b1b2d118f1528fb78616b28522d428f2f225b154ef",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "07580d6b8871447378db90645a42af8cc13978df28de26054090c3b5096313e6",
     "profile": "small",
     "shape": {
       "m": 7,
@@ -3745,6 +3807,8 @@
       "head_dim": 32
     },
     "seed": 2003,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "x": {
         "dtype": "torch.bfloat16",
@@ -3834,7 +3898,7 @@
   {
     "case_name": "qwen3.5-35b-a3b-prefill-qkv-gate-nvfp4",
     "case_fingerprint": "9571c454072202f360fbb59104e150067d8b6b2920fe994bd9112ba84369bc8a",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "b2e5038215d04a0cadbcca71a9d4e65eb28ec79b952a654b6e92503e5f4899f8",
     "profile": "small",
     "shape": {
       "m": 7,
@@ -3845,6 +3909,8 @@
       "head_dim": 32
     },
     "seed": 2002,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "x": {
         "dtype": "torch.bfloat16",
@@ -3942,7 +4008,7 @@
   {
     "case_name": "qwen3.5-causal-conv1d-decode-bf16",
     "case_fingerprint": "cac89496477fc2094a65257ff0a48964ff37ae2e911e3b8b8b72e49b4cc732d5",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "d3b052b8bb6aebbb7355415693069b8ff2086f2db028e759398e6c3a6048870e",
     "profile": "small",
     "shape": {
       "batch": 2,
@@ -3950,6 +4016,8 @@
       "tokens": 1
     },
     "seed": 2026,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "x": {
         "dtype": "torch.bfloat16",
@@ -3997,7 +4065,7 @@
   {
     "case_name": "qwen3.5-causal-conv1d-prefill-bf16",
     "case_fingerprint": "c222dca3cae15bc67369eda8579ed93f65dc7f488d5c4ccb4d980a7ce56d88a3",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "49dc5646cf23e97dac0bb8f0f37564f23e5f52ed535cef7a3aab151bdee53a7a",
     "profile": "small",
     "shape": {
       "batch": 2,
@@ -4005,6 +4073,8 @@
       "tokens": 11
     },
     "seed": 2025,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "x": {
         "dtype": "torch.bfloat16",
@@ -4052,7 +4122,7 @@
   {
     "case_name": "qwen3.5-gated-attn-chunked-prefill-bf16",
     "case_fingerprint": "c52b08e8ac2ba7bf5f04bd1526aa623ba36473bf79c5eb732fb0d4feecb682ca",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "95bad5dadec7daee56157ebdd09ae048d99f141eb68955ad3b296e72b68f363f",
     "profile": "small",
     "shape": {
       "batch": 2,
@@ -4065,6 +4135,8 @@
       "block": 7
     },
     "seed": 2028,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "query": {
         "dtype": "torch.bfloat16",
@@ -4134,7 +4206,7 @@
   {
     "case_name": "qwen3.5-gated-attn-decode-paged-bf16",
     "case_fingerprint": "b39c09aa084d7d210b1ebe3fdd599c995629e7bc4a7491be2815eef9c5d1847d",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "e08be6139e4ebaabc2bd4743987e0afa84f6f38d756a6f1e22520a3c3b1c6413",
     "profile": "small",
     "shape": {
       "batch": 2,
@@ -4147,6 +4219,8 @@
       "block": 7
     },
     "seed": 2029,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "query": {
         "dtype": "torch.bfloat16",
@@ -4216,7 +4290,7 @@
   {
     "case_name": "qwen3.5-gated-attn-decode-paged-fp8-kv-bf16",
     "case_fingerprint": "ebecd769e99db89a800a57b7d3022caf2cf3dbe88439efc314c6717b6d4b69d9",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "1a11616d32ca5078cd4e2ca1a95a04cfe295832ab29d873352ab7e8a073d73df",
     "profile": "small",
     "shape": {
       "batch": 2,
@@ -4229,6 +4303,8 @@
       "block": 7
     },
     "seed": 2030,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "query": {
         "dtype": "torch.bfloat16",
@@ -4326,7 +4402,7 @@
   {
     "case_name": "qwen3.5-gated-attn-prefill-bf16",
     "case_fingerprint": "9893867aa9f6e06946fb048ca6e16c802a750b4f92be2ce82b30b6d647fc36ee",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "862860941862f7090c1dcd54498912d0538a779d1548f1559fa47eff04fa57f8",
     "profile": "small",
     "shape": {
       "batch": 2,
@@ -4339,6 +4415,8 @@
       "block": 7
     },
     "seed": 2027,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "query": {
         "dtype": "torch.bfloat16",
@@ -4408,7 +4486,7 @@
   {
     "case_name": "qwen3.5-gated-attn-spec-verify-bf16",
     "case_fingerprint": "f5f95889058e92a475a21649e76f361068d5d924fc456967219d429e9abb5386",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "c759ef926552dc1e073b185eed3ee64f8cbd65f6922944e7a9169227f5ce74b3",
     "profile": "small",
     "shape": {
       "batch": 2,
@@ -4421,6 +4499,8 @@
       "block": 7
     },
     "seed": 2031,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "query": {
         "dtype": "torch.bfloat16",
@@ -4490,13 +4570,15 @@
   {
     "case_name": "qwen3.5-gated-rmsnorm-bf16",
     "case_fingerprint": "c628ebedf5408833f7f515918b8d61c2eba49a576524b146704108e1a8124022",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "2833f3b6749f6610641fe5a21c2c5864e5375109a15bf60014d253f074c96db6",
     "profile": "small",
     "shape": {
       "tokens": 13,
       "hidden": 128
     },
     "seed": 2041,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "x": {
         "dtype": "torch.bfloat16",
@@ -4532,7 +4614,7 @@
   {
     "case_name": "qwen3.5-gdn-decode-bf16-state-fp32",
     "case_fingerprint": "22a1593e5c85f9bfb46378ca34189e66b915a141fdb01c53df5c90b7e32fbc0e",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "e7df4f5351363a6eafa37378480337619836b84f7ea9c0448201098a74b4c96d",
     "profile": "small",
     "shape": {
       "batch": 2,
@@ -4543,6 +4625,8 @@
       "value_dim": 32
     },
     "seed": 2023,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "query": {
         "dtype": "torch.bfloat16",
@@ -4637,7 +4721,7 @@
   {
     "case_name": "qwen3.5-gdn-prefill-bf16-state-fp32",
     "case_fingerprint": "b9aa8c04153b8a979d1b5333ba0ed0765c97cf0769addb0a52789ff0745fb3ad",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "7b3d5f2ea2185b0ca4f7f1dd580ab274b88bd024b89db9e3d456fb40ba0da62c",
     "profile": "small",
     "shape": {
       "batch": 2,
@@ -4648,6 +4732,8 @@
       "value_dim": 32
     },
     "seed": 2022,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "query": {
         "dtype": "torch.bfloat16",
@@ -4742,7 +4828,7 @@
   {
     "case_name": "qwen3.5-gdn-prefill-fp8-input-state-fp32",
     "case_fingerprint": "5cb10d515a783e9bc790d51cd73a56695ce0c01109bf734f880c7a5d2dd8830d",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "04bee512a37824d88d812f698e373c8bff6fdc885bd622ad1ed851698eb8a7f4",
     "profile": "small",
     "shape": {
       "batch": 2,
@@ -4753,6 +4839,8 @@
       "value_dim": 32
     },
     "seed": 2024,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "query": {
         "dtype": "torch.bfloat16",
@@ -4889,7 +4977,7 @@
   {
     "case_name": "qwen3.5-moe-bf16",
     "case_fingerprint": "253e2009e3ebc30e84630d0d4980082be0b2dc874f3bf088445077fc50649665",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "2f306d7fa9a6f98bbbc732066ab5f1e3e0a435c8631183c3ce6ef07e80cb279c",
     "profile": "small",
     "shape": {
       "tokens": 9,
@@ -4899,6 +4987,8 @@
       "topk": 8
     },
     "seed": 2013,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "logits": {
         "dtype": "torch.float32",
@@ -5245,7 +5335,7 @@
   {
     "case_name": "qwen3.5-moe-fp8",
     "case_fingerprint": "0440d6306e0b104f2e2a3e775a8f03b17fe9aeed5af6a5179188fa40c2f05f69",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "6bf98d9e62512153ffbb74cff270a1ad6519f0215abefbdfa1e59bd5eb0e661b",
     "profile": "small",
     "shape": {
       "tokens": 9,
@@ -5255,6 +5345,8 @@
       "topk": 8
     },
     "seed": 2014,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "logits": {
         "dtype": "torch.float32",
@@ -5853,7 +5945,7 @@
   {
     "case_name": "qwen3.5-moe-nvfp4",
     "case_fingerprint": "10a7e27f4bbdf96360f01a78b9f59fde5f65d663d809e2382df1c2392e99974d",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "4689a26980e46e13f90114a275d0e8862e88b0100668ab78b2d95e88429364b4",
     "profile": "small",
     "shape": {
       "tokens": 9,
@@ -5863,6 +5955,8 @@
       "topk": 8
     },
     "seed": 2015,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "logits": {
         "dtype": "torch.float32",
@@ -6605,7 +6699,7 @@
   {
     "case_name": "qwen3.5-mrope-interleaved-bf16",
     "case_fingerprint": "8da33294b48cd675cde609146a62b40912bb1a27e2705ebdc070eb666afab26e",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "175594468c0a028e4ac2dc40278159847f09ebdc13a421d1191c5862f068185f",
     "profile": "small",
     "shape": {
       "tokens": 17,
@@ -6614,6 +6708,8 @@
       "head_dim": 256
     },
     "seed": 2042,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "query": {
         "dtype": "torch.bfloat16",
@@ -6661,13 +6757,15 @@
   {
     "case_name": "qwen3.5-rmsnorm-bf16",
     "case_fingerprint": "073c6fb81a1d5a470e9ee15623c0dec5d74cdd35ebeb702b055ea41577364b6d",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "a3704d30516f084ff896cc57cf37bab5a3523d15304bca9896a275414f84d010",
     "profile": "small",
     "shape": {
       "tokens": 13,
       "hidden": 128
     },
     "seed": 2040,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "x": {
         "dtype": "torch.bfloat16",
@@ -6696,7 +6794,7 @@
   {
     "case_name": "qwen3.5-router-softmax-top8-fp32",
     "case_fingerprint": "86795fba0e3871611f600330725eb8eb9561e51b17cb27e2b9e37fd60a85abf4",
-    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "implementation_fingerprint": "8ee33a289ac10b3ec1e049b7dfa092379e90d14d93762c02478cc2ec17598ea2",
     "profile": "small",
     "shape": {
       "tokens": 13,
@@ -6704,6 +6802,8 @@
       "topk": 8
     },
     "seed": 2019,
+    "device": "cpu",
+    "torch_version": "2.8.0+cpu",
     "inputs": {
       "logits": {
         "dtype": "torch.float32",

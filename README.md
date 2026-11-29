@@ -8,6 +8,11 @@
 这是确定性合成输入驱动的**算子/子图参考库**。生产档采用模型配置中的维度和选定 serving 长度；
 没有声称抓取了真实 serving trace，也没有声称所有低精度变体都是模型官方 checkpoint 的默认精度。
 
+每个目录的 **`ref.py` 都是可独立运行的完整 Python 文件**，包含该算子的计算本体、所需的
+vLLM 数学函数、量化/打包辅助函数，以及运行和 golden 比较代码。文件没有 `_support` 导入；
+只复制一个 `ref.py` 到任意目录也能运行。`verify_all.py` 加载并执行各目录自己的实现，
+因此直接修改某个 `ref.py` 的计算代码会影响该 case 的单独运行和批量验证。
+
 ## 从 GitHub 克隆并运行
 
 ```bash
@@ -29,6 +34,36 @@ python verify_all.py --compare-dir golden/small
 因此首次克隆后应先执行保存命令，再执行比较命令或 `python tools/render_case_list.py` 重建文档。
 已验证环境是 Python 3.13、PyTorch 2.8.0 CPU；算子运行不需要 GPU、vLLM 安装或模型权重。
 
+## 单文件运行与 CUDA
+
+```bash
+cd qwen3.5-gdn-prefill-bf16-state-fp32
+python ref.py --small                       # CPU 默认
+python ref.py --small --device cuda         # 使用当前环境的 CUDA PyTorch
+python ref.py --device cuda --save gdn.pt
+python ref.py --device cuda --compare gdn.pt
+```
+
+程序接口同样在该文件中：`run_case(CASE, profile="small", device="cuda")` 返回输入、输出和诊断。
+阅读时先看 `Operator body`，再看同文件中的 `Required math and quantization helpers`；例如 GDN 的
+`ref_gated_delta_rule` 包含逐 token 状态更新，MoE 包含专家选择、三 GEMM 和共享专家组合，
+低精度 GEMM 的 `scaled_mm` / `native_w8a8_block_matmul` 包含量化、分块乘法及累加。
+
+CUDA 路径已在 RTX 5060 Ti、PyTorch 2.10.0+cu128 / CUDA 12.8 上验证全部 50 个 small case。
+它使用 PyTorch CUDA 运算执行数学 reference，未实现专门优化的 CUDA/Triton kernel。
+需要 CUDA 版 PyTorch；CPU 版环境请求 `--device cuda` 会明确失败，不会静默回退。
+CUDA 路径关闭 TF32 并使用确定性算法；GDN、compressor 等 Python 循环会触发同步，不应用其耗时评价 NPU/GPU 性能。
+
+CPU 和 CUDA 使用各自的随机数与运算后端，golden 中记录 `device`，分别保存、分别比较：
+
+```bash
+python verify_all.py --device cuda --save-dir golden/cuda
+python verify_all.py --device cuda --compare-dir golden/cuda
+```
+
+保存时将张量复制到 CPU，便于读取文件；这不会把运行设备改成 CPU。比较要求后端标记一致，
+CPU/CUDA 交叉数值一致性没有由上述同后端 golden 回读测试证明。
+
 ## 上游版本与复用方式
 
 - vLLM commit：`3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d`（2026-11-28）。
@@ -44,7 +79,7 @@ python verify_all.py --compare-dir golden/small
 softmax/top-k、DeepSeek sqrt-softplus/hash router、sparse/paged attention、compressed cache、mHC/Sinkhorn、
 gated RMSNorm、mRoPE interleave 和 clamped SwiGLU。函数体保持上游代码；类方法只去缩进和改名，模块导入被最小 CPU 依赖替代。
 
-本地适配集中在 `_support/lowp.py`、`_support/operators.py`：生成输入、配置形状、打包、组合子图、
+生成模板位于 `_support/lowp.py`、`_support/operators.py`：生成输入、配置形状、打包、组合子图、
 连接共享专家、建立随机页表，以及独立的在线 softmax 对照实现。MXFP4 的 scale 位运算从上游 Triton 函数
 `_compute_quant_and_scale` 翻译为 PyTorch；它不是直接摘取的 Python 函数。各 case 的 `source.adaptation` 明确记录边界。
 
@@ -54,6 +89,10 @@ gated RMSNorm、mRoPE interleave 和 clamped SwiGLU。函数体保持上游代�
 python tools/vendor_vllm.py /path/to/pinned/vllm
 python tools/build_catalog.py
 ```
+
+`tools/build_catalog.py` 会生成含计算本体的单文件入口；仅重新展开当前 manifest 可用
+`python tools/inline_refs.py`。这些重建操作会替换各 `ref.py` 的本地修改，先提交或保存修改；
+`python tools/inline_refs.py --check` 只检查与模板的差异，不写文件。运行 case 不需要这些生成工具或模板。
 
 ## 架构与算子覆盖
 
@@ -112,11 +151,13 @@ E5M2 和 MXFP8 均明确标注为设计变体。
 ## 目录与运行
 
 ```text
-<case>/ref.py              # CASE 元数据 + 独立命令行入口
-_support/vendor.py        # 固定版本的上游摘录
-_support/lowp.py           # 低精度表示/scale/打包适配
-_support/operators.py     # 输入生成与子图组合、独立数值检查
-_support/runtime.py       # 执行、内存估算、严格 golden 比较
+<case>/ref.py              # 元数据 + 实际算子/数学/量化代码 + CPU/CUDA CLI
+_support/vendor.py        # 用于生成的固定版本上游摘录
+_support/lowp.py           # 用于生成的量化模板
+_support/operators.py     # 用于生成的算子/输入模板
+_support/standalone_runtime.py # 用于生成的单文件 CLI/golden 模板
+_support/runtime.py       # 批量加载各目录的 ref.py
+tools/inline_refs.py      # 提取所需依赖并生成可读的单文件源码
 upstream/                 # 源码锁定、摘录、许可证、模型配置
 manifest.json             # 与每个 CASE 一致的完整机器可读清单
 migration.json            # 旧 case 退役记录
@@ -165,8 +206,8 @@ python qwen3.5-35b-a3b-decode-qkv-gate-fp8-e4m3/ref.py --full
 
 `--save` 保存 schema 2 的字典：
 
-- `case_name / case_fingerprint / implementation_fingerprint / upstream_commit`：定位 case 和实际实现。
-- `profile / shape / seed / torch_version`：复现条件。
+- `case_name / case_fingerprint / implementation_fingerprint / upstream_commit`：定位 case 和实际实现；实现指纹为对应完整 `ref.py` 的 SHA256。
+- `profile / shape / seed / torch_version / device`：复现条件。
 - `inputs`：输入、权重、初始状态、页表/路由参数，以及实际量化值或 packed bytes、scale。
 - `outputs`：期望输出、更新后的状态/缓存、必要的中间结果。
 - `metrics / seconds`：诊断，不参与结果正确性的判定。
@@ -194,7 +235,10 @@ ISA、内存地址映射和 RTL 驱动尚未定义。
 
 测试包含 FP4 全部 256 种 packed byte、正负 ties-to-even、scale 边界、非整组尾部、零值、独立 FP64 GEMM 对照、
 GDN/卷积连续状态、mHC mixing、稀疏 attention sink、缓存字节，以及损坏/缺失 golden 的失败行为。
-结果见 `reports/regressions.txt`、`reports/small-save.json` 和 `reports/small-compare.json`。
+结果见 `reports/regressions.txt` 和 `reports/small-compare.json`。
+单文件重构的 CPU 输入/输出与重构前 golden 以零容差比较，50/50 通过，见 `reports/standalone-cpu-equivalence.json`。
+CUDA 的保存/回读结果见 `reports/standalone-cuda-save.json` 和 `reports/standalone-cuda-compare.json`。
+额外检查覆盖：50 个文件逐个复制到空目录后独立启动、修改本地算子后批量执行随之变化、内嵌上游函数哈希保持一致。
 
 尚未进行 CUDA kernel 对拍、NPU/RTL 仿真或真实权重端到端精度评测。Sparse MQA 接收外部 indices；compressor 接收外部
 RoPE cache，fixture 使用上游 kernel test 的 cache builder；完整模型 YaRN/压缩索引调度不包含在该 case 内。

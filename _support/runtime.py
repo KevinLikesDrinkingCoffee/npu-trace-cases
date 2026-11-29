@@ -1,13 +1,12 @@
-"""Deterministic execution and strict, versioned golden bundles."""
-import argparse
+"""Batch adapter: execute each case's own standalone ref.py implementation."""
 import ast
 import hashlib
 import json
-import os
 from pathlib import Path
-import time
-import torch
-from .operators import execute
+import sys
+import types
+from .standalone_runtime import (fingerprint, estimated_bytes, save_bundle,
+                                 compare_outputs, compare_bundle)
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = 2
@@ -26,133 +25,32 @@ def discover():
     return cases
 
 
-def fingerprint(case):
-    return hashlib.sha256(json.dumps(case, sort_keys=True).encode()).hexdigest()
+
+def load_case_module(case):
+    path = ROOT / case["name"] / "ref.py"
+    name = "_npu_ref_" + hashlib.sha256(str(path).encode()).hexdigest()[:16]
+    module = types.ModuleType(name)
+    module.__file__ = str(path)
+    # Dataclass annotations resolve through sys.modules while the file is loaded.
+    sys.modules[name] = module
+    try:
+        exec(compile(path.read_text(), str(path), "exec"), module.__dict__)
+    finally:
+        sys.modules.pop(name, None)
+    if module.CASE != case:
+        raise ValueError(f"case metadata differs from {path}")
+    return module
 
 
-def implementation_fingerprint():
+def implementation_fingerprint(case=None):
+    if case is not None:
+        return hashlib.sha256((ROOT / case["name"] / "ref.py").read_bytes()).hexdigest()
     sha = hashlib.sha256()
-    for name in ("vendor.py", "lowp.py", "operators.py"):
-        sha.update(name.encode())
-        sha.update((ROOT / "_support" / name).read_bytes())
+    for path in sorted(ROOT.glob("*/ref.py")):
+        sha.update(path.parent.name.encode())
+        sha.update(path.read_bytes())
     return sha.hexdigest()
 
 
-def estimated_bytes(case, s):
-    op = case["operator"]
-    if op == "linear":
-        return 40 * (s["m"] * s["k"] + s["n"] * s["k"] + s["m"] * s["n"])
-    if op == "moe":
-        return 40 * (s["experts"] + 1) * 3 * s["hidden"] * s["intermediate"]
-    if op == "paged_attention":
-        return 32 * s["batch"] * s["q_heads"] * (s["kv"] * s["head_dim"] + s["query"] * s["kv"])
-    if op == "sparse_attention":
-        return 24 * (s["tokens"] * s["topk"] * s["head_dim"] + s["tokens"] * s["heads"] * s["topk"])
-    if op == "gdn":
-        return 32 * s["batch"] * s["value_heads"] * (s["key_dim"] * s["value_dim"] + s["tokens"] * (2 * s["key_dim"] + s["value_dim"]))
-    return max(64 << 20, 32 * sum(v for v in s.values() if isinstance(v, int)))
-
-
-def _check_tensors(values, namespace):
-    if not isinstance(values, dict) or not values:
-        raise ValueError(f"{namespace} must be a nonempty tensor mapping")
-    for name, value in values.items():
-        if not isinstance(value, torch.Tensor):
-            raise TypeError(f"{namespace}.{name} is not a tensor")
-        if value.dtype == torch.float16:
-            raise AssertionError(f"FP16 is excluded: {namespace}.{name}")
-        if value.is_floating_point() and not torch.isfinite(value.float()).all():
-            raise AssertionError(f"nonfinite tensor: {namespace}.{name}")
-
-
-def run_case(case, profile="small", seed=None, max_memory_gib=2.0):
-    shape = case["shapes"][profile]
-    estimate = estimated_bytes(case, shape)
-    if estimate > max_memory_gib * (1 << 30):
-        raise MemoryError(f"estimated {estimate / (1 << 30):.2f} GiB exceeds --max-memory-gib={max_memory_gib}; use small or increase explicitly")
-    seed = case["seed"] if seed is None else seed
-    torch.manual_seed(seed)
-    torch.set_num_threads(max(1, int(os.environ.get("NPU_CASE_THREADS", "2"))))
-    start = time.perf_counter()
-    with torch.inference_mode():
-        inputs, outputs, metrics = execute(case, shape)
-    _check_tensors(inputs, "inputs")
-    _check_tensors(outputs, "outputs")
-    return {"schema_version": SCHEMA, "case_name": case["name"], "case_fingerprint": fingerprint(case),
-            "implementation_fingerprint": implementation_fingerprint(), "profile": profile,
-            "shape": shape, "seed": seed, "upstream_commit": case["source"]["commit"],
-            "torch_version": str(torch.__version__), "inputs": inputs, "outputs": outputs,
-            "metrics": metrics, "seconds": time.perf_counter() - start}
-
-
-def save_bundle(bundle, path):
-    path = Path(path).expanduser().resolve()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
-    torch.save(bundle, tmp)
-    tmp.replace(path)
-
-
-def compare_outputs(actual, expected, tolerance):
-    if set(actual) != set(expected):
-        raise AssertionError(f"output keys differ: actual={sorted(actual)} expected={sorted(expected)}")
-    max_abs = 0.0
-    for name, value in actual.items():
-        ref = expected[name]
-        if not isinstance(ref, torch.Tensor) or value.shape != ref.shape or value.dtype != ref.dtype:
-            raise AssertionError(f"{name}: shape/dtype mismatch")
-        if value.dtype in (torch.float8_e4m3fn, torch.float8_e5m2):
-            if not torch.equal(value.contiguous().view(torch.uint8), ref.contiguous().view(torch.uint8)):
-                raise AssertionError(f"{name}: FP8 storage bytes differ")
-        elif value.is_floating_point():
-            torch.testing.assert_close(value.float(), ref.float(), atol=tolerance["atol"],
-                                       rtol=tolerance["rtol"], equal_nan=False, msg=lambda msg: f"{name}: {msg}")
-            if value.numel():
-                max_abs = max(max_abs, float((value.float() - ref.float()).abs().max()))
-        elif not torch.equal(value, ref):
-            raise AssertionError(f"{name}: integer/packed/boolean output mismatch")
-    return max_abs
-
-
-def compare_bundle(bundle, path, case):
-    ref = torch.load(Path(path).expanduser().resolve(), map_location="cpu", weights_only=True)
-    for key in ("schema_version", "case_name", "case_fingerprint", "implementation_fingerprint",
-                "profile", "shape", "seed", "upstream_commit"):
-        if ref.get(key) != bundle[key]:
-            raise AssertionError(f"golden {key} mismatch; regenerate for this implementation")
-    if set(ref.get("inputs", {})) != set(bundle["inputs"]):
-        raise AssertionError("golden input keys differ")
-    for key, value in bundle["inputs"].items():
-        old = ref["inputs"][key]
-        if value.dtype != old.dtype or value.shape != old.shape:
-            raise AssertionError(f"golden input shape/dtype differs: {key}")
-        # Flatten before byte view also supports scalar scale tensors.
-        if not torch.equal(value.contiguous().reshape(-1).view(torch.uint8), old.contiguous().reshape(-1).view(torch.uint8)):
-            raise AssertionError(f"golden input differs: {key}")
-    return compare_outputs(bundle["outputs"], ref["outputs"], case["tolerance"])
-
-
-def main(case):
-    ap = argparse.ArgumentParser(description=case["name"])
-    ap.add_argument("--meta", action="store_true")
-    profile = ap.add_mutually_exclusive_group()
-    profile.add_argument("--small", action="store_true", help="default: CPU smoke shapes")
-    profile.add_argument("--full", action="store_true", help="model-dimensional shapes; memory-guarded")
-    ap.add_argument("--seed", type=int)
-    ap.add_argument("--save", type=Path)
-    ap.add_argument("--compare", type=Path)
-    ap.add_argument("--max-memory-gib", type=float, default=2.)
-    args = ap.parse_args()
-    if args.meta:
-        print(json.dumps(case, indent=2, ensure_ascii=False))
-        return
-    bundle = run_case(case, "default" if args.full else "small", args.seed, args.max_memory_gib)
-    for name, value in bundle["outputs"].items():
-        print(f"[{name}] shape={tuple(value.shape)} dtype={value.dtype}")
-    if args.compare:
-        print(f"compare PASS max_abs_diff={compare_bundle(bundle, args.compare, case):.6g}")
-    if args.save:
-        save_bundle(bundle, args.save)
-        print(f"saved inputs + outputs -> {args.save}")
-    print(json.dumps(bundle["metrics"], ensure_ascii=False))
-    print("OK")
+def run_case(case, profile="small", seed=None, max_memory_gib=2.0, device="cpu"):
+    return load_case_module(case).run_case(case, profile, seed, max_memory_gib, device)

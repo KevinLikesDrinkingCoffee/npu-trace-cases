@@ -21,7 +21,7 @@ VARIANT = {"model_operator": "模型算子", "deployment_precision": "部署精�
 
 INTRO = '''面向 NPU 架构、编译器/算子开发和验证工程师。本文件说明当前 50 个算子/子图 case 的选择依据与输入输出契约，帮助选择验证负载、准备 DUT 数据接口和解释比较结果。依据是当前 manifest、实际 reference 实现和已保存的 small golden；不是整模型性能或任务精度报告。
 
-文档快照：2026-11-28；case schema=2；Qwen3.5 23 个、DeepSeek-V4 15 个、通用低精度/缓存 12 个。表中的 dtype 从 golden 的真实张量读取；default shape 来自 manifest，small shape 对照已保存张量核验。
+文档快照：2026-11-29；case schema=2；Qwen3.5 23 个、DeepSeek-V4 15 个、通用低精度/缓存 12 个。表中的 dtype 从 golden 的真实张量读取；default shape 来自 manifest，small shape 对照已保存张量核验。
 '''
 MOTIVATION = '''我们需要在 NPU 设计阶段，把模型中的真实计算模式转成可复现、可检查的数据与数学契约。case 要能帮助回答：矩阵单元需要支持哪些低精度表示和 scale 粒度，向量单元需要哪些非线性与归约，片上状态和分页缓存应如何读写，以及这些单元组合后能否得到一致结果。
 
@@ -40,7 +40,7 @@ RULES = '''1. 架构来源可追溯：模型维度来自固定 revision 的 Qwen
 7. 每个 case 可独立复现：具备确定 seed、明确输入/输出与量化存储、来源和比较规则。优先复用上游；本地组合、布局和量化策略翻译必须注明。
 8. 当前纳入单算子与有限子图：尚未覆盖整模型真实权重评测、TP/EP 通信、完整视觉编码器、sampling、页分配器、ISA/地址映射。Sparse MQA 的 indices 和 compressor 的 RoPE cache 作为外部输入；没有包含完整模型的索引调度与 YaRN 预处理。
 '''
-CONVENTIONS = '''表格中的函数签名是对当前 fixture 输入/输出的文档化表示，不是新增的 Python API。实际执行入口为 _support.operators.execute(case, shape) → (inputs, outputs, metrics)，每个目录的 ref.py 提供 CLI。函数名对应 operator；参数名保留 golden 的实际 key。固定配置如 topk、epsilon、compress_ratio 放在 shape 或 description 中。
+CONVENTIONS = '''表格中的函数签名是对当前 fixture 输入/输出的文档化表示，不是新增的 Python API。每个目录的 ref.py 内含算子本体、所需数学/量化函数和 CLI，execute(case, shape) → (inputs, outputs, metrics) 调用同文件的算子实现；可以将单个 ref.py 复制到其他目录直接运行，批量验证也加载各文件的实现。函数名对应 operator；参数名保留 golden 的实际 key。固定配置如 topk、epsilon、compress_ratio 放在 shape 或 description 中。
 
 bf16= torch.bfloat16；fp32= torch.float32；f8e4m3= torch.float8_e4m3fn；f8e5m2= torch.float8_e5m2；i64/i32/i8/u8 对应整数存储；bool 为掩码。[] 表示标量。FP4 使用 u8 打包，没有 torch.float4 参数。W4A8 表示权重 FP4、激活 FP8。
 
@@ -166,12 +166,12 @@ def signature(c,b):
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--xml',type=Path);args=ap.parse_args()
-    cases=json.loads((ROOT/'manifest.json').read_text());impl=implementation_fingerprint();schemas=[];rows={}
+    cases=json.loads((ROOT/'manifest.json').read_text());schemas=[];rows={}
     for c in cases:
         b=torch.load(ROOT/'golden/small'/f"{c['name']}.pt",map_location='cpu',weights_only=True)
-        assert b['case_fingerprint']==fingerprint(c) and b['implementation_fingerprint']==impl,c['name']
+        assert b['case_fingerprint']==fingerprint(c) and b['implementation_fingerprint']==implementation_fingerprint(c),c['name']
         assert b['shape']==c['shapes']['small'] and b['profile']=='small'
-        schema={k:b[k] for k in ('case_name','case_fingerprint','implementation_fingerprint','profile','shape','seed')}
+        schema={k:b[k] for k in ('case_name','case_fingerprint','implementation_fingerprint','profile','shape','seed','device','torch_version')}
         for side in ('inputs','outputs'):
             schema[side]={k:{'dtype':str(v.dtype),'shape':list(v.shape)} for k,v in b[side].items()}
         schemas.append(schema)
@@ -195,11 +195,11 @@ def main():
     assert len(allnames)==50 and set(allnames)==set(rows)
     section('来源、复现与验收边界', '''vLLM 固定 commit：3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d；30 个上游参考函数摘录。逐函数来源、哈希和适配见 upstream/SOURCES.json；模型配置 revision/哈希见 upstream/models/LOCK.json。函数体复用与本地组合的分界见各 CASE.source.adaptation。
 
-本库为 CPU PyTorch reference，已验证环境为 Python 3.13.5、PyTorch 2.8.0+cpu、NumPy 2.2.6，不需要模型权重、vLLM 安装或 GPU。当前已有 28 项回归通过，50 份 small golden 保存/回读通过，比较最大绝对差为 0。这里的 0 是本实现的可复现性结果，不等于硬件或整模型精度已验证；未执行全部 default shape。
+本库为可选 CPU/CUDA 的 PyTorch reference。原始 CPU 基线的已验证环境为 Python 3.13.5、PyTorch 2.8.0+cpu、NumPy 2.2.6，不需要模型权重、vLLM 安装或 GPU。当前已有 31 项回归通过，50 份 small golden 保存/回读通过，比较最大绝对差为 0。CPU 单文件重构与旧 golden 的输入/输出以零容差比较，50/50 通过。CUDA 路径使用 RTX 5060 Ti 与 PyTorch 2.10.0+cu128，全部 50 个 small case 已执行；结果见 reports/standalone-cuda-save.json 和 reports/standalone-cuda-compare.json。这里的 0 是同后端可复现性结果，不等于 CPU/CUDA 交叉一致性、优化 kernel 或整模型精度已验证；未执行全部 default shape。
 
 参考比较要求 case/实现指纹、shape、seed、输入字节一致；输出 key、shape、dtype 必须完整。FP4 打包字节、FP8 编码、整数/布尔严格相等；普通浮点使用每 case 的 atol=rtol=1e−5。这是参考回归容差，NPU 的累加顺序/舍入契约仍需单独确定。
 
-默认运行 small；--full 才使用 default，默认内存估算门槛 2 GiB。超过门槛需选择 small 或明确调整 --max-memory-gib。golden 缺失、损坏、比较超差或空过滤均失败，不静默跳过。变更 case/实现后需要重建 golden。本次仅生成文档和接口清单，未改变 case、实现或 golden。
+默认运行 small/CPU；--device cuda 可切换 CUDA，CPU/CUDA golden 分开保存比较，device 记录于 bundle。--full 才使用 default，默认内存估算门槛 2 GiB。超过门槛需选择 small 或明确调整 --max-memory-gib。golden 缺失、损坏、比较超差或空过滤均失败，不静默跳过。变更 case/实现后需要重建 golden。每个 case 的实现指纹覆盖其完整 ref.py；编辑本地算子后需重新生成对应 golden。
 
 在 npu-trace-cases 根目录运行 python verify_all.py --compare-dir golden/small 可比较现有 golden；python <case-name>/ref.py --meta 查看单 case 元数据。每次读取已有 golden 生成本文时，会检查其 case/实现指纹及 small shape；文档重建命令为 python tools/render_case_list.py。''')
     title='NPU 验证 Case List：Motivation、选择规则与接口定义'

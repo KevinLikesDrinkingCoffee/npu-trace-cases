@@ -26,8 +26,12 @@ test_router_normalization_and_bias_only_affects_selection (test_regressions.Nume
 test_scaled_mm_against_float64_decoded_storage (test_regressions.NumericalRegressions.test_scaled_mm_against_float64_decoded_storage) ... ok
 test_sparse_attention_sink_and_empty_rows (test_regressions.NumericalRegressions.test_sparse_attention_sink_and_empty_rows) ... ok
 test_vendor_excerpts_are_verifiable (test_regressions.NumericalRegressions.test_vendor_excerpts_are_verifiable) ... ok
+test_every_file_runs_in_isolation (test_standalone.StandaloneContracts.test_every_file_runs_in_isolation)
+No shared directory, PYTHONPATH, or package installation from this repo. ... ok
+test_local_bodies_have_no_repository_imports_and_preserve_upstream (test_standalone.StandaloneContracts.test_local_bodies_have_no_repository_imports_and_preserve_upstream) ... ok
+test_local_edit_changes_batch_execution_and_fingerprint (test_standalone.StandaloneContracts.test_local_edit_changes_batch_execution_and_fingerprint) ... ok
 
 ----------------------------------------------------------------------
-Ran 28 tests in 3.195s
+Ran 31 tests in 28.647s
 
 OK

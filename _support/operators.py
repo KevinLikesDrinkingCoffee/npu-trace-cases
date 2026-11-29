@@ -290,7 +290,7 @@ def compressor(case, sh):
     weight = rand(512, scale=.02, dtype=torch.float32) + 1
     # This operator consumes a caller-supplied RoPE cache. The fixture follows the
     # upstream kernel test, not the complete model's YaRN cache builder.
-    cache = V.make_cos_sin_cache(slots, 64, torch.float32, "cpu")
+    cache = V.make_cos_sin_cache(slots, 64, torch.float32, str(state.device))
     out = V._make_cache(1, t)
     inputs = {"state_cache": state.clone(), "gather_slots": gather, "positions": positions,
               "kv_slot_mapping": mapping, "rms_weight": weight, "cos_sin_cache": cache}

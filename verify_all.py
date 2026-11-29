@@ -11,6 +11,7 @@ from _support.runtime import discover, run_case, compare_bundle, save_bundle
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--filter', default='')
+    ap.add_argument('--device', default='cpu', help='cpu (default) or cuda[:index]')
     ap.add_argument('--full', action='store_true')
     ap.add_argument('--export-manifest', type=Path, help='metadata only; does not execute cases')
     ap.add_argument('--save-dir', type=Path)
@@ -32,12 +33,12 @@ def main():
             path = args.compare_dir.resolve() / (case['name'] + '.pt') if args.compare_dir else None
             if path is not None and not path.is_file():
                 raise FileNotFoundError(f'required golden missing: {path}')
-            bundle = run_case(case, 'default' if args.full else 'small', max_memory_gib=args.max_memory_gib)
+            bundle = run_case(case, 'default' if args.full else 'small', max_memory_gib=args.max_memory_gib, device=args.device)
             if path:
                 row['max_abs_diff'] = compare_bundle(bundle, path, case)
             if args.save_dir:
                 save_bundle(bundle, args.save_dir / (case['name'] + '.pt'))
-            row.update(status='PASS', seconds=bundle['seconds'], metrics=bundle['metrics'])
+            row.update(status='PASS', device=bundle['device'], seconds=bundle['seconds'], metrics=bundle['metrics'])
             del bundle
         except Exception as exc:
             row.update(status='FAIL', error=f'{type(exc).__name__}: {exc}')

@@ -1,0 +1,257 @@
+{
+  "passed": 50,
+  "total": 50,
+  "comparison": "CPU inputs/outputs vs pre-refactor golden, atol=rtol=0",
+  "results": [
+    {
+      "name": "deepseek-v4-compressor-c128-fp8-ue8m0",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "deepseek-v4-compressor-c4-fp8-ue8m0",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "deepseek-v4-flash-prefill-q-lora-fp8-ue8m0",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "deepseek-v4-flash-prefill-q-up-fp8-ue8m0",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "deepseek-v4-indexer-fp8-topk",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "deepseek-v4-mhc-post-bf16",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "deepseek-v4-mhc-pre-bf16",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "deepseek-v4-moe-fp8",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "deepseek-v4-moe-mxfp4-fp8",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "deepseek-v4-moe-nvfp4",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "deepseek-v4-router-hash-top6-fp32",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "deepseek-v4-router-sqrtsoftplus-top6-fp32",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "deepseek-v4-sparse-mqa-bf16",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "deepseek-v4-sparse-mqa-fp8-ue8m0-kv",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "deepseek-v4-swiglu-clamp-bf16",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "linear-fp8-e5m2-w8a8-tails",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "linear-int8-w8a8-tails",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "linear-mxfp4-fp8-w4a8-tails",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "linear-mxfp4-w4a4-tails",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "linear-nvfp4-w4a4-tails",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "paged-kv-cache-append-gather-bf16",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "quant-fp8-e4m3-roundtrip-boundaries",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "quant-fp8-e5m2-roundtrip-boundaries",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "quant-int8-roundtrip-boundaries",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "quant-mxfp4-roundtrip-boundaries",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "quant-mxfp8-roundtrip-boundaries",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "quant-nvfp4-roundtrip-boundaries",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "qwen3.5-35b-a3b-decode-lm-head-fp8",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "qwen3.5-35b-a3b-decode-o-proj-fp8",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "qwen3.5-35b-a3b-decode-qkv-gate-fp8-e4m3",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "qwen3.5-35b-a3b-prefill-qkv-gate-fp8-e4m3",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "qwen3.5-35b-a3b-prefill-qkv-gate-mxfp4",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "qwen3.5-35b-a3b-prefill-qkv-gate-nvfp4",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "qwen3.5-causal-conv1d-decode-bf16",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "qwen3.5-causal-conv1d-prefill-bf16",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "qwen3.5-gated-attn-chunked-prefill-bf16",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "qwen3.5-gated-attn-decode-paged-bf16",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "qwen3.5-gated-attn-decode-paged-fp8-kv-bf16",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "qwen3.5-gated-attn-prefill-bf16",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "qwen3.5-gated-attn-spec-verify-bf16",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "qwen3.5-gated-rmsnorm-bf16",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "qwen3.5-gdn-decode-bf16-state-fp32",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "qwen3.5-gdn-prefill-bf16-state-fp32",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "qwen3.5-gdn-prefill-fp8-input-state-fp32",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "qwen3.5-moe-bf16",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "qwen3.5-moe-fp8",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "qwen3.5-moe-nvfp4",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "qwen3.5-mrope-interleaved-bf16",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "qwen3.5-rmsnorm-bf16",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "qwen3.5-router-softmax-top8-fp32",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    }
+  ]
+}

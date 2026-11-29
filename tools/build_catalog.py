@@ -186,14 +186,8 @@ def materialize(retire_legacy):
                 if sorted(p.name for p in path.parent.iterdir()) != ["ref.py"]:
                     raise RuntimeError(f"unexpected files in legacy case: {path.parent}")
                 shutil.rmtree(path.parent)
-    for case in cases:
-        path = ROOT / case["name"]
-        path.mkdir(exist_ok=True)
-        code = '#!/usr/bin/env python3\n"""See CASE.source for pinned vLLM provenance and adaptation boundaries."""\n'
-        code += "import sys\nfrom pathlib import Path\nsys.path.insert(0, str(Path(__file__).resolve().parents[1]))\n"
-        code += "from _support.runtime import main\n\nCASE = " + pprint.pformat(case, width=110, sort_dicts=False) + "\n\n"
-        code += "if __name__ == '__main__':\n    main(CASE)\n"
-        (path / "ref.py").write_text(code)
+    from inline_refs import materialize as inline_materialize
+    inline_materialize(cases)
     (ROOT / "manifest.json").write_text(json.dumps(sorted(cases, key=lambda c: c["name"]), indent=2, ensure_ascii=False) + "\n")
     if old:
         (ROOT / "migration.json").write_text(json.dumps({"retired_cases": old, "retired_fp16_cases": old_fp16, "new_cases": [c["name"] for c in cases],
