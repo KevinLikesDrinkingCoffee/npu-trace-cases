@@ -1,0 +1,7 @@
+def _dequant_ref(w_q: torch.Tensor, w_s: torch.Tensor) -> torch.Tensor:
+    """[N, K/2] uint8 E2M1 + [N, K/32] uint8 E8M0 -> [N, K] float64."""
+    N, k_half = w_q.shape
+    codes = torch.stack([w_q & 0xF, w_q >> 4], dim=-1).reshape(N, 2 * k_half)
+    vals = E2M1.to(w_q.device)[codes.long()]
+    scale = torch.pow(2.0, w_s.double() - 127.0).repeat_interleave(32, dim=1)
+    return vals * scale

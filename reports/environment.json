@@ -1,0 +1,9 @@
+{
+  "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:09:02) [GCC 11.2.0]",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "byteorder": "little",
+  "torch": "2.8.0+cpu",
+  "numpy": "2.2.6",
+  "cuda_available": false,
+  "upstream_commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d"
+}

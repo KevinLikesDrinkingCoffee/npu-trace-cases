@@ -1,0 +1,6733 @@
+[
+  {
+    "case_name": "deepseek-v4-compressor-c128-fp8-ue8m0",
+    "case_fingerprint": "35751e5d89d8d366f36bb0db987dcfe8c234795901c8641454f3e99f66355ea1",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "compress_ratio": 128,
+      "tokens": 3
+    },
+    "seed": 2037,
+    "inputs": {
+      "state_cache": {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          512,
+          1024
+        ]
+      },
+      "gather_slots": {
+        "dtype": "torch.int64",
+        "shape": [
+          3,
+          128
+        ]
+      },
+      "positions": {
+        "dtype": "torch.int64",
+        "shape": [
+          3
+        ]
+      },
+      "kv_slot_mapping": {
+        "dtype": "torch.int64",
+        "shape": [
+          3
+        ]
+      },
+      "rms_weight": {
+        "dtype": "torch.float32",
+        "shape": [
+          512
+        ]
+      },
+      "cos_sin_cache": {
+        "dtype": "torch.float32",
+        "shape": [
+          512,
+          64
+        ]
+      }
+    },
+    "outputs": {
+      "packed_kv_cache": {
+        "dtype": "torch.uint8",
+        "shape": [
+          1,
+          1752
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "deepseek-v4-compressor-c4-fp8-ue8m0",
+    "case_fingerprint": "befec9179308f715d7aea95ed5f4170ec550fa98fb28fe406ec1f2f03184a8e7",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "compress_ratio": 4,
+      "tokens": 3
+    },
+    "seed": 2036,
+    "inputs": {
+      "state_cache": {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          16,
+          2048
+        ]
+      },
+      "gather_slots": {
+        "dtype": "torch.int64",
+        "shape": [
+          3,
+          8
+        ]
+      },
+      "positions": {
+        "dtype": "torch.int64",
+        "shape": [
+          3
+        ]
+      },
+      "kv_slot_mapping": {
+        "dtype": "torch.int64",
+        "shape": [
+          3
+        ]
+      },
+      "rms_weight": {
+        "dtype": "torch.float32",
+        "shape": [
+          512
+        ]
+      },
+      "cos_sin_cache": {
+        "dtype": "torch.float32",
+        "shape": [
+          16,
+          64
+        ]
+      }
+    },
+    "outputs": {
+      "packed_kv_cache": {
+        "dtype": "torch.uint8",
+        "shape": [
+          1,
+          1752
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "deepseek-v4-flash-prefill-q-lora-fp8-ue8m0",
+    "case_fingerprint": "87b9dde339c5fe251baa851eac027e6df3886e6f7a5ab5184788ef7f7f66ab95",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "m": 7,
+      "k": 256,
+      "n": 256
+    },
+    "seed": 2006,
+    "inputs": {
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          7,
+          256
+        ]
+      },
+      "weight": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "quant.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          7,
+          2
+        ]
+      },
+      "quant.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          7,
+          256
+        ]
+      },
+      "quant.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "quant.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          256
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          256
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "deepseek-v4-flash-prefill-q-up-fp8-ue8m0",
+    "case_fingerprint": "ceb660561a58f9971e80c8176884d2c296e3dc5d46e9185a89736e6a891c6609",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "m": 7,
+      "k": 256,
+      "n": 256
+    },
+    "seed": 2007,
+    "inputs": {
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          7,
+          256
+        ]
+      },
+      "weight": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "quant.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          7,
+          2
+        ]
+      },
+      "quant.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          7,
+          256
+        ]
+      },
+      "quant.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "quant.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          256
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          256
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "deepseek-v4-indexer-fp8-topk",
+    "case_fingerprint": "6dfa12d7292ea7b2a0b06fc0d99ee50518187f05743f57c6025d3f5484de12a9",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "batch": 3,
+      "heads": 4,
+      "head_dim": 128,
+      "kv": 37,
+      "topk": 8
+    },
+    "seed": 2035,
+    "inputs": {
+      "query_fp8": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          3,
+          4,
+          128
+        ]
+      },
+      "effective_weight": {
+        "dtype": "torch.float32",
+        "shape": [
+          3,
+          4
+        ]
+      },
+      "keys_0": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          37,
+          128
+        ]
+      },
+      "key_scales_0": {
+        "dtype": "torch.float32",
+        "shape": [
+          37
+        ]
+      },
+      "keys_1": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          36,
+          128
+        ]
+      },
+      "key_scales_1": {
+        "dtype": "torch.float32",
+        "shape": [
+          36
+        ]
+      },
+      "keys_2": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          35,
+          128
+        ]
+      },
+      "key_scales_2": {
+        "dtype": "torch.float32",
+        "shape": [
+          35
+        ]
+      },
+      "lengths": {
+        "dtype": "torch.int64",
+        "shape": [
+          3
+        ]
+      }
+    },
+    "outputs": {
+      "scores": {
+        "dtype": "torch.float32",
+        "shape": [
+          3,
+          37
+        ]
+      },
+      "valid": {
+        "dtype": "torch.bool",
+        "shape": [
+          3,
+          37
+        ]
+      },
+      "topk_ids": {
+        "dtype": "torch.int64",
+        "shape": [
+          3,
+          8
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "deepseek-v4-mhc-post-bf16",
+    "case_fingerprint": "b73490f87bc5512ba20a5f69de2bdf9cf11543fe50d8a6296efb02e8d1dad351",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "tokens": 7,
+      "hidden": 128
+    },
+    "seed": 2039,
+    "inputs": {
+      "residual": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          7,
+          4,
+          128
+        ]
+      },
+      "fn": {
+        "dtype": "torch.float32",
+        "shape": [
+          24,
+          512
+        ]
+      },
+      "hc_scale": {
+        "dtype": "torch.float32",
+        "shape": [
+          3
+        ]
+      },
+      "hc_base": {
+        "dtype": "torch.float32",
+        "shape": [
+          24
+        ]
+      },
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          7,
+          128
+        ]
+      },
+      "post_mix": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          4,
+          1
+        ]
+      },
+      "residual_mix": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          4,
+          4
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          7,
+          4,
+          128
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "deepseek-v4-mhc-pre-bf16",
+    "case_fingerprint": "58299d0678a9a91f4fb1257269187d6088b5bf877847e9e3fade74fc5ada97f1",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "tokens": 7,
+      "hidden": 128
+    },
+    "seed": 2038,
+    "inputs": {
+      "residual": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          7,
+          4,
+          128
+        ]
+      },
+      "fn": {
+        "dtype": "torch.float32",
+        "shape": [
+          24,
+          512
+        ]
+      },
+      "hc_scale": {
+        "dtype": "torch.float32",
+        "shape": [
+          3
+        ]
+      },
+      "hc_base": {
+        "dtype": "torch.float32",
+        "shape": [
+          24
+        ]
+      }
+    },
+    "outputs": {
+      "post_mix": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          4,
+          1
+        ]
+      },
+      "residual_mix": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          4,
+          4
+        ]
+      },
+      "layer_input": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          7,
+          128
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "deepseek-v4-moe-fp8",
+    "case_fingerprint": "d3f3fe71216a6b25cf773c7009d8866510b4e99b40bc79521ae516fe2d68869c",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "tokens": 9,
+      "hidden": 256,
+      "intermediate": 128,
+      "experts": 8,
+      "topk": 6
+    },
+    "seed": 2017,
+    "inputs": {
+      "logits": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          8
+        ]
+      },
+      "correction_bias": {
+        "dtype": "torch.float32",
+        "shape": [
+          8
+        ]
+      },
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "expert_gate_up": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          8,
+          256,
+          256
+        ]
+      },
+      "expert_down": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          8,
+          256,
+          128
+        ]
+      },
+      "shared_gate_up": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "shared_down": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert0.gate_up.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          8,
+          2
+        ]
+      },
+      "expert0.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          8,
+          256
+        ]
+      },
+      "expert0.gate_up.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "expert0.gate_up.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "expert0.down.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          8,
+          1
+        ]
+      },
+      "expert0.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          8,
+          128
+        ]
+      },
+      "expert0.down.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "expert0.down.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert1.gate_up.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          7,
+          2
+        ]
+      },
+      "expert1.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          7,
+          256
+        ]
+      },
+      "expert1.gate_up.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "expert1.gate_up.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "expert1.down.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          7,
+          1
+        ]
+      },
+      "expert1.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          7,
+          128
+        ]
+      },
+      "expert1.down.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "expert1.down.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert2.gate_up.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          4,
+          2
+        ]
+      },
+      "expert2.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          4,
+          256
+        ]
+      },
+      "expert2.gate_up.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "expert2.gate_up.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "expert2.down.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          4,
+          1
+        ]
+      },
+      "expert2.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          4,
+          128
+        ]
+      },
+      "expert2.down.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "expert2.down.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert3.gate_up.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          2
+        ]
+      },
+      "expert3.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "expert3.gate_up.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "expert3.gate_up.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "expert3.down.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          1
+        ]
+      },
+      "expert3.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert3.down.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "expert3.down.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert4.gate_up.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          8,
+          2
+        ]
+      },
+      "expert4.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          8,
+          256
+        ]
+      },
+      "expert4.gate_up.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "expert4.gate_up.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "expert4.down.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          8,
+          1
+        ]
+      },
+      "expert4.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          8,
+          128
+        ]
+      },
+      "expert4.down.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "expert4.down.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert5.gate_up.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          5,
+          2
+        ]
+      },
+      "expert5.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          5,
+          256
+        ]
+      },
+      "expert5.gate_up.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "expert5.gate_up.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "expert5.down.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          5,
+          1
+        ]
+      },
+      "expert5.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          5,
+          128
+        ]
+      },
+      "expert5.down.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "expert5.down.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert6.gate_up.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          7,
+          2
+        ]
+      },
+      "expert6.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          7,
+          256
+        ]
+      },
+      "expert6.gate_up.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "expert6.gate_up.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "expert6.down.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          7,
+          1
+        ]
+      },
+      "expert6.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          7,
+          128
+        ]
+      },
+      "expert6.down.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "expert6.down.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert7.gate_up.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          6,
+          2
+        ]
+      },
+      "expert7.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          6,
+          256
+        ]
+      },
+      "expert7.gate_up.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "expert7.gate_up.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "expert7.down.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          6,
+          1
+        ]
+      },
+      "expert7.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          6,
+          128
+        ]
+      },
+      "expert7.down.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "expert7.down.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "shared.gate_up.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          2
+        ]
+      },
+      "shared.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "shared.gate_up.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "shared.gate_up.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "shared.down.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          1
+        ]
+      },
+      "shared.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "shared.down.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "shared.down.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          128
+        ]
+      }
+    },
+    "outputs": {
+      "weights": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          6
+        ]
+      },
+      "expert_ids": {
+        "dtype": "torch.int32",
+        "shape": [
+          9,
+          6
+        ]
+      },
+      "routed": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "shared": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "y": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          256
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "deepseek-v4-moe-mxfp4-fp8",
+    "case_fingerprint": "16fcd9366a2107f3b3142b9ed0f508fb21d5587c104860bc989cef7dd020a711",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "tokens": 9,
+      "hidden": 256,
+      "intermediate": 128,
+      "experts": 8,
+      "topk": 6
+    },
+    "seed": 2016,
+    "inputs": {
+      "logits": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          8
+        ]
+      },
+      "correction_bias": {
+        "dtype": "torch.float32",
+        "shape": [
+          8
+        ]
+      },
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "expert_gate_up": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          8,
+          256,
+          256
+        ]
+      },
+      "expert_down": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          8,
+          256,
+          128
+        ]
+      },
+      "shared_gate_up": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "shared_down": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert0.gate_up.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          5,
+          2
+        ]
+      },
+      "expert0.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          5,
+          256
+        ]
+      },
+      "expert0.gate_up.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert0.gate_up.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          8
+        ]
+      },
+      "expert0.down.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          5,
+          1
+        ]
+      },
+      "expert0.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          5,
+          128
+        ]
+      },
+      "expert0.down.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          64
+        ]
+      },
+      "expert0.down.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          4
+        ]
+      },
+      "expert1.gate_up.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          6,
+          2
+        ]
+      },
+      "expert1.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          6,
+          256
+        ]
+      },
+      "expert1.gate_up.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert1.gate_up.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          8
+        ]
+      },
+      "expert1.down.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          6,
+          1
+        ]
+      },
+      "expert1.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          6,
+          128
+        ]
+      },
+      "expert1.down.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          64
+        ]
+      },
+      "expert1.down.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          4
+        ]
+      },
+      "expert2.gate_up.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          5,
+          2
+        ]
+      },
+      "expert2.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          5,
+          256
+        ]
+      },
+      "expert2.gate_up.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert2.gate_up.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          8
+        ]
+      },
+      "expert2.down.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          5,
+          1
+        ]
+      },
+      "expert2.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          5,
+          128
+        ]
+      },
+      "expert2.down.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          64
+        ]
+      },
+      "expert2.down.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          4
+        ]
+      },
+      "expert3.gate_up.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          6,
+          2
+        ]
+      },
+      "expert3.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          6,
+          256
+        ]
+      },
+      "expert3.gate_up.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert3.gate_up.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          8
+        ]
+      },
+      "expert3.down.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          6,
+          1
+        ]
+      },
+      "expert3.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          6,
+          128
+        ]
+      },
+      "expert3.down.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          64
+        ]
+      },
+      "expert3.down.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          4
+        ]
+      },
+      "expert4.gate_up.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          8,
+          2
+        ]
+      },
+      "expert4.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          8,
+          256
+        ]
+      },
+      "expert4.gate_up.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert4.gate_up.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          8
+        ]
+      },
+      "expert4.down.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          8,
+          1
+        ]
+      },
+      "expert4.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          8,
+          128
+        ]
+      },
+      "expert4.down.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          64
+        ]
+      },
+      "expert4.down.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          4
+        ]
+      },
+      "expert5.gate_up.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          2
+        ]
+      },
+      "expert5.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "expert5.gate_up.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert5.gate_up.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          8
+        ]
+      },
+      "expert5.down.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          1
+        ]
+      },
+      "expert5.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert5.down.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          64
+        ]
+      },
+      "expert5.down.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          4
+        ]
+      },
+      "expert6.gate_up.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          2
+        ]
+      },
+      "expert6.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "expert6.gate_up.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert6.gate_up.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          8
+        ]
+      },
+      "expert6.down.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          1
+        ]
+      },
+      "expert6.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert6.down.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          64
+        ]
+      },
+      "expert6.down.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          4
+        ]
+      },
+      "expert7.gate_up.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          6,
+          2
+        ]
+      },
+      "expert7.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          6,
+          256
+        ]
+      },
+      "expert7.gate_up.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert7.gate_up.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          8
+        ]
+      },
+      "expert7.down.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          6,
+          1
+        ]
+      },
+      "expert7.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          6,
+          128
+        ]
+      },
+      "expert7.down.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          64
+        ]
+      },
+      "expert7.down.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          4
+        ]
+      },
+      "shared.gate_up.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          2
+        ]
+      },
+      "shared.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "shared.gate_up.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "shared.gate_up.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "shared.down.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          1
+        ]
+      },
+      "shared.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "shared.down.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "shared.down.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          128
+        ]
+      }
+    },
+    "outputs": {
+      "weights": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          6
+        ]
+      },
+      "expert_ids": {
+        "dtype": "torch.int32",
+        "shape": [
+          9,
+          6
+        ]
+      },
+      "routed": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "shared": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "y": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          256
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "deepseek-v4-moe-nvfp4",
+    "case_fingerprint": "dadec1d6affd2be2b4e552ac3980ca081737605b1d2e933e94fb4cea0594ecff",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "tokens": 9,
+      "hidden": 256,
+      "intermediate": 128,
+      "experts": 8,
+      "topk": 6
+    },
+    "seed": 2018,
+    "inputs": {
+      "logits": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          8
+        ]
+      },
+      "correction_bias": {
+        "dtype": "torch.float32",
+        "shape": [
+          8
+        ]
+      },
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "expert_gate_up": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          8,
+          256,
+          256
+        ]
+      },
+      "expert_down": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          8,
+          256,
+          128
+        ]
+      },
+      "shared_gate_up": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "shared_down": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert0.gate_up.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          7,
+          128
+        ]
+      },
+      "expert0.gate_up.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          7,
+          16
+        ]
+      },
+      "expert0.gate_up.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert0.gate_up.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert0.gate_up.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          16
+        ]
+      },
+      "expert0.gate_up.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert0.down.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          7,
+          64
+        ]
+      },
+      "expert0.down.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          7,
+          8
+        ]
+      },
+      "expert0.down.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert0.down.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          64
+        ]
+      },
+      "expert0.down.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          8
+        ]
+      },
+      "expert0.down.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert1.gate_up.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          8,
+          128
+        ]
+      },
+      "expert1.gate_up.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          8,
+          16
+        ]
+      },
+      "expert1.gate_up.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert1.gate_up.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert1.gate_up.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          16
+        ]
+      },
+      "expert1.gate_up.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert1.down.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          8,
+          64
+        ]
+      },
+      "expert1.down.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          8,
+          8
+        ]
+      },
+      "expert1.down.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert1.down.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          64
+        ]
+      },
+      "expert1.down.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          8
+        ]
+      },
+      "expert1.down.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert2.gate_up.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          7,
+          128
+        ]
+      },
+      "expert2.gate_up.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          7,
+          16
+        ]
+      },
+      "expert2.gate_up.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert2.gate_up.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert2.gate_up.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          16
+        ]
+      },
+      "expert2.gate_up.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert2.down.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          7,
+          64
+        ]
+      },
+      "expert2.down.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          7,
+          8
+        ]
+      },
+      "expert2.down.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert2.down.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          64
+        ]
+      },
+      "expert2.down.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          8
+        ]
+      },
+      "expert2.down.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert3.gate_up.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          7,
+          128
+        ]
+      },
+      "expert3.gate_up.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          7,
+          16
+        ]
+      },
+      "expert3.gate_up.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert3.gate_up.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert3.gate_up.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          16
+        ]
+      },
+      "expert3.gate_up.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert3.down.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          7,
+          64
+        ]
+      },
+      "expert3.down.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          7,
+          8
+        ]
+      },
+      "expert3.down.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert3.down.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          64
+        ]
+      },
+      "expert3.down.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          8
+        ]
+      },
+      "expert3.down.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert4.gate_up.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          7,
+          128
+        ]
+      },
+      "expert4.gate_up.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          7,
+          16
+        ]
+      },
+      "expert4.gate_up.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert4.gate_up.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert4.gate_up.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          16
+        ]
+      },
+      "expert4.gate_up.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert4.down.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          7,
+          64
+        ]
+      },
+      "expert4.down.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          7,
+          8
+        ]
+      },
+      "expert4.down.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert4.down.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          64
+        ]
+      },
+      "expert4.down.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          8
+        ]
+      },
+      "expert4.down.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert5.gate_up.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          6,
+          128
+        ]
+      },
+      "expert5.gate_up.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          6,
+          16
+        ]
+      },
+      "expert5.gate_up.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert5.gate_up.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert5.gate_up.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          16
+        ]
+      },
+      "expert5.gate_up.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert5.down.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          6,
+          64
+        ]
+      },
+      "expert5.down.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          6,
+          8
+        ]
+      },
+      "expert5.down.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert5.down.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          64
+        ]
+      },
+      "expert5.down.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          8
+        ]
+      },
+      "expert5.down.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert6.gate_up.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          4,
+          128
+        ]
+      },
+      "expert6.gate_up.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          4,
+          16
+        ]
+      },
+      "expert6.gate_up.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert6.gate_up.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert6.gate_up.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          16
+        ]
+      },
+      "expert6.gate_up.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert6.down.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          4,
+          64
+        ]
+      },
+      "expert6.down.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          4,
+          8
+        ]
+      },
+      "expert6.down.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert6.down.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          64
+        ]
+      },
+      "expert6.down.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          8
+        ]
+      },
+      "expert6.down.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert7.gate_up.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          8,
+          128
+        ]
+      },
+      "expert7.gate_up.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          8,
+          16
+        ]
+      },
+      "expert7.gate_up.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert7.gate_up.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert7.gate_up.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          16
+        ]
+      },
+      "expert7.gate_up.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert7.down.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          8,
+          64
+        ]
+      },
+      "expert7.down.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          8,
+          8
+        ]
+      },
+      "expert7.down.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert7.down.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          64
+        ]
+      },
+      "expert7.down.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          8
+        ]
+      },
+      "expert7.down.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "shared.gate_up.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          2
+        ]
+      },
+      "shared.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "shared.gate_up.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "shared.gate_up.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "shared.down.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          1
+        ]
+      },
+      "shared.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "shared.down.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "shared.down.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          128
+        ]
+      }
+    },
+    "outputs": {
+      "weights": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          6
+        ]
+      },
+      "expert_ids": {
+        "dtype": "torch.int32",
+        "shape": [
+          9,
+          6
+        ]
+      },
+      "routed": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "shared": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "y": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          256
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "deepseek-v4-router-hash-top6-fp32",
+    "case_fingerprint": "73b54f029feebf29d8194246bf0e04e7695972abd707827e040ca1a83012872a",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "tokens": 13,
+      "experts": 16,
+      "topk": 6
+    },
+    "seed": 2021,
+    "inputs": {
+      "logits": {
+        "dtype": "torch.float32",
+        "shape": [
+          13,
+          16
+        ]
+      },
+      "correction_bias": {
+        "dtype": "torch.float32",
+        "shape": [
+          16
+        ]
+      },
+      "input_ids": {
+        "dtype": "torch.int64",
+        "shape": [
+          13
+        ]
+      },
+      "hash_table": {
+        "dtype": "torch.int64",
+        "shape": [
+          64,
+          6
+        ]
+      }
+    },
+    "outputs": {
+      "weights": {
+        "dtype": "torch.float32",
+        "shape": [
+          13,
+          6
+        ]
+      },
+      "expert_ids": {
+        "dtype": "torch.int32",
+        "shape": [
+          13,
+          6
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "deepseek-v4-router-sqrtsoftplus-top6-fp32",
+    "case_fingerprint": "9bf651653a445bed1de620fe0d01259e2c81aba71de8524abb59131deaecfe25",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "tokens": 13,
+      "experts": 16,
+      "topk": 6
+    },
+    "seed": 2020,
+    "inputs": {
+      "logits": {
+        "dtype": "torch.float32",
+        "shape": [
+          13,
+          16
+        ]
+      },
+      "correction_bias": {
+        "dtype": "torch.float32",
+        "shape": [
+          16
+        ]
+      }
+    },
+    "outputs": {
+      "weights": {
+        "dtype": "torch.float32",
+        "shape": [
+          13,
+          6
+        ]
+      },
+      "expert_ids": {
+        "dtype": "torch.int32",
+        "shape": [
+          13,
+          6
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "deepseek-v4-sparse-mqa-bf16",
+    "case_fingerprint": "0c649c4d518858e7139debcfd0c98d013dacf6c6c8bb481f92f303ac073bd23b",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "tokens": 5,
+      "heads": 4,
+      "head_dim": 128,
+      "kv": 67,
+      "topk": 17
+    },
+    "seed": 2033,
+    "inputs": {
+      "query": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          5,
+          4,
+          128
+        ]
+      },
+      "kv": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          67,
+          1,
+          128
+        ]
+      },
+      "indices": {
+        "dtype": "torch.int32",
+        "shape": [
+          5,
+          1,
+          17
+        ]
+      },
+      "attention_sink": {
+        "dtype": "torch.float32",
+        "shape": [
+          4
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          5,
+          4,
+          128
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "deepseek-v4-sparse-mqa-fp8-ue8m0-kv",
+    "case_fingerprint": "6ba593b55cb9e8147f904b34180556261e978d0ddcc4609eeb982ec97d459331",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "tokens": 5,
+      "heads": 4,
+      "head_dim": 128,
+      "kv": 67,
+      "topk": 17
+    },
+    "seed": 2034,
+    "inputs": {
+      "query": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          5,
+          4,
+          128
+        ]
+      },
+      "kv": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          67,
+          1,
+          128
+        ]
+      },
+      "indices": {
+        "dtype": "torch.int32",
+        "shape": [
+          5,
+          1,
+          17
+        ]
+      },
+      "attention_sink": {
+        "dtype": "torch.float32",
+        "shape": [
+          4
+        ]
+      },
+      "kv.nope.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          67,
+          1
+        ]
+      },
+      "kv.nope.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          67,
+          64
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          5,
+          4,
+          128
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "deepseek-v4-swiglu-clamp-bf16",
+    "case_fingerprint": "6c73691615db52af99aaeaaf7ec3163cdf9e2e5edb0d8b3d2c6d7a2190e81e44",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "tokens": 7,
+      "intermediate": 128
+    },
+    "seed": 2043,
+    "inputs": {
+      "gate_up": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          7,
+          256
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          7,
+          128
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "linear-fp8-e5m2-w8a8-tails",
+    "case_fingerprint": "ed3a2fbecb7ee5e2810441124e3a6c9bab9553350ca60559db09dffcb5330803",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "m": 7,
+      "k": 131,
+      "n": 37
+    },
+    "seed": 2011,
+    "inputs": {
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          7,
+          131
+        ]
+      },
+      "weight": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          37,
+          131
+        ]
+      },
+      "quant.activation.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          5
+        ]
+      },
+      "quant.activation.values": {
+        "dtype": "torch.float8_e5m2",
+        "shape": [
+          7,
+          160
+        ]
+      },
+      "quant.weight.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          37,
+          5
+        ]
+      },
+      "quant.weight.values": {
+        "dtype": "torch.float8_e5m2",
+        "shape": [
+          37,
+          160
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          37
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "linear-int8-w8a8-tails",
+    "case_fingerprint": "6b9259894ffe92fd36247049a3d9d7749f357fbd4d257684881d6f68f611224f",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "m": 7,
+      "k": 131,
+      "n": 37
+    },
+    "seed": 2012,
+    "inputs": {
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          7,
+          131
+        ]
+      },
+      "weight": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          37,
+          131
+        ]
+      },
+      "quant.activation.values": {
+        "dtype": "torch.int8",
+        "shape": [
+          7,
+          160
+        ]
+      },
+      "quant.activation.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          5
+        ]
+      },
+      "quant.weight.values": {
+        "dtype": "torch.int8",
+        "shape": [
+          37,
+          160
+        ]
+      },
+      "quant.weight.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          37,
+          5
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          37
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "linear-mxfp4-fp8-w4a8-tails",
+    "case_fingerprint": "0614e8538b71a5c18c547e0673599d2dbd0a22e9e09e743256a6e968fc5ce63a",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "m": 7,
+      "k": 131,
+      "n": 37
+    },
+    "seed": 2010,
+    "inputs": {
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          7,
+          131
+        ]
+      },
+      "weight": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          37,
+          131
+        ]
+      },
+      "quant.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          7,
+          2
+        ]
+      },
+      "quant.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          7,
+          256
+        ]
+      },
+      "quant.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          37,
+          80
+        ]
+      },
+      "quant.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          37,
+          5
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          37
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "linear-mxfp4-w4a4-tails",
+    "case_fingerprint": "add6aa0d54df48317b4f41a8efe684bf19bd478a59b79f66c237f111213377db",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "m": 7,
+      "k": 131,
+      "n": 37
+    },
+    "seed": 2009,
+    "inputs": {
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          7,
+          131
+        ]
+      },
+      "weight": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          37,
+          131
+        ]
+      },
+      "quant.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          7,
+          80
+        ]
+      },
+      "quant.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          7,
+          5
+        ]
+      },
+      "quant.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          37,
+          80
+        ]
+      },
+      "quant.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          37,
+          5
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          37
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "linear-nvfp4-w4a4-tails",
+    "case_fingerprint": "f800455f22543e292c09f98006805ffe2ec410665723c234ddabaa15db327ae3",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "m": 7,
+      "k": 131,
+      "n": 37
+    },
+    "seed": 2008,
+    "inputs": {
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          7,
+          131
+        ]
+      },
+      "weight": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          37,
+          131
+        ]
+      },
+      "quant.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          7,
+          72
+        ]
+      },
+      "quant.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          7,
+          9
+        ]
+      },
+      "quant.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "quant.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          37,
+          72
+        ]
+      },
+      "quant.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          37,
+          9
+        ]
+      },
+      "quant.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          37
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "paged-kv-cache-append-gather-bf16",
+    "case_fingerprint": "db99da75228887ae650a4da287f2652f7d37aeb1edf7e5ee0241b49836d620e8",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "batch": 4,
+      "kv_heads": 2,
+      "head_dim": 32,
+      "page": 16
+    },
+    "seed": 2032,
+    "inputs": {
+      "key_cache": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          16,
+          16,
+          2,
+          32
+        ]
+      },
+      "value_cache": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          16,
+          16,
+          2,
+          32
+        ]
+      },
+      "block_table": {
+        "dtype": "torch.int64",
+        "shape": [
+          4,
+          4
+        ]
+      },
+      "lengths": {
+        "dtype": "torch.int64",
+        "shape": [
+          4
+        ]
+      },
+      "new_key": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          4,
+          2,
+          32
+        ]
+      },
+      "new_value": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          4,
+          2,
+          32
+        ]
+      }
+    },
+    "outputs": {
+      "key_cache": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          16,
+          16,
+          2,
+          32
+        ]
+      },
+      "value_cache": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          16,
+          16,
+          2,
+          32
+        ]
+      },
+      "lengths": {
+        "dtype": "torch.int64",
+        "shape": [
+          4
+        ]
+      },
+      "gathered_key": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          4,
+          64,
+          2,
+          32
+        ]
+      },
+      "gathered_value": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          4,
+          64,
+          2,
+          32
+        ]
+      },
+      "valid": {
+        "dtype": "torch.bool",
+        "shape": [
+          4,
+          64
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "quant-fp8-e4m3-roundtrip-boundaries",
+    "case_fingerprint": "35da7f4bc7ddd5425c004e19a3f9a907da73b3dfd6de3bd1796220bdfb73e3b1",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "rows": 7,
+      "cols": 131
+    },
+    "seed": 2046,
+    "inputs": {
+      "x": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          131
+        ]
+      }
+    },
+    "outputs": {
+      "scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          5
+        ]
+      },
+      "values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          7,
+          160
+        ]
+      },
+      "dequantized": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          131
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "quant-fp8-e5m2-roundtrip-boundaries",
+    "case_fingerprint": "39c09fb9a5c63bdcc71a7a20dcb51c5cfc2d5922f129780fc2ead342eb045d73",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "rows": 7,
+      "cols": 131
+    },
+    "seed": 2047,
+    "inputs": {
+      "x": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          131
+        ]
+      }
+    },
+    "outputs": {
+      "scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          5
+        ]
+      },
+      "values": {
+        "dtype": "torch.float8_e5m2",
+        "shape": [
+          7,
+          160
+        ]
+      },
+      "dequantized": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          131
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "quant-int8-roundtrip-boundaries",
+    "case_fingerprint": "eea0cd1a1a540d0ff482ca05e058d60af1ab338176731b1a5c5c8a3639dee8a9",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "rows": 7,
+      "cols": 131
+    },
+    "seed": 2049,
+    "inputs": {
+      "x": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          131
+        ]
+      }
+    },
+    "outputs": {
+      "values": {
+        "dtype": "torch.int8",
+        "shape": [
+          7,
+          160
+        ]
+      },
+      "scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          5
+        ]
+      },
+      "dequantized": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          131
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "quant-mxfp4-roundtrip-boundaries",
+    "case_fingerprint": "d09be27318979087b94393660e1bcbed56a592e5fa373ae02de75d0057037cde",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "rows": 7,
+      "cols": 131
+    },
+    "seed": 2045,
+    "inputs": {
+      "x": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          131
+        ]
+      }
+    },
+    "outputs": {
+      "packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          7,
+          80
+        ]
+      },
+      "scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          7,
+          5
+        ]
+      },
+      "dequantized": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          131
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "quant-mxfp8-roundtrip-boundaries",
+    "case_fingerprint": "6e8664225a1fa35c5048378c0b19d89ea0efc610b9d2b767c2906e37e9f72c30",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "rows": 7,
+      "cols": 131
+    },
+    "seed": 2048,
+    "inputs": {
+      "x": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          131
+        ]
+      }
+    },
+    "outputs": {
+      "scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          7,
+          5
+        ]
+      },
+      "values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          7,
+          160
+        ]
+      },
+      "dequantized": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          131
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "quant-nvfp4-roundtrip-boundaries",
+    "case_fingerprint": "76750e4f4f49a2a0d19df85df242faad73034dd91673e9b8417bc67de3e4baf9",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "rows": 7,
+      "cols": 131
+    },
+    "seed": 2044,
+    "inputs": {
+      "x": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          131
+        ]
+      }
+    },
+    "outputs": {
+      "packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          7,
+          72
+        ]
+      },
+      "block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          7,
+          9
+        ]
+      },
+      "global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "dequantized": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          131
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "qwen3.5-35b-a3b-decode-lm-head-fp8",
+    "case_fingerprint": "eb75c7fabf48ccb61226815086b4d0639230cc687af837e438c0645e38b9b036",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "m": 5,
+      "k": 128,
+      "n": 1024
+    },
+    "seed": 2005,
+    "inputs": {
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          5,
+          128
+        ]
+      },
+      "weight": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1024,
+          128
+        ]
+      },
+      "quant.activation.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          5,
+          1
+        ]
+      },
+      "quant.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          5,
+          128
+        ]
+      },
+      "quant.weight.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          8,
+          1
+        ]
+      },
+      "quant.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          1024,
+          128
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.float32",
+        "shape": [
+          5,
+          1024
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "qwen3.5-35b-a3b-decode-o-proj-fp8",
+    "case_fingerprint": "9e1bc9ed58f357bc7d232fb42ff8af99a27ed8af84e46fbe847f0bf69564e940",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "m": 5,
+      "k": 128,
+      "n": 256
+    },
+    "seed": 2004,
+    "inputs": {
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          5,
+          128
+        ]
+      },
+      "weight": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "quant.activation.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          5,
+          1
+        ]
+      },
+      "quant.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          5,
+          128
+        ]
+      },
+      "quant.weight.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "quant.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          128
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.float32",
+        "shape": [
+          5,
+          256
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "qwen3.5-35b-a3b-decode-qkv-gate-fp8-e4m3",
+    "case_fingerprint": "0cb9735bc3299af463a9af1c76bba765c7e9211256c01c4f4d7dc48adc9a85e3",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "m": 9,
+      "k": 128,
+      "n": 384,
+      "q_heads": 4,
+      "kv_heads": 2,
+      "head_dim": 32
+    },
+    "seed": 2001,
+    "inputs": {
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "weight": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          384,
+          128
+        ]
+      },
+      "quant.activation.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          1
+        ]
+      },
+      "quant.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "quant.weight.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          3,
+          1
+        ]
+      },
+      "quant.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          384,
+          128
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          384
+        ]
+      },
+      "q": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          4,
+          32
+        ]
+      },
+      "gate": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          4,
+          32
+        ]
+      },
+      "k": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          2,
+          32
+        ]
+      },
+      "v": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          2,
+          32
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "qwen3.5-35b-a3b-prefill-qkv-gate-fp8-e4m3",
+    "case_fingerprint": "57c2760ac563499961d457c6e3311842a59bf8ee68b8eb47f778d112c4f71d19",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "m": 9,
+      "k": 128,
+      "n": 384,
+      "q_heads": 4,
+      "kv_heads": 2,
+      "head_dim": 32
+    },
+    "seed": 2000,
+    "inputs": {
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "weight": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          384,
+          128
+        ]
+      },
+      "quant.activation.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          1
+        ]
+      },
+      "quant.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "quant.weight.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          3,
+          1
+        ]
+      },
+      "quant.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          384,
+          128
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          384
+        ]
+      },
+      "q": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          4,
+          32
+        ]
+      },
+      "gate": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          4,
+          32
+        ]
+      },
+      "k": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          2,
+          32
+        ]
+      },
+      "v": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          2,
+          32
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "qwen3.5-35b-a3b-prefill-qkv-gate-mxfp4",
+    "case_fingerprint": "2c6bf40488574bcf3985d6b1b2d118f1528fb78616b28522d428f2f225b154ef",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "m": 7,
+      "k": 128,
+      "n": 384,
+      "q_heads": 4,
+      "kv_heads": 2,
+      "head_dim": 32
+    },
+    "seed": 2003,
+    "inputs": {
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          7,
+          128
+        ]
+      },
+      "weight": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          384,
+          128
+        ]
+      },
+      "quant.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          7,
+          64
+        ]
+      },
+      "quant.activation.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          7,
+          4
+        ]
+      },
+      "quant.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          384,
+          64
+        ]
+      },
+      "quant.weight.scale_ue8m0": {
+        "dtype": "torch.uint8",
+        "shape": [
+          384,
+          4
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          384
+        ]
+      },
+      "q": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          4,
+          32
+        ]
+      },
+      "gate": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          4,
+          32
+        ]
+      },
+      "k": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          2,
+          32
+        ]
+      },
+      "v": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          2,
+          32
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "qwen3.5-35b-a3b-prefill-qkv-gate-nvfp4",
+    "case_fingerprint": "9571c454072202f360fbb59104e150067d8b6b2920fe994bd9112ba84369bc8a",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "m": 7,
+      "k": 128,
+      "n": 384,
+      "q_heads": 4,
+      "kv_heads": 2,
+      "head_dim": 32
+    },
+    "seed": 2002,
+    "inputs": {
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          7,
+          128
+        ]
+      },
+      "weight": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          384,
+          128
+        ]
+      },
+      "quant.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          7,
+          64
+        ]
+      },
+      "quant.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          7,
+          8
+        ]
+      },
+      "quant.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "quant.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          384,
+          64
+        ]
+      },
+      "quant.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          384,
+          8
+        ]
+      },
+      "quant.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          384
+        ]
+      },
+      "q": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          4,
+          32
+        ]
+      },
+      "gate": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          4,
+          32
+        ]
+      },
+      "k": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          2,
+          32
+        ]
+      },
+      "v": {
+        "dtype": "torch.float32",
+        "shape": [
+          7,
+          2,
+          32
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "qwen3.5-causal-conv1d-decode-bf16",
+    "case_fingerprint": "cac89496477fc2094a65257ff0a48964ff37ae2e911e3b8b8b72e49b4cc732d5",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "batch": 2,
+      "channels": 32,
+      "tokens": 1
+    },
+    "seed": 2026,
+    "inputs": {
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          2,
+          32,
+          1
+        ]
+      },
+      "weight": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          32,
+          4
+        ]
+      },
+      "initial_state": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          2,
+          32,
+          3
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          2,
+          32,
+          1
+        ]
+      },
+      "final_state": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          2,
+          32,
+          3
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "qwen3.5-causal-conv1d-prefill-bf16",
+    "case_fingerprint": "c222dca3cae15bc67369eda8579ed93f65dc7f488d5c4ccb4d980a7ce56d88a3",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "batch": 2,
+      "channels": 32,
+      "tokens": 11
+    },
+    "seed": 2025,
+    "inputs": {
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          2,
+          32,
+          11
+        ]
+      },
+      "weight": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          32,
+          4
+        ]
+      },
+      "initial_state": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          2,
+          32,
+          3
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          2,
+          32,
+          11
+        ]
+      },
+      "final_state": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          2,
+          32,
+          3
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "qwen3.5-gated-attn-chunked-prefill-bf16",
+    "case_fingerprint": "c52b08e8ac2ba7bf5f04bd1526aa623ba36473bf79c5eb732fb0d4feecb682ca",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "batch": 2,
+      "query": 17,
+      "kv": 69,
+      "q_heads": 4,
+      "kv_heads": 2,
+      "head_dim": 32,
+      "page": 16,
+      "block": 7
+    },
+    "seed": 2028,
+    "inputs": {
+      "query": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          34,
+          4,
+          32
+        ]
+      },
+      "key_cache": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          10,
+          16,
+          2,
+          32
+        ]
+      },
+      "value_cache": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          10,
+          16,
+          2,
+          32
+        ]
+      },
+      "block_table": {
+        "dtype": "torch.int64",
+        "shape": [
+          2,
+          5
+        ]
+      },
+      "query_lens": {
+        "dtype": "torch.int32",
+        "shape": [
+          2
+        ]
+      },
+      "kv_lens": {
+        "dtype": "torch.int64",
+        "shape": [
+          2
+        ]
+      },
+      "gate": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          34,
+          4,
+          32
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          34,
+          4,
+          32
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "qwen3.5-gated-attn-decode-paged-bf16",
+    "case_fingerprint": "b39c09aa084d7d210b1ebe3fdd599c995629e7bc4a7491be2815eef9c5d1847d",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "batch": 2,
+      "query": 1,
+      "kv": 69,
+      "q_heads": 4,
+      "kv_heads": 2,
+      "head_dim": 32,
+      "page": 16,
+      "block": 7
+    },
+    "seed": 2029,
+    "inputs": {
+      "query": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          2,
+          4,
+          32
+        ]
+      },
+      "key_cache": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          10,
+          16,
+          2,
+          32
+        ]
+      },
+      "value_cache": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          10,
+          16,
+          2,
+          32
+        ]
+      },
+      "block_table": {
+        "dtype": "torch.int64",
+        "shape": [
+          2,
+          5
+        ]
+      },
+      "query_lens": {
+        "dtype": "torch.int32",
+        "shape": [
+          2
+        ]
+      },
+      "kv_lens": {
+        "dtype": "torch.int64",
+        "shape": [
+          2
+        ]
+      },
+      "gate": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          2,
+          4,
+          32
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          2,
+          4,
+          32
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "qwen3.5-gated-attn-decode-paged-fp8-kv-bf16",
+    "case_fingerprint": "ebecd769e99db89a800a57b7d3022caf2cf3dbe88439efc314c6717b6d4b69d9",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "batch": 2,
+      "query": 1,
+      "kv": 69,
+      "q_heads": 4,
+      "kv_heads": 2,
+      "head_dim": 32,
+      "page": 16,
+      "block": 7
+    },
+    "seed": 2030,
+    "inputs": {
+      "query": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          2,
+          4,
+          32
+        ]
+      },
+      "key_cache": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          10,
+          16,
+          2,
+          32
+        ]
+      },
+      "value_cache": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          10,
+          16,
+          2,
+          32
+        ]
+      },
+      "block_table": {
+        "dtype": "torch.int64",
+        "shape": [
+          2,
+          5
+        ]
+      },
+      "query_lens": {
+        "dtype": "torch.int32",
+        "shape": [
+          2
+        ]
+      },
+      "kv_lens": {
+        "dtype": "torch.int64",
+        "shape": [
+          2
+        ]
+      },
+      "key_cache.quant.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          320,
+          1
+        ]
+      },
+      "key_cache.quant.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          320,
+          32
+        ]
+      },
+      "value_cache.quant.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          320,
+          1
+        ]
+      },
+      "value_cache.quant.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          320,
+          32
+        ]
+      },
+      "gate": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          2,
+          4,
+          32
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          2,
+          4,
+          32
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "qwen3.5-gated-attn-prefill-bf16",
+    "case_fingerprint": "9893867aa9f6e06946fb048ca6e16c802a750b4f92be2ce82b30b6d647fc36ee",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "batch": 2,
+      "query": 17,
+      "kv": 17,
+      "q_heads": 4,
+      "kv_heads": 2,
+      "head_dim": 32,
+      "page": 16,
+      "block": 7
+    },
+    "seed": 2027,
+    "inputs": {
+      "query": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          34,
+          4,
+          32
+        ]
+      },
+      "key_cache": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          4,
+          16,
+          2,
+          32
+        ]
+      },
+      "value_cache": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          4,
+          16,
+          2,
+          32
+        ]
+      },
+      "block_table": {
+        "dtype": "torch.int64",
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "query_lens": {
+        "dtype": "torch.int32",
+        "shape": [
+          2
+        ]
+      },
+      "kv_lens": {
+        "dtype": "torch.int64",
+        "shape": [
+          2
+        ]
+      },
+      "gate": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          34,
+          4,
+          32
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          34,
+          4,
+          32
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "qwen3.5-gated-attn-spec-verify-bf16",
+    "case_fingerprint": "f5f95889058e92a475a21649e76f361068d5d924fc456967219d429e9abb5386",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "batch": 2,
+      "query": 8,
+      "kv": 69,
+      "q_heads": 4,
+      "kv_heads": 2,
+      "head_dim": 32,
+      "page": 16,
+      "block": 7
+    },
+    "seed": 2031,
+    "inputs": {
+      "query": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          16,
+          4,
+          32
+        ]
+      },
+      "key_cache": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          10,
+          16,
+          2,
+          32
+        ]
+      },
+      "value_cache": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          10,
+          16,
+          2,
+          32
+        ]
+      },
+      "block_table": {
+        "dtype": "torch.int64",
+        "shape": [
+          2,
+          5
+        ]
+      },
+      "query_lens": {
+        "dtype": "torch.int32",
+        "shape": [
+          2
+        ]
+      },
+      "kv_lens": {
+        "dtype": "torch.int64",
+        "shape": [
+          2
+        ]
+      },
+      "gate": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          16,
+          4,
+          32
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          16,
+          4,
+          32
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "qwen3.5-gated-rmsnorm-bf16",
+    "case_fingerprint": "c628ebedf5408833f7f515918b8d61c2eba49a576524b146704108e1a8124022",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "tokens": 13,
+      "hidden": 128
+    },
+    "seed": 2041,
+    "inputs": {
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          13,
+          128
+        ]
+      },
+      "weight": {
+        "dtype": "torch.float32",
+        "shape": [
+          128
+        ]
+      },
+      "z": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          13,
+          128
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          13,
+          128
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "qwen3.5-gdn-decode-bf16-state-fp32",
+    "case_fingerprint": "22a1593e5c85f9bfb46378ca34189e66b915a141fdb01c53df5c90b7e32fbc0e",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "batch": 2,
+      "tokens": 1,
+      "key_heads": 2,
+      "value_heads": 4,
+      "key_dim": 32,
+      "value_dim": 32
+    },
+    "seed": 2023,
+    "inputs": {
+      "query": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          2,
+          2,
+          32
+        ]
+      },
+      "key": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          2,
+          2,
+          32
+        ]
+      },
+      "value": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          2,
+          4,
+          32
+        ]
+      },
+      "a": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          2,
+          4
+        ]
+      },
+      "b": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          2,
+          4
+        ]
+      },
+      "A_log": {
+        "dtype": "torch.float32",
+        "shape": [
+          4
+        ]
+      },
+      "dt_bias": {
+        "dtype": "torch.float32",
+        "shape": [
+          4
+        ]
+      },
+      "initial_state": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          4,
+          32,
+          32
+        ]
+      },
+      "cu_seqlens": {
+        "dtype": "torch.int32",
+        "shape": [
+          3
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          2,
+          4,
+          32
+        ]
+      },
+      "final_state": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          4,
+          32,
+          32
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "qwen3.5-gdn-prefill-bf16-state-fp32",
+    "case_fingerprint": "b9aa8c04153b8a979d1b5333ba0ed0765c97cf0769addb0a52789ff0745fb3ad",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "batch": 2,
+      "tokens": 9,
+      "key_heads": 2,
+      "value_heads": 4,
+      "key_dim": 32,
+      "value_dim": 32
+    },
+    "seed": 2022,
+    "inputs": {
+      "query": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          17,
+          2,
+          32
+        ]
+      },
+      "key": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          17,
+          2,
+          32
+        ]
+      },
+      "value": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          17,
+          4,
+          32
+        ]
+      },
+      "a": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          17,
+          4
+        ]
+      },
+      "b": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          17,
+          4
+        ]
+      },
+      "A_log": {
+        "dtype": "torch.float32",
+        "shape": [
+          4
+        ]
+      },
+      "dt_bias": {
+        "dtype": "torch.float32",
+        "shape": [
+          4
+        ]
+      },
+      "initial_state": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          4,
+          32,
+          32
+        ]
+      },
+      "cu_seqlens": {
+        "dtype": "torch.int32",
+        "shape": [
+          3
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          17,
+          4,
+          32
+        ]
+      },
+      "final_state": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          4,
+          32,
+          32
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "qwen3.5-gdn-prefill-fp8-input-state-fp32",
+    "case_fingerprint": "5cb10d515a783e9bc790d51cd73a56695ce0c01109bf734f880c7a5d2dd8830d",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "batch": 2,
+      "tokens": 9,
+      "key_heads": 2,
+      "value_heads": 4,
+      "key_dim": 32,
+      "value_dim": 32
+    },
+    "seed": 2024,
+    "inputs": {
+      "query": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          17,
+          2,
+          32
+        ]
+      },
+      "key": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          17,
+          2,
+          32
+        ]
+      },
+      "value": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          17,
+          4,
+          32
+        ]
+      },
+      "query.quant.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          34,
+          1
+        ]
+      },
+      "query.quant.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          34,
+          32
+        ]
+      },
+      "key.quant.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          34,
+          1
+        ]
+      },
+      "key.quant.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          34,
+          32
+        ]
+      },
+      "value.quant.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          68,
+          1
+        ]
+      },
+      "value.quant.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          68,
+          32
+        ]
+      },
+      "a": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          17,
+          4
+        ]
+      },
+      "b": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          17,
+          4
+        ]
+      },
+      "A_log": {
+        "dtype": "torch.float32",
+        "shape": [
+          4
+        ]
+      },
+      "dt_bias": {
+        "dtype": "torch.float32",
+        "shape": [
+          4
+        ]
+      },
+      "initial_state": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          4,
+          32,
+          32
+        ]
+      },
+      "cu_seqlens": {
+        "dtype": "torch.int32",
+        "shape": [
+          3
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          17,
+          4,
+          32
+        ]
+      },
+      "final_state": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          4,
+          32,
+          32
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "qwen3.5-moe-bf16",
+    "case_fingerprint": "253e2009e3ebc30e84630d0d4980082be0b2dc874f3bf088445077fc50649665",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "tokens": 9,
+      "hidden": 256,
+      "intermediate": 128,
+      "experts": 8,
+      "topk": 8
+    },
+    "seed": 2013,
+    "inputs": {
+      "logits": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          8
+        ]
+      },
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "expert_gate_up": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          8,
+          256,
+          256
+        ]
+      },
+      "expert_down": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          8,
+          256,
+          128
+        ]
+      },
+      "shared_gate_up": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "shared_down": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert0.gate_up.activation.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "expert0.gate_up.weight.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "expert0.down.activation.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert0.down.weight.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert1.gate_up.activation.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "expert1.gate_up.weight.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "expert1.down.activation.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert1.down.weight.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert2.gate_up.activation.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "expert2.gate_up.weight.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "expert2.down.activation.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert2.down.weight.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert3.gate_up.activation.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "expert3.gate_up.weight.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "expert3.down.activation.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert3.down.weight.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert4.gate_up.activation.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "expert4.gate_up.weight.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "expert4.down.activation.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert4.down.weight.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert5.gate_up.activation.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "expert5.gate_up.weight.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "expert5.down.activation.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert5.down.weight.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert6.gate_up.activation.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "expert6.gate_up.weight.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "expert6.down.activation.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert6.down.weight.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert7.gate_up.activation.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "expert7.gate_up.weight.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "expert7.down.activation.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert7.down.weight.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "shared.gate_up.activation.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "shared.gate_up.weight.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "shared.down.activation.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "shared.down.weight.values": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "shared_expert_gate": {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          256
+        ]
+      }
+    },
+    "outputs": {
+      "weights": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          8
+        ]
+      },
+      "expert_ids": {
+        "dtype": "torch.int64",
+        "shape": [
+          9,
+          8
+        ]
+      },
+      "routed": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "shared": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "y": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          256
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "qwen3.5-moe-fp8",
+    "case_fingerprint": "0440d6306e0b104f2e2a3e775a8f03b17fe9aeed5af6a5179188fa40c2f05f69",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "tokens": 9,
+      "hidden": 256,
+      "intermediate": 128,
+      "experts": 8,
+      "topk": 8
+    },
+    "seed": 2014,
+    "inputs": {
+      "logits": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          8
+        ]
+      },
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "expert_gate_up": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          8,
+          256,
+          256
+        ]
+      },
+      "expert_down": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          8,
+          256,
+          128
+        ]
+      },
+      "shared_gate_up": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "shared_down": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert0.gate_up.activation.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          2
+        ]
+      },
+      "expert0.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "expert0.gate_up.weight.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "expert0.gate_up.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "expert0.down.activation.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          1
+        ]
+      },
+      "expert0.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert0.down.weight.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "expert0.down.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert1.gate_up.activation.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          2
+        ]
+      },
+      "expert1.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "expert1.gate_up.weight.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "expert1.gate_up.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "expert1.down.activation.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          1
+        ]
+      },
+      "expert1.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert1.down.weight.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "expert1.down.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert2.gate_up.activation.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          2
+        ]
+      },
+      "expert2.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "expert2.gate_up.weight.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "expert2.gate_up.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "expert2.down.activation.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          1
+        ]
+      },
+      "expert2.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert2.down.weight.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "expert2.down.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert3.gate_up.activation.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          2
+        ]
+      },
+      "expert3.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "expert3.gate_up.weight.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "expert3.gate_up.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "expert3.down.activation.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          1
+        ]
+      },
+      "expert3.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert3.down.weight.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "expert3.down.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert4.gate_up.activation.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          2
+        ]
+      },
+      "expert4.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "expert4.gate_up.weight.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "expert4.gate_up.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "expert4.down.activation.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          1
+        ]
+      },
+      "expert4.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert4.down.weight.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "expert4.down.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert5.gate_up.activation.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          2
+        ]
+      },
+      "expert5.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "expert5.gate_up.weight.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "expert5.gate_up.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "expert5.down.activation.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          1
+        ]
+      },
+      "expert5.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert5.down.weight.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "expert5.down.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert6.gate_up.activation.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          2
+        ]
+      },
+      "expert6.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "expert6.gate_up.weight.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "expert6.gate_up.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "expert6.down.activation.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          1
+        ]
+      },
+      "expert6.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert6.down.weight.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "expert6.down.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert7.gate_up.activation.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          2
+        ]
+      },
+      "expert7.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "expert7.gate_up.weight.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "expert7.gate_up.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "expert7.down.activation.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          1
+        ]
+      },
+      "expert7.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert7.down.weight.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "expert7.down.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "shared.gate_up.activation.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          2
+        ]
+      },
+      "shared.gate_up.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "shared.gate_up.weight.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "shared.gate_up.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "shared.down.activation.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          1
+        ]
+      },
+      "shared.down.activation.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "shared.down.weight.scales": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "shared.down.weight.values": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "shared_expert_gate": {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          256
+        ]
+      }
+    },
+    "outputs": {
+      "weights": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          8
+        ]
+      },
+      "expert_ids": {
+        "dtype": "torch.int64",
+        "shape": [
+          9,
+          8
+        ]
+      },
+      "routed": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "shared": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "y": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          256
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "qwen3.5-moe-nvfp4",
+    "case_fingerprint": "10a7e27f4bbdf96360f01a78b9f59fde5f65d663d809e2382df1c2392e99974d",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "tokens": 9,
+      "hidden": 256,
+      "intermediate": 128,
+      "experts": 8,
+      "topk": 8
+    },
+    "seed": 2015,
+    "inputs": {
+      "logits": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          8
+        ]
+      },
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "expert_gate_up": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          8,
+          256,
+          256
+        ]
+      },
+      "expert_down": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          8,
+          256,
+          128
+        ]
+      },
+      "shared_gate_up": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "shared_down": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert0.gate_up.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert0.gate_up.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          16
+        ]
+      },
+      "expert0.gate_up.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert0.gate_up.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert0.gate_up.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          16
+        ]
+      },
+      "expert0.gate_up.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert0.down.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          64
+        ]
+      },
+      "expert0.down.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          8
+        ]
+      },
+      "expert0.down.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert0.down.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          64
+        ]
+      },
+      "expert0.down.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          8
+        ]
+      },
+      "expert0.down.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert1.gate_up.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert1.gate_up.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          16
+        ]
+      },
+      "expert1.gate_up.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert1.gate_up.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert1.gate_up.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          16
+        ]
+      },
+      "expert1.gate_up.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert1.down.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          64
+        ]
+      },
+      "expert1.down.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          8
+        ]
+      },
+      "expert1.down.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert1.down.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          64
+        ]
+      },
+      "expert1.down.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          8
+        ]
+      },
+      "expert1.down.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert2.gate_up.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert2.gate_up.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          16
+        ]
+      },
+      "expert2.gate_up.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert2.gate_up.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert2.gate_up.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          16
+        ]
+      },
+      "expert2.gate_up.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert2.down.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          64
+        ]
+      },
+      "expert2.down.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          8
+        ]
+      },
+      "expert2.down.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert2.down.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          64
+        ]
+      },
+      "expert2.down.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          8
+        ]
+      },
+      "expert2.down.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert3.gate_up.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert3.gate_up.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          16
+        ]
+      },
+      "expert3.gate_up.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert3.gate_up.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert3.gate_up.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          16
+        ]
+      },
+      "expert3.gate_up.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert3.down.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          64
+        ]
+      },
+      "expert3.down.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          8
+        ]
+      },
+      "expert3.down.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert3.down.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          64
+        ]
+      },
+      "expert3.down.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          8
+        ]
+      },
+      "expert3.down.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert4.gate_up.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert4.gate_up.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          16
+        ]
+      },
+      "expert4.gate_up.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert4.gate_up.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert4.gate_up.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          16
+        ]
+      },
+      "expert4.gate_up.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert4.down.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          64
+        ]
+      },
+      "expert4.down.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          8
+        ]
+      },
+      "expert4.down.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert4.down.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          64
+        ]
+      },
+      "expert4.down.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          8
+        ]
+      },
+      "expert4.down.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert5.gate_up.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert5.gate_up.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          16
+        ]
+      },
+      "expert5.gate_up.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert5.gate_up.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert5.gate_up.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          16
+        ]
+      },
+      "expert5.gate_up.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert5.down.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          64
+        ]
+      },
+      "expert5.down.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          8
+        ]
+      },
+      "expert5.down.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert5.down.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          64
+        ]
+      },
+      "expert5.down.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          8
+        ]
+      },
+      "expert5.down.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert6.gate_up.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert6.gate_up.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          16
+        ]
+      },
+      "expert6.gate_up.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert6.gate_up.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert6.gate_up.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          16
+        ]
+      },
+      "expert6.gate_up.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert6.down.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          64
+        ]
+      },
+      "expert6.down.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          8
+        ]
+      },
+      "expert6.down.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert6.down.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          64
+        ]
+      },
+      "expert6.down.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          8
+        ]
+      },
+      "expert6.down.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert7.gate_up.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "expert7.gate_up.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          16
+        ]
+      },
+      "expert7.gate_up.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert7.gate_up.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "expert7.gate_up.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          16
+        ]
+      },
+      "expert7.gate_up.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert7.down.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          64
+        ]
+      },
+      "expert7.down.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          8
+        ]
+      },
+      "expert7.down.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "expert7.down.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          64
+        ]
+      },
+      "expert7.down.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          8
+        ]
+      },
+      "expert7.down.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "shared.gate_up.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "shared.gate_up.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          16
+        ]
+      },
+      "shared.gate_up.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "shared.gate_up.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          128
+        ]
+      },
+      "shared.gate_up.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          16
+        ]
+      },
+      "shared.gate_up.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "shared.down.activation.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          9,
+          64
+        ]
+      },
+      "shared.down.activation.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          9,
+          8
+        ]
+      },
+      "shared.down.activation.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "shared.down.weight.packed": {
+        "dtype": "torch.uint8",
+        "shape": [
+          256,
+          64
+        ]
+      },
+      "shared.down.weight.block_scale_e4m3": {
+        "dtype": "torch.float8_e4m3fn",
+        "shape": [
+          256,
+          8
+        ]
+      },
+      "shared.down.weight.global_multiplier": {
+        "dtype": "torch.float32",
+        "shape": []
+      },
+      "shared_expert_gate": {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          256
+        ]
+      }
+    },
+    "outputs": {
+      "weights": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          8
+        ]
+      },
+      "expert_ids": {
+        "dtype": "torch.int64",
+        "shape": [
+          9,
+          8
+        ]
+      },
+      "routed": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "shared": {
+        "dtype": "torch.float32",
+        "shape": [
+          9,
+          256
+        ]
+      },
+      "y": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9,
+          256
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "qwen3.5-mrope-interleaved-bf16",
+    "case_fingerprint": "8da33294b48cd675cde609146a62b40912bb1a27e2705ebdc070eb666afab26e",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "tokens": 17,
+      "q_heads": 4,
+      "kv_heads": 2,
+      "head_dim": 256
+    },
+    "seed": 2042,
+    "inputs": {
+      "query": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          17,
+          4,
+          256
+        ]
+      },
+      "key": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          17,
+          2,
+          256
+        ]
+      },
+      "positions_thw": {
+        "dtype": "torch.int64",
+        "shape": [
+          3,
+          17
+        ]
+      }
+    },
+    "outputs": {
+      "query_rotated": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          17,
+          4,
+          256
+        ]
+      },
+      "key_rotated": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          17,
+          2,
+          256
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "qwen3.5-rmsnorm-bf16",
+    "case_fingerprint": "073c6fb81a1d5a470e9ee15623c0dec5d74cdd35ebeb702b055ea41577364b6d",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "tokens": 13,
+      "hidden": 128
+    },
+    "seed": 2040,
+    "inputs": {
+      "x": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          13,
+          128
+        ]
+      },
+      "weight_delta": {
+        "dtype": "torch.float32",
+        "shape": [
+          128
+        ]
+      }
+    },
+    "outputs": {
+      "y": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          13,
+          128
+        ]
+      }
+    }
+  },
+  {
+    "case_name": "qwen3.5-router-softmax-top8-fp32",
+    "case_fingerprint": "86795fba0e3871611f600330725eb8eb9561e51b17cb27e2b9e37fd60a85abf4",
+    "implementation_fingerprint": "4fbab6bba5006581dff84005410d08befefc70e7b57984b6f62f164ea60de0de",
+    "profile": "small",
+    "shape": {
+      "tokens": 13,
+      "experts": 16,
+      "topk": 8
+    },
+    "seed": 2019,
+    "inputs": {
+      "logits": {
+        "dtype": "torch.float32",
+        "shape": [
+          13,
+          16
+        ]
+      }
+    },
+    "outputs": {
+      "weights": {
+        "dtype": "torch.float32",
+        "shape": [
+          13,
+          8
+        ]
+      },
+      "expert_ids": {
+        "dtype": "torch.int64",
+        "shape": [
+          13,
+          8
+        ]
+      }
+    }
+  }
+]

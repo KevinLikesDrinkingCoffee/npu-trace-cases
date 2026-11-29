@@ -1,0 +1,49 @@
+def native_w8a8_block_matmul(
+    A: torch.Tensor,
+    B: torch.Tensor,
+    As: torch.Tensor,
+    Bs: torch.Tensor,
+    block_size: list[int],
+    output_dtype: torch.dtype,
+    compute_type: torch.dtype = torch.float32,
+) -> torch.Tensor:
+    """This function performs matrix multiplication with block-wise
+    quantization using native torch.
+    It is agnostic to the input data type and can be used for both int8 and
+    fp8 data types.
+
+    It takes two input tensors `A` and `B` (int8) with scales `As` and
+    `Bs` (float32).
+    The output is returned in the specified `output_dtype`.
+    """
+    A = A.to(compute_type)
+    B = B.to(compute_type)
+    assert A.shape[-1] == B.shape[-1]
+    assert B.ndim == 2 and B.is_contiguous() and Bs.ndim == 2
+    assert len(block_size) == 2
+    block_n, block_k = block_size[0], block_size[1]
+    assert (A.shape[-1] + block_k - 1) // block_k == As.shape[-1]
+    assert A.shape[:-1] == As.shape[:-1]
+
+    M = A.numel() // A.shape[-1]
+    N, K = B.shape
+    origin_C_shape = A.shape[:-1] + (N,)
+    A = A.reshape(M, A.shape[-1])
+    As = As.reshape(M, As.shape[-1])
+    n_tiles = (N + block_n - 1) // block_n
+    k_tiles = (K + block_k - 1) // block_k
+    assert n_tiles == Bs.shape[0], f"{n_tiles} == {Bs.shape[0]}"
+    assert k_tiles == Bs.shape[1], f"{k_tiles} == {Bs.shape[1]}"
+
+    # Accumulate one K tile at a time, as the block-scaled kernels do: one
+    # matmul over the dequantized operands would sum in a different order.
+    Bs = Bs.repeat_interleave(block_n, dim=0)[:N]
+    C = torch.zeros((M, N), dtype=compute_type, device=A.device)
+    for i in range(k_tiles):
+        k = slice(i * block_k, min((i + 1) * block_k, K))
+        tile = torch.matmul(A[:, k], B[:, k].t())
+        tile *= As[:, i : i + 1] * Bs[:, i]
+        C += tile
+
+    C = C.reshape(origin_C_shape).to(output_dtype)
+    return C

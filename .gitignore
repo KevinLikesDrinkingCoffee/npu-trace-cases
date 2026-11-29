@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+golden/
+.venv/
+.pytest_cache/
+.DS_Store
+.env
+.env.*
+draft_*_folder/
+docs/PUBLICATION.json
+reports/GITHUB_PUBLICATION.json

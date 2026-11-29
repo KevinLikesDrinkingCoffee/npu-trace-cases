@@ -1,0 +1,10 @@
+def _merge_two_lse(
+    lse0: torch.Tensor, lse1: torch.Tensor | None, s_q: int, h_q: int
+) -> torch.Tensor:
+    if lse1 is None:
+        return lse0
+    else:
+        return torch.logsumexp(
+            torch.stack([lse0.view(s_q, h_q), lse1.broadcast_to(s_q, h_q)], dim=0),
+            dim=0,
+        )

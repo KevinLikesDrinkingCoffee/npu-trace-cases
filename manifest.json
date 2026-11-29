@@ -1,0 +1,2849 @@
+[
+  {
+    "schema_version": 2,
+    "name": "deepseek-v4-compressor-c128-fp8-ue8m0",
+    "seed": 2037,
+    "operator": "compressor",
+    "model_family": "deepseek-v4",
+    "stage": "primitive",
+    "precision": [
+      "fp8-e4m3",
+      "ue8m0",
+      "bf16",
+      "fp32"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "compress_ratio": 128,
+        "tokens": 32
+      },
+      "small": {
+        "compress_ratio": 128,
+        "tokens": 3
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "_run_compress_eager": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/test_deepseek_v4_cpu_kernels.py#L256-L336",
+        "_run_save_partial_states_eager": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/test_deepseek_v4_cpu_kernels.py#L205-L221",
+        "_apply_gptj_rope": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/test_deepseek_v4_cpu_kernels.py#L71-L76",
+        "make_cos_sin_cache": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/test_fused_deepseek_v4_qnorm_rope_kv_insert.py#L50-L62"
+      },
+      "model_config": {
+        "model": "deepseek-ai/DeepSeek-V4-Flash",
+        "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/raw/60d8d70770c6776ff598c94bb586a859a38244f1/config.json",
+        "sha256": "b628e63398a645abc711d92207f8737dd8140f7a4ef1e0a5b3616019e0ddd818"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Call extracted compression/state-store functions; real head_dim=512 and NoPE/RoPE byte layout. RoPE cache is supplied as an input using upstream test cache, not full model YaRN preprocessing."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    }
+  },
+  {
+    "schema_version": 2,
+    "name": "deepseek-v4-compressor-c4-fp8-ue8m0",
+    "seed": 2036,
+    "operator": "compressor",
+    "model_family": "deepseek-v4",
+    "stage": "primitive",
+    "precision": [
+      "fp8-e4m3",
+      "ue8m0",
+      "bf16",
+      "fp32"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "compress_ratio": 4,
+        "tokens": 32
+      },
+      "small": {
+        "compress_ratio": 4,
+        "tokens": 3
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "_run_compress_eager": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/test_deepseek_v4_cpu_kernels.py#L256-L336",
+        "_run_save_partial_states_eager": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/test_deepseek_v4_cpu_kernels.py#L205-L221",
+        "_apply_gptj_rope": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/test_deepseek_v4_cpu_kernels.py#L71-L76",
+        "make_cos_sin_cache": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/test_fused_deepseek_v4_qnorm_rope_kv_insert.py#L50-L62"
+      },
+      "model_config": {
+        "model": "deepseek-ai/DeepSeek-V4-Flash",
+        "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/raw/60d8d70770c6776ff598c94bb586a859a38244f1/config.json",
+        "sha256": "b628e63398a645abc711d92207f8737dd8140f7a4ef1e0a5b3616019e0ddd818"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Call extracted compression/state-store functions; real head_dim=512 and NoPE/RoPE byte layout. RoPE cache is supplied as an input using upstream test cache, not full model YaRN preprocessing."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    }
+  },
+  {
+    "schema_version": 2,
+    "name": "deepseek-v4-flash-prefill-q-lora-fp8-ue8m0",
+    "seed": 2006,
+    "operator": "linear",
+    "model_family": "deepseek-v4",
+    "stage": "prefill",
+    "precision": [
+      "fp8-e4m3",
+      "ue8m0",
+      "bf16",
+      "fp32"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "m": 2048,
+        "k": 4096,
+        "n": 1024
+      },
+      "small": {
+        "m": 7,
+        "k": 256,
+        "n": 256
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "native_w8a8_block_matmul": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L92-L140"
+      },
+      "model_config": {
+        "model": "deepseek-ai/DeepSeek-V4-Flash",
+        "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/raw/60d8d70770c6776ff598c94bb586a859a38244f1/config.json",
+        "sha256": "b628e63398a645abc711d92207f8737dd8140f7a4ef1e0a5b3616019e0ddd818"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Synthetic model-dimensional matrices; vLLM ascending-K block-scaled GEMM; packed scale adapters."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "quantization": {
+      "activation": "fp8-e4m3",
+      "weight": "fp8-e4m3",
+      "activation_group": 128,
+      "weight_group": 128,
+      "weight_block": 128,
+      "scale_mode": "ue8m0"
+    }
+  },
+  {
+    "schema_version": 2,
+    "name": "deepseek-v4-flash-prefill-q-up-fp8-ue8m0",
+    "seed": 2007,
+    "operator": "linear",
+    "model_family": "deepseek-v4",
+    "stage": "prefill",
+    "precision": [
+      "fp8-e4m3",
+      "ue8m0",
+      "bf16",
+      "fp32"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "m": 2048,
+        "k": 1024,
+        "n": 32768
+      },
+      "small": {
+        "m": 7,
+        "k": 256,
+        "n": 256
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "native_w8a8_block_matmul": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L92-L140"
+      },
+      "model_config": {
+        "model": "deepseek-ai/DeepSeek-V4-Flash",
+        "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/raw/60d8d70770c6776ff598c94bb586a859a38244f1/config.json",
+        "sha256": "b628e63398a645abc711d92207f8737dd8140f7a4ef1e0a5b3616019e0ddd818"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Synthetic model-dimensional matrices; vLLM ascending-K block-scaled GEMM; packed scale adapters."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "quantization": {
+      "activation": "fp8-e4m3",
+      "weight": "fp8-e4m3",
+      "activation_group": 128,
+      "weight_group": 128,
+      "weight_block": 128,
+      "scale_mode": "ue8m0"
+    }
+  },
+  {
+    "schema_version": 2,
+    "name": "deepseek-v4-indexer-fp8-topk",
+    "seed": 2035,
+    "operator": "indexer",
+    "model_family": "deepseek-v4",
+    "stage": "primitive",
+    "precision": [
+      "fp8-e4m3",
+      "fp32",
+      "int64"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "batch": 32,
+        "heads": 64,
+        "head_dim": 128,
+        "kv": 16384,
+        "topk": 512
+      },
+      "small": {
+        "batch": 3,
+        "heads": 4,
+        "head_dim": 128,
+        "kv": 37,
+        "topk": 8
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "_reference_paged_mqa_logits": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/test_deepseek_v4_cpu_kernels.py#L1108-L1125"
+      },
+      "model_config": {
+        "model": "deepseek-ai/DeepSeek-V4-Flash",
+        "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/raw/60d8d70770c6776ff598c94bb586a859a38244f1/config.json",
+        "sha256": "b628e63398a645abc711d92207f8737dd8140f7a4ef1e0a5b3616019e0ddd818"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Call extracted FP8 paged-MQA score reference; query scale folded into head weight; mask invalid tail before top-k."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    }
+  },
+  {
+    "schema_version": 2,
+    "name": "deepseek-v4-mhc-post-bf16",
+    "seed": 2039,
+    "operator": "mhc",
+    "model_family": "deepseek-v4",
+    "stage": "primitive",
+    "precision": [
+      "bf16",
+      "fp32"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "tokens": 2048,
+        "hidden": 4096
+      },
+      "small": {
+        "tokens": 7,
+        "hidden": 128
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "mhc_pre_ref": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/mhc/test_mhc_kernels.py#L931-L972",
+        "mhc_post_ref": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/mhc/test_mhc_kernels.py#L975-L983",
+        "sinkhorn_normalize_ref": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/mhc/test_mhc_kernels.py#L922-L928"
+      },
+      "model_config": {
+        "model": "deepseek-ai/DeepSeek-V4-Flash",
+        "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/raw/60d8d70770c6776ff598c94bb586a859a38244f1/config.json",
+        "sha256": "b628e63398a645abc711d92207f8737dd8140f7a4ef1e0a5b3616019e0ddd818"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Call extracted vLLM/TileLang pre/post reference; hc_mult=4 and 20 Sinkhorn iterations."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "mhc_stage": "post"
+  },
+  {
+    "schema_version": 2,
+    "name": "deepseek-v4-mhc-pre-bf16",
+    "seed": 2038,
+    "operator": "mhc",
+    "model_family": "deepseek-v4",
+    "stage": "primitive",
+    "precision": [
+      "bf16",
+      "fp32"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "tokens": 2048,
+        "hidden": 4096
+      },
+      "small": {
+        "tokens": 7,
+        "hidden": 128
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "mhc_pre_ref": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/mhc/test_mhc_kernels.py#L931-L972",
+        "mhc_post_ref": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/mhc/test_mhc_kernels.py#L975-L983",
+        "sinkhorn_normalize_ref": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/mhc/test_mhc_kernels.py#L922-L928"
+      },
+      "model_config": {
+        "model": "deepseek-ai/DeepSeek-V4-Flash",
+        "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/raw/60d8d70770c6776ff598c94bb586a859a38244f1/config.json",
+        "sha256": "b628e63398a645abc711d92207f8737dd8140f7a4ef1e0a5b3616019e0ddd818"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Call extracted vLLM/TileLang pre/post reference; hc_mult=4 and 20 Sinkhorn iterations."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "mhc_stage": "pre"
+  },
+  {
+    "schema_version": 2,
+    "name": "deepseek-v4-moe-fp8",
+    "seed": 2017,
+    "operator": "moe",
+    "model_family": "deepseek-v4",
+    "stage": "prefill+decode",
+    "precision": [
+      "fp8-e4m3",
+      "fp8-e4m3",
+      "bf16",
+      "fp32"
+    ],
+    "variant": "npu_design_variant",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "tokens": 128,
+        "hidden": 4096,
+        "intermediate": 2048,
+        "experts": 256,
+        "topk": 6
+      },
+      "small": {
+        "tokens": 9,
+        "hidden": 256,
+        "intermediate": 128,
+        "experts": 8,
+        "topk": 6
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "torch_topk": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/moe/test_fused_topk.py#L19-L45",
+        "_torch_topk_softplus_sqrt": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/moe/test_topk_softplus_sqrt.py#L25-L85",
+        "silu_clamp": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/activation.py#L239-L243",
+        "native_w8a8_block_matmul": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L92-L140"
+      },
+      "model_config": {
+        "model": "deepseek-ai/DeepSeek-V4-Flash",
+        "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/raw/60d8d70770c6776ff598c94bb586a859a38244f1/config.json",
+        "sha256": "b628e63398a645abc711d92207f8737dd8140f7a4ef1e0a5b3616019e0ddd818"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "vLLM routing and clamped activation; local expert gather/scatter fixture; three GEMMs, second activation requantization, explicit shared expert; excludes decoder residual."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "quantization": {
+      "activation": "fp8-e4m3",
+      "weight": "fp8-e4m3",
+      "activation_group": 128,
+      "weight_group": 128,
+      "weight_block": 128,
+      "scale_mode": "ue8m0"
+    },
+    "shared_quantization": {
+      "activation": "fp8-e4m3",
+      "weight": "fp8-e4m3",
+      "activation_group": 128,
+      "weight_group": 128,
+      "weight_block": 128,
+      "scale_mode": "ue8m0"
+    }
+  },
+  {
+    "schema_version": 2,
+    "name": "deepseek-v4-moe-mxfp4-fp8",
+    "seed": 2016,
+    "operator": "moe",
+    "model_family": "deepseek-v4",
+    "stage": "prefill+decode",
+    "precision": [
+      "fp8-e4m3",
+      "mxfp4",
+      "bf16",
+      "fp32"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "tokens": 128,
+        "hidden": 4096,
+        "intermediate": 2048,
+        "experts": 256,
+        "topk": 6
+      },
+      "small": {
+        "tokens": 9,
+        "hidden": 256,
+        "intermediate": 128,
+        "experts": 8,
+        "topk": 6
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "torch_topk": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/moe/test_fused_topk.py#L19-L45",
+        "_torch_topk_softplus_sqrt": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/moe/test_topk_softplus_sqrt.py#L25-L85",
+        "silu_clamp": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/activation.py#L239-L243",
+        "native_w8a8_block_matmul": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L92-L140",
+        "cast_to_fp4": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L777-L788",
+        "break_fp4_bytes": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quantization/nvfp4_utils.py#L70-L91"
+      },
+      "model_config": {
+        "model": "deepseek-ai/DeepSeek-V4-Flash",
+        "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/raw/60d8d70770c6776ff598c94bb586a859a38244f1/config.json",
+        "sha256": "b628e63398a645abc711d92207f8737dd8140f7a4ef1e0a5b3616019e0ddd818"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "vLLM routing and clamped activation; local expert gather/scatter fixture; three GEMMs, second activation requantization, explicit shared expert; excludes decoder residual."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "quantization": {
+      "activation": "fp8-e4m3",
+      "weight": "mxfp4",
+      "activation_group": 128,
+      "weight_group": 32,
+      "weight_block": 0,
+      "scale_mode": "ue8m0"
+    },
+    "shared_quantization": {
+      "activation": "fp8-e4m3",
+      "weight": "fp8-e4m3",
+      "activation_group": 128,
+      "weight_group": 128,
+      "weight_block": 128,
+      "scale_mode": "ue8m0"
+    }
+  },
+  {
+    "schema_version": 2,
+    "name": "deepseek-v4-moe-nvfp4",
+    "seed": 2018,
+    "operator": "moe",
+    "model_family": "deepseek-v4",
+    "stage": "prefill+decode",
+    "precision": [
+      "nvfp4",
+      "nvfp4",
+      "bf16",
+      "fp32"
+    ],
+    "variant": "npu_design_variant",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "tokens": 128,
+        "hidden": 4096,
+        "intermediate": 2048,
+        "experts": 256,
+        "topk": 6
+      },
+      "small": {
+        "tokens": 9,
+        "hidden": 256,
+        "intermediate": 128,
+        "experts": 8,
+        "topk": 6
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "torch_topk": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/moe/test_fused_topk.py#L19-L45",
+        "_torch_topk_softplus_sqrt": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/moe/test_topk_softplus_sqrt.py#L25-L85",
+        "silu_clamp": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/activation.py#L239-L243",
+        "native_w8a8_block_matmul": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L92-L140",
+        "ref_nvfp4_quant": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L791-L805",
+        "cast_to_fp4": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L777-L788",
+        "break_fp4_bytes": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quantization/nvfp4_utils.py#L70-L91"
+      },
+      "model_config": {
+        "model": "deepseek-ai/DeepSeek-V4-Flash",
+        "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/raw/60d8d70770c6776ff598c94bb586a859a38244f1/config.json",
+        "sha256": "b628e63398a645abc711d92207f8737dd8140f7a4ef1e0a5b3616019e0ddd818"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "vLLM routing and clamped activation; local expert gather/scatter fixture; three GEMMs, second activation requantization, explicit shared expert; excludes decoder residual."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "quantization": {
+      "activation": "nvfp4",
+      "weight": "nvfp4",
+      "activation_group": 16,
+      "weight_group": 16,
+      "weight_block": 0,
+      "scale_mode": "float32"
+    },
+    "shared_quantization": {
+      "activation": "fp8-e4m3",
+      "weight": "fp8-e4m3",
+      "activation_group": 128,
+      "weight_group": 128,
+      "weight_block": 128,
+      "scale_mode": "ue8m0"
+    }
+  },
+  {
+    "schema_version": 2,
+    "name": "deepseek-v4-router-hash-top6-fp32",
+    "seed": 2021,
+    "operator": "routing",
+    "model_family": "deepseek-v4",
+    "stage": "primitive",
+    "precision": [
+      "fp32",
+      "int32"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "tokens": 4096,
+        "experts": 256,
+        "topk": 6
+      },
+      "small": {
+        "tokens": 13,
+        "experts": 16,
+        "topk": 6
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "torch_topk": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/moe/test_fused_topk.py#L19-L45",
+        "_torch_topk_softplus_sqrt": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/moe/test_topk_softplus_sqrt.py#L25-L85"
+      },
+      "model_config": {
+        "model": "deepseek-ai/DeepSeek-V4-Flash",
+        "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/raw/60d8d70770c6776ff598c94bb586a859a38244f1/config.json",
+        "sha256": "b628e63398a645abc711d92207f8737dd8140f7a4ef1e0a5b3616019e0ddd818"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Call extracted vLLM routing function with synthetic logits; no group-router approximation."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "hash_routing": true
+  },
+  {
+    "schema_version": 2,
+    "name": "deepseek-v4-router-sqrtsoftplus-top6-fp32",
+    "seed": 2020,
+    "operator": "routing",
+    "model_family": "deepseek-v4",
+    "stage": "primitive",
+    "precision": [
+      "fp32",
+      "int32"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "tokens": 4096,
+        "experts": 256,
+        "topk": 6
+      },
+      "small": {
+        "tokens": 13,
+        "experts": 16,
+        "topk": 6
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "torch_topk": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/moe/test_fused_topk.py#L19-L45",
+        "_torch_topk_softplus_sqrt": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/moe/test_topk_softplus_sqrt.py#L25-L85"
+      },
+      "model_config": {
+        "model": "deepseek-ai/DeepSeek-V4-Flash",
+        "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/raw/60d8d70770c6776ff598c94bb586a859a38244f1/config.json",
+        "sha256": "b628e63398a645abc711d92207f8737dd8140f7a4ef1e0a5b3616019e0ddd818"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Call extracted vLLM routing function with synthetic logits; no group-router approximation."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "hash_routing": false
+  },
+  {
+    "schema_version": 2,
+    "name": "deepseek-v4-sparse-mqa-bf16",
+    "seed": 2033,
+    "operator": "sparse_attention",
+    "model_family": "deepseek-v4",
+    "stage": "prefill+decode",
+    "precision": [
+      "bf16",
+      "fp32"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "tokens": 32,
+        "heads": 64,
+        "head_dim": 512,
+        "kv": 16384,
+        "topk": 640
+      },
+      "small": {
+        "tokens": 5,
+        "heads": 4,
+        "head_dim": 128,
+        "kv": 67,
+        "topk": 17
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "reference_mla_sparse_prefill": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/attention/test_xpu_mla_sparse.py#L27-L78",
+        "_merge_two_lse": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/attention/test_xpu_mla_sparse.py#L14-L23"
+      },
+      "model_config": {
+        "model": "deepseek-ai/DeepSeek-V4-Flash",
+        "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/raw/60d8d70770c6776ff598c94bb586a859a38244f1/config.json",
+        "sha256": "b628e63398a645abc711d92207f8737dd8140f7a4ef1e0a5b3616019e0ddd818"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Call extracted sparse MQA reference with caller-supplied indices and attention sink; compression and top-k selection are separate cases. No full-model equivalence claim."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "kv_quantization": null
+  },
+  {
+    "schema_version": 2,
+    "name": "deepseek-v4-sparse-mqa-fp8-ue8m0-kv",
+    "seed": 2034,
+    "operator": "sparse_attention",
+    "model_family": "deepseek-v4",
+    "stage": "prefill+decode",
+    "precision": [
+      "bf16",
+      "fp32",
+      "fp8-e4m3",
+      "ue8m0"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "tokens": 32,
+        "heads": 64,
+        "head_dim": 512,
+        "kv": 16384,
+        "topk": 640
+      },
+      "small": {
+        "tokens": 5,
+        "heads": 4,
+        "head_dim": 128,
+        "kv": 67,
+        "topk": 17
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "reference_mla_sparse_prefill": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/attention/test_xpu_mla_sparse.py#L27-L78",
+        "_merge_two_lse": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/attention/test_xpu_mla_sparse.py#L14-L23"
+      },
+      "model_config": {
+        "model": "deepseek-ai/DeepSeek-V4-Flash",
+        "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/raw/60d8d70770c6776ff598c94bb586a859a38244f1/config.json",
+        "sha256": "b628e63398a645abc711d92207f8737dd8140f7a4ef1e0a5b3616019e0ddd818"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Call extracted sparse MQA reference with caller-supplied indices and attention sink; compression and top-k selection are separate cases. No full-model equivalence claim."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "kv_quantization": "fp8-e4m3"
+  },
+  {
+    "schema_version": 2,
+    "name": "deepseek-v4-swiglu-clamp-bf16",
+    "seed": 2043,
+    "operator": "swiglu",
+    "model_family": "deepseek-v4",
+    "stage": "primitive",
+    "precision": [
+      "bf16",
+      "fp32"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "tokens": 2048,
+        "intermediate": 2048
+      },
+      "small": {
+        "tokens": 7,
+        "intermediate": 128
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "silu_clamp": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/activation.py#L239-L243"
+      },
+      "model_config": {
+        "model": "deepseek-ai/DeepSeek-V4-Flash",
+        "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/raw/60d8d70770c6776ff598c94bb586a859a38244f1/config.json",
+        "sha256": "b628e63398a645abc711d92207f8737dd8140f7a4ef1e0a5b3616019e0ddd818"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Call extracted SiluAndMulWithClamp with limit=10, alpha=1, beta=0."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    }
+  },
+  {
+    "schema_version": 2,
+    "name": "linear-fp8-e5m2-w8a8-tails",
+    "seed": 2011,
+    "operator": "linear",
+    "model_family": "generic",
+    "stage": "primitive",
+    "precision": [
+      "fp8-e5m2",
+      "fp8-e5m2",
+      "fp32"
+    ],
+    "variant": "npu_design_variant",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "m": 127,
+        "k": 4096,
+        "n": 1024
+      },
+      "small": {
+        "m": 7,
+        "k": 131,
+        "n": 37
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "native_w8a8_block_matmul": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L92-L140"
+      },
+      "model_config": null,
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Synthetic model-dimensional matrices; vLLM ascending-K block-scaled GEMM; packed scale adapters."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "quantization": {
+      "activation": "fp8-e5m2",
+      "weight": "fp8-e5m2",
+      "activation_group": 32,
+      "weight_group": 32,
+      "weight_block": 0,
+      "scale_mode": "float32"
+    }
+  },
+  {
+    "schema_version": 2,
+    "name": "linear-int8-w8a8-tails",
+    "seed": 2012,
+    "operator": "linear",
+    "model_family": "generic",
+    "stage": "primitive",
+    "precision": [
+      "int8",
+      "int8",
+      "fp32"
+    ],
+    "variant": "npu_design_variant",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "m": 127,
+        "k": 4096,
+        "n": 1024
+      },
+      "small": {
+        "m": 7,
+        "k": 131,
+        "n": 37
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "native_w8a8_block_matmul": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L92-L140"
+      },
+      "model_config": null,
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Synthetic model-dimensional matrices; vLLM ascending-K block-scaled GEMM; packed scale adapters."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "quantization": {
+      "activation": "int8",
+      "weight": "int8",
+      "activation_group": 32,
+      "weight_group": 32,
+      "weight_block": 0,
+      "scale_mode": "float32"
+    }
+  },
+  {
+    "schema_version": 2,
+    "name": "linear-mxfp4-fp8-w4a8-tails",
+    "seed": 2010,
+    "operator": "linear",
+    "model_family": "generic",
+    "stage": "primitive",
+    "precision": [
+      "fp8-e4m3",
+      "mxfp4",
+      "fp32"
+    ],
+    "variant": "npu_design_variant",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "m": 127,
+        "k": 4096,
+        "n": 1024
+      },
+      "small": {
+        "m": 7,
+        "k": 131,
+        "n": 37
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "native_w8a8_block_matmul": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L92-L140",
+        "cast_to_fp4": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L777-L788",
+        "break_fp4_bytes": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quantization/nvfp4_utils.py#L70-L91"
+      },
+      "model_config": null,
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Synthetic model-dimensional matrices; vLLM ascending-K block-scaled GEMM; packed scale adapters."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "quantization": {
+      "activation": "fp8-e4m3",
+      "weight": "mxfp4",
+      "activation_group": 128,
+      "weight_group": 32,
+      "weight_block": 0,
+      "scale_mode": "ue8m0"
+    }
+  },
+  {
+    "schema_version": 2,
+    "name": "linear-mxfp4-w4a4-tails",
+    "seed": 2009,
+    "operator": "linear",
+    "model_family": "generic",
+    "stage": "primitive",
+    "precision": [
+      "mxfp4",
+      "mxfp4",
+      "fp32"
+    ],
+    "variant": "npu_design_variant",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "m": 127,
+        "k": 4096,
+        "n": 1024
+      },
+      "small": {
+        "m": 7,
+        "k": 131,
+        "n": 37
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "native_w8a8_block_matmul": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L92-L140",
+        "cast_to_fp4": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L777-L788",
+        "break_fp4_bytes": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quantization/nvfp4_utils.py#L70-L91"
+      },
+      "model_config": null,
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Synthetic model-dimensional matrices; vLLM ascending-K block-scaled GEMM; packed scale adapters."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "quantization": {
+      "activation": "mxfp4",
+      "weight": "mxfp4",
+      "activation_group": 32,
+      "weight_group": 32,
+      "weight_block": 0,
+      "scale_mode": "float32"
+    }
+  },
+  {
+    "schema_version": 2,
+    "name": "linear-nvfp4-w4a4-tails",
+    "seed": 2008,
+    "operator": "linear",
+    "model_family": "generic",
+    "stage": "primitive",
+    "precision": [
+      "nvfp4",
+      "nvfp4",
+      "fp32"
+    ],
+    "variant": "npu_design_variant",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "m": 127,
+        "k": 4096,
+        "n": 1024
+      },
+      "small": {
+        "m": 7,
+        "k": 131,
+        "n": 37
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "native_w8a8_block_matmul": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L92-L140",
+        "ref_nvfp4_quant": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L791-L805",
+        "cast_to_fp4": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L777-L788",
+        "break_fp4_bytes": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quantization/nvfp4_utils.py#L70-L91"
+      },
+      "model_config": null,
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Synthetic model-dimensional matrices; vLLM ascending-K block-scaled GEMM; packed scale adapters."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "quantization": {
+      "activation": "nvfp4",
+      "weight": "nvfp4",
+      "activation_group": 16,
+      "weight_group": 16,
+      "weight_block": 0,
+      "scale_mode": "float32"
+    }
+  },
+  {
+    "schema_version": 2,
+    "name": "paged-kv-cache-append-gather-bf16",
+    "seed": 2032,
+    "operator": "cache_io",
+    "model_family": "generic",
+    "stage": "primitive",
+    "precision": [
+      "bf16",
+      "fp32"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "batch": 32,
+        "kv_heads": 2,
+        "head_dim": 256,
+        "page": 16
+      },
+      "small": {
+        "batch": 4,
+        "kv_heads": 2,
+        "head_dim": 32,
+        "page": 16
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "ref_paged_attn": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/attention/test_triton_unified_attention.py#L549-L605"
+      },
+      "model_config": null,
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Local append/gather fixture using the extracted paged-attention token-major layout, with exact K AND V round-trip checks; physical pages are preallocated, no allocator/free-list simulation."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    }
+  },
+  {
+    "schema_version": 2,
+    "name": "quant-fp8-e4m3-roundtrip-boundaries",
+    "seed": 2046,
+    "operator": "quant_primitive",
+    "model_family": "generic",
+    "stage": "primitive",
+    "precision": [
+      "fp8-e4m3",
+      "fp32"
+    ],
+    "variant": "npu_design_variant",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "rows": 128,
+        "cols": 4096
+      },
+      "small": {
+        "rows": 7,
+        "cols": 131
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "cast_to_fp4": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L777-L788",
+        "ref_nvfp4_quant": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L791-L805",
+        "break_fp4_bytes": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quantization/nvfp4_utils.py#L70-L91",
+        "native_per_token_group_quant_int8": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L165-L195"
+      },
+      "model_config": null,
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Extracted E2M1/NVFP4/INT8 functions; MX scale bit-rounding translated from vLLM Triton; E5M2 explicit design variant; zero-padding of physical K."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "format": "fp8-e4m3",
+    "group": 32
+  },
+  {
+    "schema_version": 2,
+    "name": "quant-fp8-e5m2-roundtrip-boundaries",
+    "seed": 2047,
+    "operator": "quant_primitive",
+    "model_family": "generic",
+    "stage": "primitive",
+    "precision": [
+      "fp8-e5m2",
+      "fp32"
+    ],
+    "variant": "npu_design_variant",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "rows": 128,
+        "cols": 4096
+      },
+      "small": {
+        "rows": 7,
+        "cols": 131
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "cast_to_fp4": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L777-L788",
+        "ref_nvfp4_quant": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L791-L805",
+        "break_fp4_bytes": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quantization/nvfp4_utils.py#L70-L91",
+        "native_per_token_group_quant_int8": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L165-L195"
+      },
+      "model_config": null,
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Extracted E2M1/NVFP4/INT8 functions; MX scale bit-rounding translated from vLLM Triton; E5M2 explicit design variant; zero-padding of physical K."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "format": "fp8-e5m2",
+    "group": 32
+  },
+  {
+    "schema_version": 2,
+    "name": "quant-int8-roundtrip-boundaries",
+    "seed": 2049,
+    "operator": "quant_primitive",
+    "model_family": "generic",
+    "stage": "primitive",
+    "precision": [
+      "int8",
+      "fp32"
+    ],
+    "variant": "npu_design_variant",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "rows": 128,
+        "cols": 4096
+      },
+      "small": {
+        "rows": 7,
+        "cols": 131
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "cast_to_fp4": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L777-L788",
+        "ref_nvfp4_quant": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L791-L805",
+        "break_fp4_bytes": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quantization/nvfp4_utils.py#L70-L91",
+        "native_per_token_group_quant_int8": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L165-L195"
+      },
+      "model_config": null,
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Extracted E2M1/NVFP4/INT8 functions; MX scale bit-rounding translated from vLLM Triton; E5M2 explicit design variant; zero-padding of physical K."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "format": "int8",
+    "group": 32
+  },
+  {
+    "schema_version": 2,
+    "name": "quant-mxfp4-roundtrip-boundaries",
+    "seed": 2045,
+    "operator": "quant_primitive",
+    "model_family": "generic",
+    "stage": "primitive",
+    "precision": [
+      "mxfp4",
+      "fp32"
+    ],
+    "variant": "npu_design_variant",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "rows": 128,
+        "cols": 4096
+      },
+      "small": {
+        "rows": 7,
+        "cols": 131
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "cast_to_fp4": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L777-L788",
+        "ref_nvfp4_quant": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L791-L805",
+        "break_fp4_bytes": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quantization/nvfp4_utils.py#L70-L91",
+        "native_per_token_group_quant_int8": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L165-L195"
+      },
+      "model_config": null,
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Extracted E2M1/NVFP4/INT8 functions; MX scale bit-rounding translated from vLLM Triton; E5M2 explicit design variant; zero-padding of physical K."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "format": "mxfp4",
+    "group": 32
+  },
+  {
+    "schema_version": 2,
+    "name": "quant-mxfp8-roundtrip-boundaries",
+    "seed": 2048,
+    "operator": "quant_primitive",
+    "model_family": "generic",
+    "stage": "primitive",
+    "precision": [
+      "mxfp8",
+      "fp32"
+    ],
+    "variant": "npu_design_variant",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "rows": 128,
+        "cols": 4096
+      },
+      "small": {
+        "rows": 7,
+        "cols": 131
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "cast_to_fp4": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L777-L788",
+        "ref_nvfp4_quant": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L791-L805",
+        "break_fp4_bytes": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quantization/nvfp4_utils.py#L70-L91",
+        "native_per_token_group_quant_int8": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L165-L195"
+      },
+      "model_config": null,
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Extracted E2M1/NVFP4/INT8 functions; MX scale bit-rounding translated from vLLM Triton; E5M2 explicit design variant; zero-padding of physical K."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "format": "mxfp8",
+    "group": 32
+  },
+  {
+    "schema_version": 2,
+    "name": "quant-nvfp4-roundtrip-boundaries",
+    "seed": 2044,
+    "operator": "quant_primitive",
+    "model_family": "generic",
+    "stage": "primitive",
+    "precision": [
+      "nvfp4",
+      "fp32"
+    ],
+    "variant": "npu_design_variant",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "rows": 128,
+        "cols": 4096
+      },
+      "small": {
+        "rows": 7,
+        "cols": 131
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "cast_to_fp4": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L777-L788",
+        "ref_nvfp4_quant": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L791-L805",
+        "break_fp4_bytes": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quantization/nvfp4_utils.py#L70-L91",
+        "native_per_token_group_quant_int8": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L165-L195"
+      },
+      "model_config": null,
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Extracted E2M1/NVFP4/INT8 functions; MX scale bit-rounding translated from vLLM Triton; E5M2 explicit design variant; zero-padding of physical K."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "format": "nvfp4",
+    "group": 16
+  },
+  {
+    "schema_version": 2,
+    "name": "qwen3.5-35b-a3b-decode-lm-head-fp8",
+    "seed": 2005,
+    "operator": "linear",
+    "model_family": "qwen3.5",
+    "stage": "decode",
+    "precision": [
+      "fp8-e4m3",
+      "bf16",
+      "fp32"
+    ],
+    "variant": "npu_design_variant",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "m": 32,
+        "k": 2048,
+        "n": 248320
+      },
+      "small": {
+        "m": 5,
+        "k": 128,
+        "n": 1024
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "native_w8a8_block_matmul": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L92-L140"
+      },
+      "model_config": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/2508b2437e382c605eb0fc52b83f5545960f6b4a/config.json",
+        "sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Synthetic model-dimensional matrices; vLLM ascending-K block-scaled GEMM; packed scale adapters."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "quantization": {
+      "activation": "fp8-e4m3",
+      "weight": "fp8-e4m3",
+      "activation_group": 128,
+      "weight_group": 128,
+      "weight_block": 128,
+      "scale_mode": "float32"
+    }
+  },
+  {
+    "schema_version": 2,
+    "name": "qwen3.5-35b-a3b-decode-o-proj-fp8",
+    "seed": 2004,
+    "operator": "linear",
+    "model_family": "qwen3.5",
+    "stage": "decode",
+    "precision": [
+      "fp8-e4m3",
+      "bf16",
+      "fp32"
+    ],
+    "variant": "npu_design_variant",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "m": 32,
+        "k": 4096,
+        "n": 2048
+      },
+      "small": {
+        "m": 5,
+        "k": 128,
+        "n": 256
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "native_w8a8_block_matmul": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L92-L140"
+      },
+      "model_config": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/2508b2437e382c605eb0fc52b83f5545960f6b4a/config.json",
+        "sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Synthetic model-dimensional matrices; vLLM ascending-K block-scaled GEMM; packed scale adapters."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "quantization": {
+      "activation": "fp8-e4m3",
+      "weight": "fp8-e4m3",
+      "activation_group": 128,
+      "weight_group": 128,
+      "weight_block": 128,
+      "scale_mode": "float32"
+    }
+  },
+  {
+    "schema_version": 2,
+    "name": "qwen3.5-35b-a3b-decode-qkv-gate-fp8-e4m3",
+    "seed": 2001,
+    "operator": "linear",
+    "model_family": "qwen3.5",
+    "stage": "decode",
+    "precision": [
+      "fp8-e4m3",
+      "bf16",
+      "fp32"
+    ],
+    "variant": "deployment_precision",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "m": 32,
+        "k": 2048,
+        "n": 9216,
+        "q_heads": 16,
+        "kv_heads": 2,
+        "head_dim": 256
+      },
+      "small": {
+        "m": 9,
+        "k": 128,
+        "n": 384,
+        "q_heads": 4,
+        "kv_heads": 2,
+        "head_dim": 32
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "native_w8a8_block_matmul": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L92-L140"
+      },
+      "model_config": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/2508b2437e382c605eb0fc52b83f5545960f6b4a/config.json",
+        "sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Synthetic model-dimensional matrices; vLLM ascending-K block-scaled GEMM; packed scale adapters."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "quantization": {
+      "activation": "fp8-e4m3",
+      "weight": "fp8-e4m3",
+      "activation_group": 128,
+      "weight_group": 128,
+      "weight_block": 128,
+      "scale_mode": "float32"
+    },
+    "projection": "qkv_gate"
+  },
+  {
+    "schema_version": 2,
+    "name": "qwen3.5-35b-a3b-prefill-qkv-gate-fp8-e4m3",
+    "seed": 2000,
+    "operator": "linear",
+    "model_family": "qwen3.5",
+    "stage": "prefill",
+    "precision": [
+      "fp8-e4m3",
+      "bf16",
+      "fp32"
+    ],
+    "variant": "deployment_precision",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "m": 2048,
+        "k": 2048,
+        "n": 9216,
+        "q_heads": 16,
+        "kv_heads": 2,
+        "head_dim": 256
+      },
+      "small": {
+        "m": 9,
+        "k": 128,
+        "n": 384,
+        "q_heads": 4,
+        "kv_heads": 2,
+        "head_dim": 32
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "native_w8a8_block_matmul": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L92-L140"
+      },
+      "model_config": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/2508b2437e382c605eb0fc52b83f5545960f6b4a/config.json",
+        "sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Synthetic model-dimensional matrices; vLLM ascending-K block-scaled GEMM; packed scale adapters."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "quantization": {
+      "activation": "fp8-e4m3",
+      "weight": "fp8-e4m3",
+      "activation_group": 128,
+      "weight_group": 128,
+      "weight_block": 128,
+      "scale_mode": "float32"
+    },
+    "projection": "qkv_gate"
+  },
+  {
+    "schema_version": 2,
+    "name": "qwen3.5-35b-a3b-prefill-qkv-gate-mxfp4",
+    "seed": 2003,
+    "operator": "linear",
+    "model_family": "qwen3.5",
+    "stage": "prefill",
+    "precision": [
+      "mxfp4",
+      "bf16",
+      "fp32"
+    ],
+    "variant": "npu_design_variant",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "m": 2048,
+        "k": 2048,
+        "n": 9216,
+        "q_heads": 16,
+        "kv_heads": 2,
+        "head_dim": 256
+      },
+      "small": {
+        "m": 7,
+        "k": 128,
+        "n": 384,
+        "q_heads": 4,
+        "kv_heads": 2,
+        "head_dim": 32
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "native_w8a8_block_matmul": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L92-L140",
+        "cast_to_fp4": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L777-L788",
+        "break_fp4_bytes": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quantization/nvfp4_utils.py#L70-L91"
+      },
+      "model_config": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/2508b2437e382c605eb0fc52b83f5545960f6b4a/config.json",
+        "sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Synthetic model-dimensional matrices; vLLM ascending-K block-scaled GEMM; packed scale adapters."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "quantization": {
+      "activation": "mxfp4",
+      "weight": "mxfp4",
+      "activation_group": 32,
+      "weight_group": 32,
+      "weight_block": 0,
+      "scale_mode": "float32"
+    },
+    "projection": "qkv_gate"
+  },
+  {
+    "schema_version": 2,
+    "name": "qwen3.5-35b-a3b-prefill-qkv-gate-nvfp4",
+    "seed": 2002,
+    "operator": "linear",
+    "model_family": "qwen3.5",
+    "stage": "prefill",
+    "precision": [
+      "nvfp4",
+      "bf16",
+      "fp32"
+    ],
+    "variant": "npu_design_variant",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "m": 2048,
+        "k": 2048,
+        "n": 9216,
+        "q_heads": 16,
+        "kv_heads": 2,
+        "head_dim": 256
+      },
+      "small": {
+        "m": 7,
+        "k": 128,
+        "n": 384,
+        "q_heads": 4,
+        "kv_heads": 2,
+        "head_dim": 32
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "native_w8a8_block_matmul": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L92-L140",
+        "ref_nvfp4_quant": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L791-L805",
+        "cast_to_fp4": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L777-L788",
+        "break_fp4_bytes": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quantization/nvfp4_utils.py#L70-L91"
+      },
+      "model_config": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/2508b2437e382c605eb0fc52b83f5545960f6b4a/config.json",
+        "sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Synthetic model-dimensional matrices; vLLM ascending-K block-scaled GEMM; packed scale adapters."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "quantization": {
+      "activation": "nvfp4",
+      "weight": "nvfp4",
+      "activation_group": 16,
+      "weight_group": 16,
+      "weight_block": 0,
+      "scale_mode": "float32"
+    },
+    "projection": "qkv_gate"
+  },
+  {
+    "schema_version": 2,
+    "name": "qwen3.5-causal-conv1d-decode-bf16",
+    "seed": 2026,
+    "operator": "convolution",
+    "model_family": "qwen3.5",
+    "stage": "decode",
+    "precision": [
+      "bf16",
+      "fp32"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "batch": 1,
+        "channels": 8192,
+        "tokens": 1
+      },
+      "small": {
+        "batch": 2,
+        "channels": 32,
+        "tokens": 1
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "causal_conv1d_ref": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/mamba/test_causal_conv1d.py#L32-L70"
+      },
+      "model_config": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/2508b2437e382c605eb0fc52b83f5545960f6b4a/config.json",
+        "sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Call extracted depthwise causal convolution reference including input and output state."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    }
+  },
+  {
+    "schema_version": 2,
+    "name": "qwen3.5-causal-conv1d-prefill-bf16",
+    "seed": 2025,
+    "operator": "convolution",
+    "model_family": "qwen3.5",
+    "stage": "prefill",
+    "precision": [
+      "bf16",
+      "fp32"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "batch": 1,
+        "channels": 8192,
+        "tokens": 2048
+      },
+      "small": {
+        "batch": 2,
+        "channels": 32,
+        "tokens": 11
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "causal_conv1d_ref": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/mamba/test_causal_conv1d.py#L32-L70"
+      },
+      "model_config": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/2508b2437e382c605eb0fc52b83f5545960f6b4a/config.json",
+        "sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Call extracted depthwise causal convolution reference including input and output state."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    }
+  },
+  {
+    "schema_version": 2,
+    "name": "qwen3.5-gated-attn-chunked-prefill-bf16",
+    "seed": 2028,
+    "operator": "paged_attention",
+    "model_family": "qwen3.5",
+    "stage": "chunked-prefill",
+    "precision": [
+      "bf16",
+      "fp32"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "batch": 1,
+        "query": 128,
+        "kv": 4096,
+        "q_heads": 16,
+        "kv_heads": 2,
+        "head_dim": 256,
+        "page": 16,
+        "block": 128
+      },
+      "small": {
+        "batch": 2,
+        "query": 17,
+        "kv": 69,
+        "q_heads": 4,
+        "kv_heads": 2,
+        "head_dim": 32,
+        "page": 16,
+        "block": 7
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "ref_paged_attn": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/attention/test_triton_unified_attention.py#L549-L605"
+      },
+      "model_config": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/2508b2437e382c605eb0fc52b83f5545960f6b4a/config.json",
+        "sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Q/K are post-norm/post-RoPE inputs. Random physical page order; local corrected online softmax checked against extracted eager reference; inclusive causal diagonal; optional sigmoid output gate."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "output_gate": true,
+    "kv_quantization": null
+  },
+  {
+    "schema_version": 2,
+    "name": "qwen3.5-gated-attn-decode-paged-bf16",
+    "seed": 2029,
+    "operator": "paged_attention",
+    "model_family": "qwen3.5",
+    "stage": "decode-paged",
+    "precision": [
+      "bf16",
+      "fp32"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "batch": 32,
+        "query": 1,
+        "kv": 65536,
+        "q_heads": 16,
+        "kv_heads": 2,
+        "head_dim": 256,
+        "page": 16,
+        "block": 128
+      },
+      "small": {
+        "batch": 2,
+        "query": 1,
+        "kv": 69,
+        "q_heads": 4,
+        "kv_heads": 2,
+        "head_dim": 32,
+        "page": 16,
+        "block": 7
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "ref_paged_attn": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/attention/test_triton_unified_attention.py#L549-L605"
+      },
+      "model_config": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/2508b2437e382c605eb0fc52b83f5545960f6b4a/config.json",
+        "sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Q/K are post-norm/post-RoPE inputs. Random physical page order; local corrected online softmax checked against extracted eager reference; inclusive causal diagonal; optional sigmoid output gate."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "output_gate": true,
+    "kv_quantization": null
+  },
+  {
+    "schema_version": 2,
+    "name": "qwen3.5-gated-attn-decode-paged-fp8-kv-bf16",
+    "seed": 2030,
+    "operator": "paged_attention",
+    "model_family": "qwen3.5",
+    "stage": "decode-paged-fp8-kv",
+    "precision": [
+      "bf16",
+      "fp32",
+      "fp8-e4m3"
+    ],
+    "variant": "npu_design_variant",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "batch": 32,
+        "query": 1,
+        "kv": 65536,
+        "q_heads": 16,
+        "kv_heads": 2,
+        "head_dim": 256,
+        "page": 16,
+        "block": 128
+      },
+      "small": {
+        "batch": 2,
+        "query": 1,
+        "kv": 69,
+        "q_heads": 4,
+        "kv_heads": 2,
+        "head_dim": 32,
+        "page": 16,
+        "block": 7
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "ref_paged_attn": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/attention/test_triton_unified_attention.py#L549-L605"
+      },
+      "model_config": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/2508b2437e382c605eb0fc52b83f5545960f6b4a/config.json",
+        "sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Q/K are post-norm/post-RoPE inputs. Random physical page order; local corrected online softmax checked against extracted eager reference; inclusive causal diagonal; optional sigmoid output gate."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "output_gate": true,
+    "kv_quantization": "fp8-e4m3"
+  },
+  {
+    "schema_version": 2,
+    "name": "qwen3.5-gated-attn-prefill-bf16",
+    "seed": 2027,
+    "operator": "paged_attention",
+    "model_family": "qwen3.5",
+    "stage": "prefill",
+    "precision": [
+      "bf16",
+      "fp32"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "batch": 1,
+        "query": 2048,
+        "kv": 2048,
+        "q_heads": 16,
+        "kv_heads": 2,
+        "head_dim": 256,
+        "page": 16,
+        "block": 128
+      },
+      "small": {
+        "batch": 2,
+        "query": 17,
+        "kv": 17,
+        "q_heads": 4,
+        "kv_heads": 2,
+        "head_dim": 32,
+        "page": 16,
+        "block": 7
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "ref_paged_attn": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/attention/test_triton_unified_attention.py#L549-L605"
+      },
+      "model_config": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/2508b2437e382c605eb0fc52b83f5545960f6b4a/config.json",
+        "sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Q/K are post-norm/post-RoPE inputs. Random physical page order; local corrected online softmax checked against extracted eager reference; inclusive causal diagonal; optional sigmoid output gate."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "output_gate": true,
+    "kv_quantization": null
+  },
+  {
+    "schema_version": 2,
+    "name": "qwen3.5-gated-attn-spec-verify-bf16",
+    "seed": 2031,
+    "operator": "paged_attention",
+    "model_family": "qwen3.5",
+    "stage": "spec-verify",
+    "precision": [
+      "bf16",
+      "fp32"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "batch": 1,
+        "query": 8,
+        "kv": 4096,
+        "q_heads": 16,
+        "kv_heads": 2,
+        "head_dim": 256,
+        "page": 16,
+        "block": 128
+      },
+      "small": {
+        "batch": 2,
+        "query": 8,
+        "kv": 69,
+        "q_heads": 4,
+        "kv_heads": 2,
+        "head_dim": 32,
+        "page": 16,
+        "block": 7
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "ref_paged_attn": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/attention/test_triton_unified_attention.py#L549-L605"
+      },
+      "model_config": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/2508b2437e382c605eb0fc52b83f5545960f6b4a/config.json",
+        "sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Q/K are post-norm/post-RoPE inputs. Random physical page order; local corrected online softmax checked against extracted eager reference; inclusive causal diagonal; optional sigmoid output gate."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "output_gate": true,
+    "kv_quantization": null
+  },
+  {
+    "schema_version": 2,
+    "name": "qwen3.5-gated-rmsnorm-bf16",
+    "seed": 2041,
+    "operator": "normalization",
+    "model_family": "qwen3.5",
+    "stage": "primitive",
+    "precision": [
+      "bf16",
+      "fp32"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "tokens": 2048,
+        "hidden": 128
+      },
+      "small": {
+        "tokens": 13,
+        "hidden": 128
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "rms_norm_gated": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/layernorm.py#L349-L396"
+      },
+      "model_config": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/2508b2437e382c605eb0fc52b83f5545960f6b4a/config.json",
+        "sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Call extracted RMSNormGated; Qwen weight-delta + 1 convention is explicit; GDN gating uses SiLU after normalization."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "gated": true
+  },
+  {
+    "schema_version": 2,
+    "name": "qwen3.5-gdn-decode-bf16-state-fp32",
+    "seed": 2023,
+    "operator": "gdn",
+    "model_family": "qwen3.5",
+    "stage": "decode",
+    "precision": [
+      "bf16",
+      "fp32"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "batch": 32,
+        "tokens": 1,
+        "key_heads": 16,
+        "value_heads": 32,
+        "key_dim": 128,
+        "value_dim": 128
+      },
+      "small": {
+        "batch": 2,
+        "tokens": 1,
+        "key_heads": 2,
+        "value_heads": 4,
+        "key_dim": 32,
+        "value_dim": 32
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "ref_gated_delta_rule": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/mamba/cpu/test_cpu_gdn_ops.py#L125-L199",
+        "ref_l2norm": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/mamba/cpu/test_cpu_gdn_ops.py#L104-L110",
+        "ref_gdn_gating": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/mamba/cpu/test_cpu_gdn_ops.py#L113-L122"
+      },
+      "model_config": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/2508b2437e382c605eb0fc52b83f5545960f6b4a/config.json",
+        "sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Call extracted recurrent reference; BF16 Q/K/V, FP32 persistent state; kernel tuning/chunk implementation excluded."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "input_quantization": null
+  },
+  {
+    "schema_version": 2,
+    "name": "qwen3.5-gdn-prefill-bf16-state-fp32",
+    "seed": 2022,
+    "operator": "gdn",
+    "model_family": "qwen3.5",
+    "stage": "prefill",
+    "precision": [
+      "bf16",
+      "fp32"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "batch": 1,
+        "tokens": 2048,
+        "key_heads": 16,
+        "value_heads": 32,
+        "key_dim": 128,
+        "value_dim": 128
+      },
+      "small": {
+        "batch": 2,
+        "tokens": 9,
+        "key_heads": 2,
+        "value_heads": 4,
+        "key_dim": 32,
+        "value_dim": 32
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "ref_gated_delta_rule": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/mamba/cpu/test_cpu_gdn_ops.py#L125-L199",
+        "ref_l2norm": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/mamba/cpu/test_cpu_gdn_ops.py#L104-L110",
+        "ref_gdn_gating": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/mamba/cpu/test_cpu_gdn_ops.py#L113-L122"
+      },
+      "model_config": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/2508b2437e382c605eb0fc52b83f5545960f6b4a/config.json",
+        "sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Call extracted recurrent reference; BF16 Q/K/V, FP32 persistent state; kernel tuning/chunk implementation excluded."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "input_quantization": null
+  },
+  {
+    "schema_version": 2,
+    "name": "qwen3.5-gdn-prefill-fp8-input-state-fp32",
+    "seed": 2024,
+    "operator": "gdn",
+    "model_family": "qwen3.5",
+    "stage": "prefill",
+    "precision": [
+      "bf16",
+      "fp32",
+      "fp8-e4m3"
+    ],
+    "variant": "npu_design_variant",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "batch": 1,
+        "tokens": 2048,
+        "key_heads": 16,
+        "value_heads": 32,
+        "key_dim": 128,
+        "value_dim": 128
+      },
+      "small": {
+        "batch": 2,
+        "tokens": 9,
+        "key_heads": 2,
+        "value_heads": 4,
+        "key_dim": 32,
+        "value_dim": 32
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "ref_gated_delta_rule": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/mamba/cpu/test_cpu_gdn_ops.py#L125-L199",
+        "ref_l2norm": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/mamba/cpu/test_cpu_gdn_ops.py#L104-L110",
+        "ref_gdn_gating": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/mamba/cpu/test_cpu_gdn_ops.py#L113-L122"
+      },
+      "model_config": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/2508b2437e382c605eb0fc52b83f5545960f6b4a/config.json",
+        "sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Call extracted recurrent reference; BF16 Q/K/V, FP32 persistent state; kernel tuning/chunk implementation excluded."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "input_quantization": "fp8-e4m3"
+  },
+  {
+    "schema_version": 2,
+    "name": "qwen3.5-moe-bf16",
+    "seed": 2013,
+    "operator": "moe",
+    "model_family": "qwen3.5",
+    "stage": "prefill+decode",
+    "precision": [
+      "bf16",
+      "bf16",
+      "bf16",
+      "fp32"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "tokens": 128,
+        "hidden": 2048,
+        "intermediate": 512,
+        "experts": 256,
+        "topk": 8
+      },
+      "small": {
+        "tokens": 9,
+        "hidden": 256,
+        "intermediate": 128,
+        "experts": 8,
+        "topk": 8
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "torch_topk": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/moe/test_fused_topk.py#L19-L45",
+        "_torch_topk_softplus_sqrt": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/moe/test_topk_softplus_sqrt.py#L25-L85",
+        "silu_clamp": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/activation.py#L239-L243",
+        "native_w8a8_block_matmul": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L92-L140"
+      },
+      "model_config": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/2508b2437e382c605eb0fc52b83f5545960f6b4a/config.json",
+        "sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "vLLM routing and clamped activation; local expert gather/scatter fixture; three GEMMs, second activation requantization, explicit shared expert; excludes decoder residual."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "quantization": {
+      "activation": "bf16",
+      "weight": "bf16",
+      "activation_group": null,
+      "weight_group": null,
+      "weight_block": 0,
+      "scale_mode": "float32"
+    },
+    "shared_quantization": {
+      "activation": "bf16",
+      "weight": "bf16",
+      "activation_group": null,
+      "weight_group": null,
+      "weight_block": 0,
+      "scale_mode": "float32"
+    }
+  },
+  {
+    "schema_version": 2,
+    "name": "qwen3.5-moe-fp8",
+    "seed": 2014,
+    "operator": "moe",
+    "model_family": "qwen3.5",
+    "stage": "prefill+decode",
+    "precision": [
+      "fp8-e4m3",
+      "fp8-e4m3",
+      "bf16",
+      "fp32"
+    ],
+    "variant": "npu_design_variant",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "tokens": 128,
+        "hidden": 2048,
+        "intermediate": 512,
+        "experts": 256,
+        "topk": 8
+      },
+      "small": {
+        "tokens": 9,
+        "hidden": 256,
+        "intermediate": 128,
+        "experts": 8,
+        "topk": 8
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "torch_topk": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/moe/test_fused_topk.py#L19-L45",
+        "_torch_topk_softplus_sqrt": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/moe/test_topk_softplus_sqrt.py#L25-L85",
+        "silu_clamp": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/activation.py#L239-L243",
+        "native_w8a8_block_matmul": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L92-L140"
+      },
+      "model_config": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/2508b2437e382c605eb0fc52b83f5545960f6b4a/config.json",
+        "sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "vLLM routing and clamped activation; local expert gather/scatter fixture; three GEMMs, second activation requantization, explicit shared expert; excludes decoder residual."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "quantization": {
+      "activation": "fp8-e4m3",
+      "weight": "fp8-e4m3",
+      "activation_group": 128,
+      "weight_group": 128,
+      "weight_block": 128,
+      "scale_mode": "float32"
+    },
+    "shared_quantization": {
+      "activation": "fp8-e4m3",
+      "weight": "fp8-e4m3",
+      "activation_group": 128,
+      "weight_group": 128,
+      "weight_block": 128,
+      "scale_mode": "float32"
+    }
+  },
+  {
+    "schema_version": 2,
+    "name": "qwen3.5-moe-nvfp4",
+    "seed": 2015,
+    "operator": "moe",
+    "model_family": "qwen3.5",
+    "stage": "prefill+decode",
+    "precision": [
+      "nvfp4",
+      "nvfp4",
+      "bf16",
+      "fp32"
+    ],
+    "variant": "npu_design_variant",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "tokens": 128,
+        "hidden": 2048,
+        "intermediate": 512,
+        "experts": 256,
+        "topk": 8
+      },
+      "small": {
+        "tokens": 9,
+        "hidden": 256,
+        "intermediate": 128,
+        "experts": 8,
+        "topk": 8
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "torch_topk": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/moe/test_fused_topk.py#L19-L45",
+        "_torch_topk_softplus_sqrt": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/moe/test_topk_softplus_sqrt.py#L25-L85",
+        "silu_clamp": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/activation.py#L239-L243",
+        "native_w8a8_block_matmul": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L92-L140",
+        "ref_nvfp4_quant": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L791-L805",
+        "cast_to_fp4": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L777-L788",
+        "break_fp4_bytes": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quantization/nvfp4_utils.py#L70-L91"
+      },
+      "model_config": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/2508b2437e382c605eb0fc52b83f5545960f6b4a/config.json",
+        "sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "vLLM routing and clamped activation; local expert gather/scatter fixture; three GEMMs, second activation requantization, explicit shared expert; excludes decoder residual."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "quantization": {
+      "activation": "nvfp4",
+      "weight": "nvfp4",
+      "activation_group": 16,
+      "weight_group": 16,
+      "weight_block": 0,
+      "scale_mode": "float32"
+    },
+    "shared_quantization": {
+      "activation": "nvfp4",
+      "weight": "nvfp4",
+      "activation_group": 16,
+      "weight_group": 16,
+      "weight_block": 0,
+      "scale_mode": "float32"
+    }
+  },
+  {
+    "schema_version": 2,
+    "name": "qwen3.5-mrope-interleaved-bf16",
+    "seed": 2042,
+    "operator": "mrope",
+    "model_family": "qwen3.5",
+    "stage": "primitive",
+    "precision": [
+      "bf16",
+      "fp32"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "tokens": 2048,
+        "q_heads": 16,
+        "kv_heads": 2,
+        "head_dim": 256
+      },
+      "small": {
+        "tokens": 17,
+        "q_heads": 4,
+        "kv_heads": 2,
+        "head_dim": 256
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "apply_interleaved_rope": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/rotary_embedding/mrope.py#L235-L245"
+      },
+      "model_config": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/2508b2437e382c605eb0fc52b83f5545960f6b4a/config.json",
+        "sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Extracted THW interleave selector plus adapted NeoX half rotation from MRotaryEmbedding.forward_native; 64 rotary dims, [11,11,10] frequency sections; text uses all three position axes."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    }
+  },
+  {
+    "schema_version": 2,
+    "name": "qwen3.5-rmsnorm-bf16",
+    "seed": 2040,
+    "operator": "normalization",
+    "model_family": "qwen3.5",
+    "stage": "primitive",
+    "precision": [
+      "bf16",
+      "fp32"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "tokens": 2048,
+        "hidden": 2048
+      },
+      "small": {
+        "tokens": 13,
+        "hidden": 128
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "rms_norm_gated": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/layernorm.py#L349-L396"
+      },
+      "model_config": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/2508b2437e382c605eb0fc52b83f5545960f6b4a/config.json",
+        "sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Call extracted RMSNormGated; Qwen weight-delta + 1 convention is explicit; GDN gating uses SiLU after normalization."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "gated": false
+  },
+  {
+    "schema_version": 2,
+    "name": "qwen3.5-router-softmax-top8-fp32",
+    "seed": 2019,
+    "operator": "routing",
+    "model_family": "qwen3.5",
+    "stage": "primitive",
+    "precision": [
+      "fp32",
+      "int32"
+    ],
+    "variant": "model_operator",
+    "priority": "core",
+    "shapes": {
+      "default": {
+        "tokens": 4096,
+        "experts": 256,
+        "topk": 8
+      },
+      "small": {
+        "tokens": 13,
+        "experts": 16,
+        "topk": 8
+      }
+    },
+    "shape_policy": "default uses pinned model dimensions and representative serving batch/length; small intentionally reduces dimensions, heads and expert count for CPU regression",
+    "source": {
+      "repository": "https://github.com/vllm-project/vllm",
+      "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+      "reference_functions": {
+        "torch_topk": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/moe/test_fused_topk.py#L19-L45",
+        "_torch_topk_softplus_sqrt": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/moe/test_topk_softplus_sqrt.py#L25-L85"
+      },
+      "model_config": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/2508b2437e382c605eb0fc52b83f5545960f6b4a/config.json",
+        "sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944"
+      },
+      "trace_verified": false,
+      "input_origin": "deterministic synthetic fixtures",
+      "adaptation": "Call extracted vLLM routing function with synthetic logits; no group-router approximation."
+    },
+    "tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "integer_and_packed": "exact",
+      "scope": "reference regression; hardware-specific rounding tolerance must be agreed separately"
+    },
+    "hash_routing": false
+  }
+]

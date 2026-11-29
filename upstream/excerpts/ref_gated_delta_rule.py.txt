@@ -1,0 +1,75 @@
+def ref_gated_delta_rule(
+    query: torch.Tensor,
+    key: torch.Tensor,
+    value: torch.Tensor,
+    a: torch.Tensor,
+    b: torch.Tensor,
+    A_log: torch.Tensor,
+    dt_bias: torch.Tensor,
+    initial_state: torch.Tensor,
+    cu_seqlens: torch.Tensor,
+    use_qk_l2norm_in_kernel: bool = False,
+    state_dtype: torch.dtype = torch.float32,
+    state_write_interval: int = 1,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    g, beta = ref_gdn_gating(A_log, a, b, dt_bias)
+    out = torch.empty_like(value)
+    final_state = torch.empty_like(initial_state)
+
+    for seq_idx in range(cu_seqlens.numel() - 1):
+        begin = int(cu_seqlens[seq_idx].item())
+        end = int(cu_seqlens[seq_idx + 1].item())
+        q_seq = query[:, begin:end]
+        k_seq = key[:, begin:end]
+        v_seq = value[:, begin:end]
+        g_seq = g[begin:end].unsqueeze(0)
+        beta_seq = beta[begin:end].unsqueeze(0)
+        initial_dtype = q_seq.dtype
+
+        if use_qk_l2norm_in_kernel:
+            q_seq = ref_l2norm(q_seq, dim=-1)
+            k_seq = ref_l2norm(k_seq, dim=-1)
+
+        if q_seq.shape[2] != v_seq.shape[2]:
+            repeat_factor = v_seq.shape[2] // q_seq.shape[2]
+            q_seq = q_seq.repeat_interleave(repeat_factor, dim=2)
+            k_seq = k_seq.repeat_interleave(repeat_factor, dim=2)
+
+        q_seq, k_seq, v_seq, beta_seq, g_seq = [
+            x.transpose(1, 2).contiguous().to(torch.float32)
+            for x in (q_seq, k_seq, v_seq, beta_seq, g_seq)
+        ]
+
+        batch_size, num_heads, seq_len, head_dim = q_seq.shape
+        v_head_dim = v_seq.shape[-1]
+        q_seq = q_seq * (1 / (head_dim**0.5))
+        out_seq = torch.empty(
+            batch_size,
+            num_heads,
+            seq_len,
+            v_head_dim,
+            dtype=v_seq.dtype,
+        )
+        state = initial_state[seq_idx : seq_idx + 1].to(v_seq)
+
+        for token_idx in range(seq_len):
+            q_t = q_seq[:, :, token_idx]
+            k_t = k_seq[:, :, token_idx]
+            v_t = v_seq[:, :, token_idx]
+            g_t = g_seq[:, :, token_idx].exp().unsqueeze(-1).unsqueeze(-1)
+            beta_t = beta_seq[:, :, token_idx].unsqueeze(-1)
+
+            state = state * g_t
+            kv_mem = (state * k_t.unsqueeze(-2)).sum(dim=-1)
+            delta = (v_t - kv_mem) * beta_t
+            state = state + delta.unsqueeze(-1) * k_t.unsqueeze(-2)
+            out_seq[:, :, token_idx] = (state * q_t.unsqueeze(-2)).sum(dim=-1)
+            if state_dtype != torch.float32 and (
+                (token_idx + 1) % state_write_interval == 0 or token_idx + 1 == seq_len
+            ):
+                state = state.to(state_dtype).float()
+
+        out[:, begin:end] = out_seq.transpose(1, 2).contiguous().to(initial_dtype)
+        final_state[seq_idx] = state.squeeze(0)
+
+    return out, final_state

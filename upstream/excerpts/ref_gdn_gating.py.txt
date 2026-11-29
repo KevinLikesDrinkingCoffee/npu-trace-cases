@@ -1,0 +1,10 @@
+def ref_gdn_gating(
+    A_log: torch.Tensor,
+    a: torch.Tensor,
+    b: torch.Tensor,
+    dt_bias: torch.Tensor,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    softplus_x = F.softplus(a.float() + dt_bias.float(), beta=1.0, threshold=20.0)
+    g = -torch.exp(A_log.float()) * softplus_x
+    beta = torch.sigmoid(b.float()).to(dtype=b.dtype)
+    return g, beta

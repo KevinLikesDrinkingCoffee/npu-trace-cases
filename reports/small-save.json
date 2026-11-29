@@ -1,0 +1,328 @@
+{
+  "passed": 50,
+  "total": 50,
+  "results": [
+    {
+      "name": "deepseek-v4-compressor-c128-fp8-ue8m0",
+      "status": "PASS",
+      "seconds": 0.018282219010870904,
+      "metrics": {}
+    },
+    {
+      "name": "deepseek-v4-compressor-c4-fp8-ue8m0",
+      "status": "PASS",
+      "seconds": 0.00318829104071483,
+      "metrics": {}
+    },
+    {
+      "name": "deepseek-v4-flash-prefill-q-lora-fp8-ue8m0",
+      "status": "PASS",
+      "seconds": 0.003079907037317753,
+      "metrics": {}
+    },
+    {
+      "name": "deepseek-v4-flash-prefill-q-up-fp8-ue8m0",
+      "status": "PASS",
+      "seconds": 0.003002763958647847,
+      "metrics": {}
+    },
+    {
+      "name": "deepseek-v4-indexer-fp8-topk",
+      "status": "PASS",
+      "seconds": 0.00236623699311167,
+      "metrics": {}
+    },
+    {
+      "name": "deepseek-v4-mhc-post-bf16",
+      "status": "PASS",
+      "seconds": 0.002099362958688289,
+      "metrics": {}
+    },
+    {
+      "name": "deepseek-v4-mhc-pre-bf16",
+      "status": "PASS",
+      "seconds": 0.0018758840160444379,
+      "metrics": {}
+    },
+    {
+      "name": "deepseek-v4-moe-fp8",
+      "status": "PASS",
+      "seconds": 0.04063026903895661,
+      "metrics": {}
+    },
+    {
+      "name": "deepseek-v4-moe-mxfp4-fp8",
+      "status": "PASS",
+      "seconds": 0.10044533299515024,
+      "metrics": {}
+    },
+    {
+      "name": "deepseek-v4-moe-nvfp4",
+      "status": "PASS",
+      "seconds": 0.10089268599404022,
+      "metrics": {}
+    },
+    {
+      "name": "deepseek-v4-router-hash-top6-fp32",
+      "status": "PASS",
+      "seconds": 0.0015960889868438244,
+      "metrics": {}
+    },
+    {
+      "name": "deepseek-v4-router-sqrtsoftplus-top6-fp32",
+      "status": "PASS",
+      "seconds": 0.0010551310260780156,
+      "metrics": {}
+    },
+    {
+      "name": "deepseek-v4-sparse-mqa-bf16",
+      "status": "PASS",
+      "seconds": 0.0016972069861367345,
+      "metrics": {}
+    },
+    {
+      "name": "deepseek-v4-sparse-mqa-fp8-ue8m0-kv",
+      "status": "PASS",
+      "seconds": 0.0019925219821743667,
+      "metrics": {}
+    },
+    {
+      "name": "deepseek-v4-swiglu-clamp-bf16",
+      "status": "PASS",
+      "seconds": 0.0007731440127827227,
+      "metrics": {}
+    },
+    {
+      "name": "linear-fp8-e5m2-w8a8-tails",
+      "status": "PASS",
+      "seconds": 0.001568713050801307,
+      "metrics": {}
+    },
+    {
+      "name": "linear-int8-w8a8-tails",
+      "status": "PASS",
+      "seconds": 0.001559303025715053,
+      "metrics": {}
+    },
+    {
+      "name": "linear-mxfp4-fp8-w4a8-tails",
+      "status": "PASS",
+      "seconds": 0.002757939975708723,
+      "metrics": {}
+    },
+    {
+      "name": "linear-mxfp4-w4a4-tails",
+      "status": "PASS",
+      "seconds": 0.0033128890208899975,
+      "metrics": {}
+    },
+    {
+      "name": "linear-nvfp4-w4a4-tails",
+      "status": "PASS",
+      "seconds": 0.003668431018013507,
+      "metrics": {}
+    },
+    {
+      "name": "paged-kv-cache-append-gather-bf16",
+      "status": "PASS",
+      "seconds": 0.0024137020227499306,
+      "metrics": {}
+    },
+    {
+      "name": "quant-fp8-e4m3-roundtrip-boundaries",
+      "status": "PASS",
+      "seconds": 0.0009698200155980885,
+      "metrics": {
+        "max_quantization_error": 0.09888780117034912
+      }
+    },
+    {
+      "name": "quant-fp8-e5m2-roundtrip-boundaries",
+      "status": "PASS",
+      "seconds": 0.0009838039986789227,
+      "metrics": {
+        "max_quantization_error": 0.1779564619064331
+      }
+    },
+    {
+      "name": "quant-int8-roundtrip-boundaries",
+      "status": "PASS",
+      "seconds": 0.0010373970144428313,
+      "metrics": {
+        "max_quantization_error": 0.019685029983520508
+      }
+    },
+    {
+      "name": "quant-mxfp4-roundtrip-boundaries",
+      "status": "PASS",
+      "seconds": 0.0015774259809404612,
+      "metrics": {
+        "max_quantization_error": 1.0
+      }
+    },
+    {
+      "name": "quant-mxfp8-roundtrip-boundaries",
+      "status": "PASS",
+      "seconds": 0.0009761179680936038,
+      "metrics": {
+        "max_quantization_error": 0.12212848663330078
+      }
+    },
+    {
+      "name": "quant-nvfp4-roundtrip-boundaries",
+      "status": "PASS",
+      "seconds": 0.0017411180306226015,
+      "metrics": {
+        "max_quantization_error": 0.43648362159729004
+      }
+    },
+    {
+      "name": "qwen3.5-35b-a3b-decode-lm-head-fp8",
+      "status": "PASS",
+      "seconds": 0.005361233022995293,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-35b-a3b-decode-o-proj-fp8",
+      "status": "PASS",
+      "seconds": 0.002265357004944235,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-35b-a3b-decode-qkv-gate-fp8-e4m3",
+      "status": "PASS",
+      "seconds": 0.003158500010613352,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-35b-a3b-prefill-qkv-gate-fp8-e4m3",
+      "status": "PASS",
+      "seconds": 0.0030995539855211973,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-35b-a3b-prefill-qkv-gate-mxfp4",
+      "status": "PASS",
+      "seconds": 0.009230686991941184,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-35b-a3b-prefill-qkv-gate-nvfp4",
+      "status": "PASS",
+      "seconds": 0.009733271028380841,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-causal-conv1d-decode-bf16",
+      "status": "PASS",
+      "seconds": 0.0014668460353277624,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-causal-conv1d-prefill-bf16",
+      "status": "PASS",
+      "seconds": 0.0014264440396800637,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-gated-attn-chunked-prefill-bf16",
+      "status": "PASS",
+      "seconds": 0.006724957027472556,
+      "metrics": {
+        "online_vs_vllm_max_abs": 5.960464477539062e-07
+      }
+    },
+    {
+      "name": "qwen3.5-gated-attn-decode-paged-bf16",
+      "status": "PASS",
+      "seconds": 0.005624272977001965,
+      "metrics": {
+        "online_vs_vllm_max_abs": 2.086162567138672e-07
+      }
+    },
+    {
+      "name": "qwen3.5-gated-attn-decode-paged-fp8-kv-bf16",
+      "status": "PASS",
+      "seconds": 0.006451299996115267,
+      "metrics": {
+        "online_vs_vllm_max_abs": 1.1920928955078125e-07
+      }
+    },
+    {
+      "name": "qwen3.5-gated-attn-prefill-bf16",
+      "status": "PASS",
+      "seconds": 0.003712389967404306,
+      "metrics": {
+        "online_vs_vllm_max_abs": 5.494803190231323e-07
+      }
+    },
+    {
+      "name": "qwen3.5-gated-attn-spec-verify-bf16",
+      "status": "PASS",
+      "seconds": 0.006313358957413584,
+      "metrics": {
+        "online_vs_vllm_max_abs": 4.172325134277344e-07
+      }
+    },
+    {
+      "name": "qwen3.5-gated-rmsnorm-bf16",
+      "status": "PASS",
+      "seconds": 0.0008534909575246274,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-gdn-decode-bf16-state-fp32",
+      "status": "PASS",
+      "seconds": 0.0018897789996117353,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-gdn-prefill-bf16-state-fp32",
+      "status": "PASS",
+      "seconds": 0.00313466798979789,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-gdn-prefill-fp8-input-state-fp32",
+      "status": "PASS",
+      "seconds": 0.0038521919632330537,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-moe-bf16",
+      "status": "PASS",
+      "seconds": 0.025985095009673387,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-moe-fp8",
+      "status": "PASS",
+      "seconds": 0.03951182996388525,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-moe-nvfp4",
+      "status": "PASS",
+      "seconds": 0.12544241303112358,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-mrope-interleaved-bf16",
+      "status": "PASS",
+      "seconds": 0.0017576149548403919,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-rmsnorm-bf16",
+      "status": "PASS",
+      "seconds": 0.0007692929939366877,
+      "metrics": {}
+    },
+    {
+      "name": "qwen3.5-router-softmax-top8-fp32",
+      "status": "PASS",
+      "seconds": 0.0009842930012382567,
+      "metrics": {}
+    }
+  ]
+}

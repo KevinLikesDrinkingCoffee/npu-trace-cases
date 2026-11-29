@@ -1,0 +1,18 @@
+def _reference_paged_mqa_logits(
+    q_fp8: torch.Tensor,
+    weight: torch.Tensor,
+    ref_k: list[torch.Tensor],
+    ref_scale: list[torch.Tensor],
+    max_seq_len: int,
+) -> torch.Tensor:
+    batch_size, _num_heads, _ = q_fp8.shape
+    out = torch.zeros((batch_size, max_seq_len), dtype=torch.float32)
+    for b in range(batch_size):
+        k = ref_k[b].float()  # [seq_len, head_dim]
+        scale = ref_scale[b]  # [seq_len]
+        q = q_fp8[b].float()  # [heads, head_dim]
+        w = weight[b]  # [heads]
+        dot = torch.einsum("jd,hd->jh", k, q).clamp(min=0.0)
+        score = (dot * w.unsqueeze(0)).sum(dim=1)
+        out[b, : k.shape[0]] = score * scale
+    return out

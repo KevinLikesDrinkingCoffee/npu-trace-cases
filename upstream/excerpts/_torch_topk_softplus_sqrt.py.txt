@@ -1,0 +1,61 @@
+def _torch_topk_softplus_sqrt(
+    gating_output: torch.Tensor,
+    topk: int,
+    renormalize: bool,
+    routed_scaling_factor: float,
+    e_score_correction_bias: torch.Tensor | None = None,
+    input_ids: torch.Tensor | None = None,
+    hash_indices_table: torch.Tensor | None = None,
+    bias_vl: torch.Tensor | None = None,
+    image_sentinel_lo: int = 0,
+):
+    scores = F.softplus(gating_output.float()).sqrt()
+    original_scores = scores
+
+    if hash_indices_table is not None:
+        assert input_ids is not None
+        if bias_vl is None or image_sentinel_lo == 0:
+            topk_ids = hash_indices_table[input_ids.long()]
+        else:
+            image_mask = (input_ids.long() >= image_sentinel_lo) & (
+                input_ids.long() < image_sentinel_lo + 5
+            )
+            topk_ids = hash_indices_table[input_ids.long()]
+            vl_ids = (scores + bias_vl).topk(topk, dim=-1).indices
+            topk_ids = torch.where(
+                image_mask.unsqueeze(-1), vl_ids.to(topk_ids.dtype), topk_ids
+            )
+    else:
+        if bias_vl is not None and image_sentinel_lo > 0:
+            # Image tokens carry five consecutive in-vocab sentinel ids
+            # starting at image_sentinel_lo and select experts with bias_vl
+            # instead of the regular bias.
+            assert input_ids is not None
+            assert e_score_correction_bias is not None
+            image_mask = (
+                (input_ids.long() >= image_sentinel_lo)
+                & (input_ids.long() < image_sentinel_lo + 5)
+            ).unsqueeze(-1)
+            row_bias = torch.where(
+                image_mask,
+                bias_vl.unsqueeze(0),
+                e_score_correction_bias.unsqueeze(0),
+            )
+            scores_for_choice = scores + row_bias
+        elif e_score_correction_bias is not None:
+            scores_for_choice = scores + e_score_correction_bias.unsqueeze(0)
+        else:
+            scores_for_choice = scores
+        # Match the fused kernel's deterministic tie-break: lower expert ids
+        # win when scores are equal. torch.topk does not guarantee which tied
+        # index it selects at the k-th boundary.
+        topk_ids = torch.argsort(
+            scores_for_choice, dim=-1, descending=True, stable=True
+        )[:, :topk]
+
+    topk_weights = original_scores.gather(1, topk_ids.long())
+    if renormalize:
+        topk_weights = topk_weights / topk_weights.sum(dim=-1, keepdim=True)
+    if routed_scaling_factor != 1.0:
+        topk_weights = topk_weights * routed_scaling_factor
+    return topk_weights.to(torch.float32), topk_ids.to(torch.int32)

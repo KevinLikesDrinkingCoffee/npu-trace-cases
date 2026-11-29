@@ -1,0 +1,15 @@
+def hc_head_ref(
+    residual: torch.Tensor,
+    fn: torch.Tensor,
+    hc_scale: torch.Tensor,
+    hc_base: torch.Tensor,
+    rms_eps: float,
+    hc_eps: float,
+) -> torch.Tensor:
+    residual_flat = residual.flatten(-2).float()
+    residual_norm = residual_flat * torch.rsqrt(
+        residual_flat.square().mean(dim=-1, keepdim=True) + rms_eps
+    )
+    pre_mix = torch.nn.functional.linear(residual_norm, fn)
+    pre_mix = torch.sigmoid(pre_mix * hc_scale + hc_base) + hc_eps
+    return torch.sum(pre_mix.unsqueeze(-1) * residual.float(), dim=-2).bfloat16()

@@ -1,0 +1,33 @@
+test_active_catalog_precision_and_manifest (test_regressions.NumericalRegressions.test_active_catalog_precision_and_manifest) ... ok
+test_all_fp4_codes_roundtrip_including_signed_zero (test_regressions.NumericalRegressions.test_all_fp4_codes_roundtrip_including_signed_zero) ... ok
+test_causal_conv_state_continuation (test_regressions.NumericalRegressions.test_causal_conv_state_continuation) ... ok
+test_compressor_bytes_and_skipped_slots (test_regressions.NumericalRegressions.test_compressor_bytes_and_skipped_slots) ... ok
+test_fp4_round_to_nearest_even_ties_and_neighbors (test_regressions.NumericalRegressions.test_fp4_round_to_nearest_even_ties_and_neighbors) ... ok
+test_fp8_2d_weight_blocks_and_tails (test_regressions.NumericalRegressions.test_fp8_2d_weight_blocks_and_tails) ... ok
+test_fp8_golden_compares_storage_bytes (test_regressions.NumericalRegressions.test_fp8_golden_compares_storage_bytes) ... ok
+test_full_shape_memory_guard_precedes_allocation (test_regressions.NumericalRegressions.test_full_shape_memory_guard_precedes_allocation) ... ok
+test_gdn_prefill_matches_chunked_state_continuation (test_regressions.NumericalRegressions.test_gdn_prefill_matches_chunked_state_continuation) ... ok
+test_gdn_single_step_explicit_delta_formula (test_regressions.NumericalRegressions.test_gdn_single_step_explicit_delta_formula) ... ok
+test_golden_corruption_missing_key_and_dtype_are_failures (test_regressions.NumericalRegressions.test_golden_corruption_missing_key_and_dtype_are_failures) ... ok
+test_hash_router_uses_provided_table (test_regressions.NumericalRegressions.test_hash_router_uses_provided_table) ... ok
+test_mhc_sinkhorn_and_post_transpose (test_regressions.NumericalRegressions.test_mhc_sinkhorn_and_post_transpose) ... ok
+test_missing_golden_and_empty_filter_exit_nonzero (test_regressions.NumericalRegressions.test_missing_golden_and_empty_filter_exit_nonzero) ... ok
+test_model_config_hashes_and_dimensions (test_regressions.NumericalRegressions.test_model_config_hashes_and_dimensions) ... ok
+test_mrope_rotates_64_dims_and_preserves_tail (test_regressions.NumericalRegressions.test_mrope_rotates_64_dims_and_preserves_tail) ... ok
+test_mxfp4_scale_policy_is_upstream_bit_rounding (test_regressions.NumericalRegressions.test_mxfp4_scale_policy_is_upstream_bit_rounding) ... ok
+test_nonfinite_quant_inputs_rejected (test_regressions.NumericalRegressions.test_nonfinite_quant_inputs_rejected) ... ok
+test_nvfp4_known_bytes_and_scale (test_regressions.NumericalRegressions.test_nvfp4_known_bytes_and_scale) ... ok
+test_online_softmax_all_masked_and_self_diagonal (test_regressions.NumericalRegressions.test_online_softmax_all_masked_and_self_diagonal) ... ok
+test_online_softmax_decreasing_maxima_regression (test_regressions.NumericalRegressions.test_online_softmax_decreasing_maxima_regression) ... ok
+test_paged_reference_layout_matches_logical_order (test_regressions.NumericalRegressions.test_paged_reference_layout_matches_logical_order) ... ok
+test_quant_zero_rows_and_nondivisible_tail (test_regressions.NumericalRegressions.test_quant_zero_rows_and_nondivisible_tail) ... ok
+test_qwen_moe_matches_tokenwise_three_gemm_formula (test_regressions.NumericalRegressions.test_qwen_moe_matches_tokenwise_three_gemm_formula) ... ok
+test_router_normalization_and_bias_only_affects_selection (test_regressions.NumericalRegressions.test_router_normalization_and_bias_only_affects_selection) ... ok
+test_scaled_mm_against_float64_decoded_storage (test_regressions.NumericalRegressions.test_scaled_mm_against_float64_decoded_storage) ... ok
+test_sparse_attention_sink_and_empty_rows (test_regressions.NumericalRegressions.test_sparse_attention_sink_and_empty_rows) ... ok
+test_vendor_excerpts_are_verifiable (test_regressions.NumericalRegressions.test_vendor_excerpts_are_verifiable) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 3.195s
+
+OK

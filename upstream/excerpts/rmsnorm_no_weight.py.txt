@@ -1,0 +1,11 @@
+def rmsnorm_no_weight(x: torch.Tensor, eps: float) -> torch.Tensor:
+    """RMSNorm with no learnable weight, matching
+    `RMSNorm(head_dim, has_weight=False)`.
+
+    Returns fp32 so callers can chain RoPE without an intermediate bf16 round
+    (the kernel keeps the whole RMSNorm→RoPE pipeline in fp32 and rounds once
+    at the final store).
+    """
+    xf = x.float()
+    variance = xf.pow(2).mean(dim=-1, keepdim=True)
+    return xf * torch.rsqrt(variance + eps)

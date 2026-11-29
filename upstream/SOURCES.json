@@ -1,0 +1,432 @@
+{
+  "repository": "https://github.com/vllm-project/vllm",
+  "commit": "3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+  "license": "Apache-2.0",
+  "constants": "CPU bindings documented in vendor.py header",
+  "functions": {
+    "ref_l2norm": {
+      "path": "tests/kernels/mamba/cpu/test_cpu_gdn_ops.py",
+      "symbol": "ref_l2norm",
+      "lines": [
+        104,
+        110
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/mamba/cpu/test_cpu_gdn_ops.py#L104-L110",
+      "source_file_sha256": "37e5b2be87930fdd33c7d0942b1c6352d50f8fba8e014efa97b2189bd765518e",
+      "original_excerpt_sha256": "cde9ec4e3ccf76fe986912e01fac2e2fce35949f6cead844ef6144aac170621d",
+      "executable_excerpt_sha256": "cde9ec4e3ccf76fe986912e01fac2e2fce35949f6cead844ef6144aac170621d",
+      "adaptation": "none"
+    },
+    "ref_gdn_gating": {
+      "path": "tests/kernels/mamba/cpu/test_cpu_gdn_ops.py",
+      "symbol": "ref_gdn_gating",
+      "lines": [
+        113,
+        122
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/mamba/cpu/test_cpu_gdn_ops.py#L113-L122",
+      "source_file_sha256": "37e5b2be87930fdd33c7d0942b1c6352d50f8fba8e014efa97b2189bd765518e",
+      "original_excerpt_sha256": "fdc0f82525e7e988ace9bdb3c31787a2f14d68feec36040641298554857bf266",
+      "executable_excerpt_sha256": "fdc0f82525e7e988ace9bdb3c31787a2f14d68feec36040641298554857bf266",
+      "adaptation": "none"
+    },
+    "ref_gated_delta_rule": {
+      "path": "tests/kernels/mamba/cpu/test_cpu_gdn_ops.py",
+      "symbol": "ref_gated_delta_rule",
+      "lines": [
+        125,
+        199
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/mamba/cpu/test_cpu_gdn_ops.py#L125-L199",
+      "source_file_sha256": "37e5b2be87930fdd33c7d0942b1c6352d50f8fba8e014efa97b2189bd765518e",
+      "original_excerpt_sha256": "ca992d5431048548da80c66f8c807c44b568876e48078e6f3429db238c9fd4c1",
+      "executable_excerpt_sha256": "ca992d5431048548da80c66f8c807c44b568876e48078e6f3429db238c9fd4c1",
+      "adaptation": "none"
+    },
+    "causal_conv1d_ref": {
+      "path": "tests/kernels/mamba/test_causal_conv1d.py",
+      "symbol": "causal_conv1d_ref",
+      "lines": [
+        32,
+        70
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/mamba/test_causal_conv1d.py#L32-L70",
+      "source_file_sha256": "4ff47229495c1a8eb68ab8bc59f3f0077131a6a7627930367e552d79570d6189",
+      "original_excerpt_sha256": "26914f33b42a54b36cace04ceda11121df9559d7a8ccc3a78d56f18016aa40fd",
+      "executable_excerpt_sha256": "26914f33b42a54b36cace04ceda11121df9559d7a8ccc3a78d56f18016aa40fd",
+      "adaptation": "none"
+    },
+    "get_reciprocal": {
+      "path": "vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py",
+      "symbol": "get_reciprocal",
+      "lines": [
+        767,
+        774
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L767-L774",
+      "source_file_sha256": "91b28067031ce7c51fee2966eebe3c674291205c7635b759e19e9c2cb3bdc5cf",
+      "original_excerpt_sha256": "5d81ac769cce382e523b61c7c594e60e33a4f02e2abc297472792a21754f3e63",
+      "executable_excerpt_sha256": "5d81ac769cce382e523b61c7c594e60e33a4f02e2abc297472792a21754f3e63",
+      "adaptation": "none"
+    },
+    "cast_to_fp4": {
+      "path": "vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py",
+      "symbol": "cast_to_fp4",
+      "lines": [
+        777,
+        788
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L777-L788",
+      "source_file_sha256": "91b28067031ce7c51fee2966eebe3c674291205c7635b759e19e9c2cb3bdc5cf",
+      "original_excerpt_sha256": "70b1950f016540594f9dd9536525d6543ca3a7766a1a06c757bcca42494eeec3",
+      "executable_excerpt_sha256": "70b1950f016540594f9dd9536525d6543ca3a7766a1a06c757bcca42494eeec3",
+      "adaptation": "none"
+    },
+    "ref_nvfp4_quant": {
+      "path": "vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py",
+      "symbol": "ref_nvfp4_quant",
+      "lines": [
+        791,
+        805
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/nvfp4_emulation_utils.py#L791-L805",
+      "source_file_sha256": "91b28067031ce7c51fee2966eebe3c674291205c7635b759e19e9c2cb3bdc5cf",
+      "original_excerpt_sha256": "2157cd755485aeb81ed5aa204106da6e318a096d5d544d8b98f301d47814e143",
+      "executable_excerpt_sha256": "2157cd755485aeb81ed5aa204106da6e318a096d5d544d8b98f301d47814e143",
+      "adaptation": "none"
+    },
+    "break_fp4_bytes": {
+      "path": "tests/kernels/quantization/nvfp4_utils.py",
+      "symbol": "break_fp4_bytes",
+      "lines": [
+        70,
+        91
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quantization/nvfp4_utils.py#L70-L91",
+      "source_file_sha256": "e4b24dd43cef3a81d176a73a30d8cef9e9c69ef6c0af890eb83256fcb8e26563",
+      "original_excerpt_sha256": "5fc8e1239e27d405ed2ae178dc36e5a2c804022322d9a28d1eb6d86fb61e9abd",
+      "executable_excerpt_sha256": "5fc8e1239e27d405ed2ae178dc36e5a2c804022322d9a28d1eb6d86fb61e9abd",
+      "adaptation": "none"
+    },
+    "_dequant_ref": {
+      "path": "tests/kernels/quantization/test_mxfp4_w4a8_rdna3.py",
+      "symbol": "_dequant_ref",
+      "lines": [
+        63,
+        69
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quantization/test_mxfp4_w4a8_rdna3.py#L63-L69",
+      "source_file_sha256": "7f248bc4ddcbcf9d3c2c252f95c718c68969387e6f7c42c7f500f3f671dafef2",
+      "original_excerpt_sha256": "59394bd2c02b276ac300c544ed312631a91c54017bcdd4f53efe96ca922ecf70",
+      "executable_excerpt_sha256": "59394bd2c02b276ac300c544ed312631a91c54017bcdd4f53efe96ca922ecf70",
+      "adaptation": "none"
+    },
+    "native_w8a8_block_matmul": {
+      "path": "tests/kernels/quant_utils.py",
+      "symbol": "native_w8a8_block_matmul",
+      "lines": [
+        92,
+        140
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L92-L140",
+      "source_file_sha256": "f9988350038addf6698eddb4ea0ba906fe62f25635fe07cd32d9bad35257f9cc",
+      "original_excerpt_sha256": "ba47de87e07bf8c1ccd07b57edc814c15f65aa3d74bc0208cb1d779afa6c412e",
+      "executable_excerpt_sha256": "ba47de87e07bf8c1ccd07b57edc814c15f65aa3d74bc0208cb1d779afa6c412e",
+      "adaptation": "none"
+    },
+    "native_per_token_group_quant_int8": {
+      "path": "tests/kernels/quant_utils.py",
+      "symbol": "native_per_token_group_quant_int8",
+      "lines": [
+        165,
+        195
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/quant_utils.py#L165-L195",
+      "source_file_sha256": "f9988350038addf6698eddb4ea0ba906fe62f25635fe07cd32d9bad35257f9cc",
+      "original_excerpt_sha256": "f7127c2110a78d09bfe2a983f9e976dc7165ce493f910586d71c9fd4c36aecf0",
+      "executable_excerpt_sha256": "f7127c2110a78d09bfe2a983f9e976dc7165ce493f910586d71c9fd4c36aecf0",
+      "adaptation": "none"
+    },
+    "torch_topk": {
+      "path": "tests/kernels/moe/test_fused_topk.py",
+      "symbol": "torch_topk",
+      "lines": [
+        19,
+        45
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/moe/test_fused_topk.py#L19-L45",
+      "source_file_sha256": "22bf19281f82cf6f201bda2f6f273140cfef66cb16f7017f7a9e03a738d61214",
+      "original_excerpt_sha256": "b7eed830ae978c33c1ff34367316a0f58717227eff64ed2bdfbde755cbe47443",
+      "executable_excerpt_sha256": "b7eed830ae978c33c1ff34367316a0f58717227eff64ed2bdfbde755cbe47443",
+      "adaptation": "none"
+    },
+    "_torch_topk_softplus_sqrt": {
+      "path": "tests/kernels/moe/test_topk_softplus_sqrt.py",
+      "symbol": "_torch_topk_softplus_sqrt",
+      "lines": [
+        25,
+        85
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/moe/test_topk_softplus_sqrt.py#L25-L85",
+      "source_file_sha256": "f780b5f8e3d76ac8d31ba62cec3035b3717111c3136616fa290a71064dc89ef7",
+      "original_excerpt_sha256": "68b63bdf4f090229a05c58c61c7e064bb075c7bf78a88afa7aca2a8307dbc25b",
+      "executable_excerpt_sha256": "68b63bdf4f090229a05c58c61c7e064bb075c7bf78a88afa7aca2a8307dbc25b",
+      "adaptation": "none"
+    },
+    "sinkhorn_normalize_ref": {
+      "path": "tests/kernels/mhc/test_mhc_kernels.py",
+      "symbol": "sinkhorn_normalize_ref",
+      "lines": [
+        922,
+        928
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/mhc/test_mhc_kernels.py#L922-L928",
+      "source_file_sha256": "109260ebfaf806c3d19ebb1637479f6b94c17a82bba727dfeea08949b89c3d41",
+      "original_excerpt_sha256": "f8adf592d36d1fdf490ed4d9cbeb42d798aab84669a1112933856d96a86534e2",
+      "executable_excerpt_sha256": "f8adf592d36d1fdf490ed4d9cbeb42d798aab84669a1112933856d96a86534e2",
+      "adaptation": "none"
+    },
+    "mhc_pre_ref": {
+      "path": "tests/kernels/mhc/test_mhc_kernels.py",
+      "symbol": "mhc_pre_ref",
+      "lines": [
+        931,
+        972
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/mhc/test_mhc_kernels.py#L931-L972",
+      "source_file_sha256": "109260ebfaf806c3d19ebb1637479f6b94c17a82bba727dfeea08949b89c3d41",
+      "original_excerpt_sha256": "1e51e1d574257e3e1857ec14cf60fb8a3ab179c5753731298887227aa7b04000",
+      "executable_excerpt_sha256": "1e51e1d574257e3e1857ec14cf60fb8a3ab179c5753731298887227aa7b04000",
+      "adaptation": "none"
+    },
+    "mhc_post_ref": {
+      "path": "tests/kernels/mhc/test_mhc_kernels.py",
+      "symbol": "mhc_post_ref",
+      "lines": [
+        975,
+        983
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/mhc/test_mhc_kernels.py#L975-L983",
+      "source_file_sha256": "109260ebfaf806c3d19ebb1637479f6b94c17a82bba727dfeea08949b89c3d41",
+      "original_excerpt_sha256": "87c9b298b4ece9a00be74ac5601933eb322a619851cfb7d3b69b88214009f423",
+      "executable_excerpt_sha256": "87c9b298b4ece9a00be74ac5601933eb322a619851cfb7d3b69b88214009f423",
+      "adaptation": "none"
+    },
+    "hc_head_ref": {
+      "path": "tests/kernels/mhc/test_mhc_kernels.py",
+      "symbol": "hc_head_ref",
+      "lines": [
+        986,
+        1000
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/mhc/test_mhc_kernels.py#L986-L1000",
+      "source_file_sha256": "109260ebfaf806c3d19ebb1637479f6b94c17a82bba727dfeea08949b89c3d41",
+      "original_excerpt_sha256": "69a8fdfb0e3c17f4c31937e5da8513c0fce8898101f40de26884a6e9ccc102e6",
+      "executable_excerpt_sha256": "69a8fdfb0e3c17f4c31937e5da8513c0fce8898101f40de26884a6e9ccc102e6",
+      "adaptation": "none"
+    },
+    "_merge_two_lse": {
+      "path": "tests/kernels/attention/test_xpu_mla_sparse.py",
+      "symbol": "_merge_two_lse",
+      "lines": [
+        14,
+        23
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/attention/test_xpu_mla_sparse.py#L14-L23",
+      "source_file_sha256": "c2cfba5c485619864741df8f49d04783359ccda1a74f572d8ab922ebd3572a50",
+      "original_excerpt_sha256": "7eca9bc84191db3593fb4d0db9b16e82559addcc81da52dd74158008c19ee140",
+      "executable_excerpt_sha256": "7eca9bc84191db3593fb4d0db9b16e82559addcc81da52dd74158008c19ee140",
+      "adaptation": "none"
+    },
+    "reference_mla_sparse_prefill": {
+      "path": "tests/kernels/attention/test_xpu_mla_sparse.py",
+      "symbol": "reference_mla_sparse_prefill",
+      "lines": [
+        27,
+        78
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/attention/test_xpu_mla_sparse.py#L27-L78",
+      "source_file_sha256": "c2cfba5c485619864741df8f49d04783359ccda1a74f572d8ab922ebd3572a50",
+      "original_excerpt_sha256": "6113edc4e1cc6d2648566747c42df87c67539925f574d088d1cd834f35f7b43b",
+      "executable_excerpt_sha256": "6113edc4e1cc6d2648566747c42df87c67539925f574d088d1cd834f35f7b43b",
+      "adaptation": "none"
+    },
+    "ref_paged_attn": {
+      "path": "tests/kernels/attention/test_triton_unified_attention.py",
+      "symbol": "ref_paged_attn",
+      "lines": [
+        549,
+        605
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/attention/test_triton_unified_attention.py#L549-L605",
+      "source_file_sha256": "774e96d05ddf1c5efe75176cc8c089355dec9ca36a198cb7a14bf5e05d315201",
+      "original_excerpt_sha256": "e29f771a7f80b2ce2dd6d7a7608579462de77cf0e5f14b4bf1177c8dbe92006e",
+      "executable_excerpt_sha256": "e29f771a7f80b2ce2dd6d7a7608579462de77cf0e5f14b4bf1177c8dbe92006e",
+      "adaptation": "none"
+    },
+    "_apply_gptj_rope": {
+      "path": "tests/kernels/test_deepseek_v4_cpu_kernels.py",
+      "symbol": "_apply_gptj_rope",
+      "lines": [
+        71,
+        76
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/test_deepseek_v4_cpu_kernels.py#L71-L76",
+      "source_file_sha256": "a65069a08acc6964a4a2232f4638fbd2dcef05b044bf16c62b21ea393f9ab0ec",
+      "original_excerpt_sha256": "d17732560d94b0c35d110cfc10a919d42b98cfd6d8cc59d9f9b7776fb1a32ec7",
+      "executable_excerpt_sha256": "d17732560d94b0c35d110cfc10a919d42b98cfd6d8cc59d9f9b7776fb1a32ec7",
+      "adaptation": "none"
+    },
+    "_make_cache": {
+      "path": "tests/kernels/test_deepseek_v4_cpu_kernels.py",
+      "symbol": "_make_cache",
+      "lines": [
+        79,
+        81
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/test_deepseek_v4_cpu_kernels.py#L79-L81",
+      "source_file_sha256": "a65069a08acc6964a4a2232f4638fbd2dcef05b044bf16c62b21ea393f9ab0ec",
+      "original_excerpt_sha256": "5ec59df7ea85bb04f6d8d307bf330809abd85a09419caa7f260ea94365c90af7",
+      "executable_excerpt_sha256": "5ec59df7ea85bb04f6d8d307bf330809abd85a09419caa7f260ea94365c90af7",
+      "adaptation": "none"
+    },
+    "_run_save_partial_states_eager": {
+      "path": "tests/kernels/test_deepseek_v4_cpu_kernels.py",
+      "symbol": "_run_save_partial_states_eager",
+      "lines": [
+        205,
+        221
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/test_deepseek_v4_cpu_kernels.py#L205-L221",
+      "source_file_sha256": "a65069a08acc6964a4a2232f4638fbd2dcef05b044bf16c62b21ea393f9ab0ec",
+      "original_excerpt_sha256": "bdd98da4dc0dc2427e90ad8cbd096aff0bc8caeb437b82c42b80ee6da5a5a12b",
+      "executable_excerpt_sha256": "bdd98da4dc0dc2427e90ad8cbd096aff0bc8caeb437b82c42b80ee6da5a5a12b",
+      "adaptation": "none"
+    },
+    "_run_compress_eager": {
+      "path": "tests/kernels/test_deepseek_v4_cpu_kernels.py",
+      "symbol": "_run_compress_eager",
+      "lines": [
+        256,
+        336
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/test_deepseek_v4_cpu_kernels.py#L256-L336",
+      "source_file_sha256": "a65069a08acc6964a4a2232f4638fbd2dcef05b044bf16c62b21ea393f9ab0ec",
+      "original_excerpt_sha256": "0606a35cbf5f81f587c00bf11f96fe399b48a5676018eb8195560b6aefa04722",
+      "executable_excerpt_sha256": "0606a35cbf5f81f587c00bf11f96fe399b48a5676018eb8195560b6aefa04722",
+      "adaptation": "none"
+    },
+    "_reference_paged_mqa_logits": {
+      "path": "tests/kernels/test_deepseek_v4_cpu_kernels.py",
+      "symbol": "_reference_paged_mqa_logits",
+      "lines": [
+        1108,
+        1125
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/test_deepseek_v4_cpu_kernels.py#L1108-L1125",
+      "source_file_sha256": "a65069a08acc6964a4a2232f4638fbd2dcef05b044bf16c62b21ea393f9ab0ec",
+      "original_excerpt_sha256": "28a2d5a48c068553b1b2bc0f08c146d20b00fc83701e98659e4c7ae9c510c633",
+      "executable_excerpt_sha256": "28a2d5a48c068553b1b2bc0f08c146d20b00fc83701e98659e4c7ae9c510c633",
+      "adaptation": "none"
+    },
+    "make_cos_sin_cache": {
+      "path": "tests/kernels/test_fused_deepseek_v4_qnorm_rope_kv_insert.py",
+      "symbol": "make_cos_sin_cache",
+      "lines": [
+        50,
+        62
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/test_fused_deepseek_v4_qnorm_rope_kv_insert.py#L50-L62",
+      "source_file_sha256": "b46a43084e28d8ace13e8abbf36a5438ae72471c0facc3219ad57dd850f85485",
+      "original_excerpt_sha256": "02b436a03e840f82af2faa71c6d3646010494bed6211ba0102de85acb9d63858",
+      "executable_excerpt_sha256": "02b436a03e840f82af2faa71c6d3646010494bed6211ba0102de85acb9d63858",
+      "adaptation": "none"
+    },
+    "rmsnorm_no_weight": {
+      "path": "tests/kernels/test_fused_deepseek_v4_qnorm_rope_kv_insert.py",
+      "symbol": "rmsnorm_no_weight",
+      "lines": [
+        109,
+        119
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/tests/kernels/test_fused_deepseek_v4_qnorm_rope_kv_insert.py#L109-L119",
+      "source_file_sha256": "b46a43084e28d8ace13e8abbf36a5438ae72471c0facc3219ad57dd850f85485",
+      "original_excerpt_sha256": "8edbeac11ce25905832fff4011c817e7911d79915938188da43d7c80686c2cb3",
+      "executable_excerpt_sha256": "8edbeac11ce25905832fff4011c817e7911d79915938188da43d7c80686c2cb3",
+      "adaptation": "none"
+    },
+    "apply_interleaved_rope": {
+      "path": "vllm/model_executor/layers/rotary_embedding/mrope.py",
+      "symbol": "apply_interleaved_rope",
+      "lines": [
+        235,
+        245
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/rotary_embedding/mrope.py#L235-L245",
+      "source_file_sha256": "c823ddedff585fa1c91b86db093d1fa3a061217dfb5d68831656daf54b5ac3d5",
+      "original_excerpt_sha256": "2c8171918a095180915942f4c0183c5d2e98c95f028e2bf23dab07c5b2766e7f",
+      "executable_excerpt_sha256": "2c8171918a095180915942f4c0183c5d2e98c95f028e2bf23dab07c5b2766e7f",
+      "adaptation": "none"
+    },
+    "rms_norm_gated": {
+      "path": "vllm/model_executor/layers/layernorm.py",
+      "symbol": "RMSNormGated.forward_static",
+      "lines": [
+        349,
+        396
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/layernorm.py#L349-L396",
+      "source_file_sha256": "4ab2d281af4b3d0ebe6c0cf98c0546dabd696ee947c3cf045203879b4c328ce0",
+      "original_excerpt_sha256": "7d3fdee1da3935192a62bea8a203f799e5902ebe282e8b42bca29b6bb4c382be",
+      "executable_excerpt_sha256": "406f46c069b251a05391684b5c574deb192d6bbe6c54ec0a266349da62541888",
+      "adaptation": "dedent method; rename exported function; omit decorator"
+    },
+    "silu_clamp": {
+      "path": "vllm/model_executor/layers/activation.py",
+      "symbol": "SiluAndMulWithClamp.forward_native",
+      "lines": [
+        239,
+        243
+      ],
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/activation.py#L239-L243",
+      "source_file_sha256": "ad0c12977ac901c38bffd94b0068236a639647e5f65e9c1b78d97e30d27d590a",
+      "original_excerpt_sha256": "b1bd7f200e3c1cc8ff58307bf189c48a8b0bbb9bf3141fbdafa6502921a00d02",
+      "executable_excerpt_sha256": "48886c7133a00a1c528408ff2390e1ac5968cfbd33b8b487d428e7698a12e28a",
+      "adaptation": "dedent method; rename exported function; omit decorator"
+    }
+  },
+  "context_sources": {
+    "vllm/model_executor/models/qwen3_5.py": {
+      "sha256": "715bc3a0306f1679b2403f7c074dd804417c73911d78963e609c406c0c27ba02",
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/models/qwen3_5.py"
+    },
+    "vllm/model_executor/models/qwen3_next.py": {
+      "sha256": "283ab0fae113d8521801ad8920138b6f91bc512d2f7ababfd84362136c139a7b",
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/models/qwen3_next.py"
+    },
+    "vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py": {
+      "sha256": "79bc53c4695bfc448ec1326e001513fb583820370f1c0baa77a88a9c69e92e91",
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py"
+    },
+    "vllm/models/deepseek_v4/cpu/model.py": {
+      "sha256": "58070053dbbd35aa2b464ce7d0cf341a303fe479f7426c8d03f6740b89f0dc26",
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/models/deepseek_v4/cpu/model.py"
+    },
+    "vllm/models/deepseek_v4/quant_config.py": {
+      "sha256": "fbbadd6ab623491fe28640f9b9616dc0024f304a1605add92c56ab1a93bde936",
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/models/deepseek_v4/quant_config.py"
+    },
+    "vllm/models/deepseek_v4/compressor.py": {
+      "sha256": "500d7424a868060180ad6fb47bdcc8d8f3e1aef311dc6fd6983cb8c01dcc6f2e",
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/models/deepseek_v4/compressor.py"
+    },
+    "vllm/models/deepseek_v4/sparse_mla.py": {
+      "sha256": "4783084318a9f6298f4789582f0f11608a11e8013ddede27e714ab3df4c4a00f",
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/models/deepseek_v4/sparse_mla.py"
+    },
+    "vllm/model_executor/layers/quantization/utils/mxfp4_utils.py": {
+      "sha256": "e40aee4c3009fbca8762340b1f58e7a4a177e823e833865672539b66dea7ff70",
+      "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/quantization/utils/mxfp4_utils.py"
+    }
+  }
+}

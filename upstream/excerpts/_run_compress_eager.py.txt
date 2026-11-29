@@ -1,0 +1,81 @@
+def _run_compress_eager(
+    state_cache,
+    gather_slots,
+    positions,
+    kv_slot_mapping,
+    rms_norm_weight,
+    rms_norm_eps,
+    cos_sin_cache,
+    kv_cache,
+    kv_cache_block_size,
+    compress_ratio,
+):
+    """Reference for the per-channel-softmax-pooling + RMSNorm + NoPE-UE8M0
+    quant + GPT-J RoPE math writing the main (head_dim=512) fp8_ds_mla
+    layout."""
+    num_tokens, window = gather_slots.shape
+    state_width = state_cache.shape[-1] // 2
+    state_block_size = state_cache.shape[1]
+    num_quant_blocks = NOPE_DIM // QUANT_BLOCK
+
+    w_idx = torch.arange(window)
+    head_offset = torch.where(w_idx >= compress_ratio, HEAD_DIM, 0)
+
+    for t in range(num_tokens):
+        position = int(positions[t])
+        if (position + 1) % compress_ratio != 0:
+            continue
+        kv_slot = int(kv_slot_mapping[t])
+        if kv_slot < 0:
+            continue
+
+        slots = gather_slots[t]
+        valid_w = slots >= 0
+        safe_slots = slots.clamp(min=0)
+        block_idx = safe_slots // state_block_size
+        pos_in_block = safe_slots % state_block_size
+
+        rows = state_cache[block_idx, pos_in_block]  # [window, 2*state_width]
+        col = head_offset.unsqueeze(-1) + torch.arange(HEAD_DIM)
+        kv_vals = torch.gather(rows, 1, col)
+        score_col = state_width + col
+        score_vals = torch.gather(rows, 1, score_col)
+        score_vals = torch.where(
+            valid_w.unsqueeze(-1), score_vals, torch.full_like(score_vals, -torch.inf)
+        )
+
+        weights = torch.softmax(score_vals, dim=0)
+        compressed = (kv_vals * weights).sum(dim=0)  # [HEAD_DIM]
+
+        variance = compressed.pow(2).mean()
+        normed = compressed * torch.rsqrt(variance + rms_norm_eps) * rms_norm_weight
+
+        quant_input = normed.to(torch.bfloat16).to(torch.float32)
+
+        compressed_pos = (position // compress_ratio) * compress_ratio
+        cos = cos_sin_cache[compressed_pos, : ROPE_DIM // 2]
+        sin = cos_sin_cache[compressed_pos, ROPE_DIM // 2 :]
+        rotated_rope = _apply_gptj_rope(normed[NOPE_DIM:].clone(), cos, sin)
+
+        nope_vals = quant_input[:NOPE_DIM].view(num_quant_blocks, QUANT_BLOCK)
+        absmax = nope_vals.abs().amax(dim=-1).clamp(min=1e-4)
+        exponent = torch.ceil(torch.log2(absmax / FP8_MAX))
+        inv_scale = torch.exp2(-exponent)
+        scaled = (nope_vals * inv_scale.unsqueeze(-1)).clamp(-FP8_MAX, FP8_MAX)
+        nope_fp8_bytes = scaled.to(torch.float8_e4m3fn).reshape(-1).view(torch.uint8)
+        scale_bytes = (exponent + 127.0).clamp(0, 255).to(torch.uint8)
+        rope_bf16_bytes = rotated_rope.to(torch.bfloat16).contiguous().view(torch.uint8)
+
+        block_idx_kv = kv_slot // kv_cache_block_size
+        pos_in_block_kv = kv_slot % kv_cache_block_size
+        token_off = pos_in_block_kv * TOKEN_DATA_BYTES
+        kv_cache[block_idx_kv, token_off : token_off + NOPE_DIM] = nope_fp8_bytes
+        kv_cache[block_idx_kv, token_off + NOPE_DIM : token_off + TOKEN_DATA_BYTES] = (
+            rope_bf16_bytes
+        )
+        scale_off = (
+            kv_cache_block_size * TOKEN_DATA_BYTES
+            + pos_in_block_kv * SCALE_BYTES_PER_TOKEN
+        )
+        kv_cache[block_idx_kv, scale_off : scale_off + num_quant_blocks] = scale_bytes
+        kv_cache[block_idx_kv, scale_off + num_quant_blocks] = 0

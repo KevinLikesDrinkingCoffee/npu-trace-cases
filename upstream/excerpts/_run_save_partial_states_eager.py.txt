@@ -1,0 +1,17 @@
+def _run_save_partial_states_eager(
+    state_cache, kv, score, ape, positions, slot_mapping, compress_ratio
+):
+    """Reference: state_cache[block_idx, pos_in_block, :W] = kv;
+    state_cache[..., W:] = score + ape[position % compress_ratio]; skip
+    slot < 0. Mutates state_cache in place, matching the op's contract."""
+    state_width = kv.shape[-1]
+    block_size = state_cache.shape[1]
+    valid = slot_mapping >= 0
+    idx = valid.nonzero(as_tuple=True)[0]
+    slots = slot_mapping[idx]
+    block_idx = slots // block_size
+    pos_in_block = slots % block_size
+
+    state_cache[block_idx, pos_in_block, :state_width] = kv[idx]
+    ape_row = ape[positions[idx] % compress_ratio]
+    state_cache[block_idx, pos_in_block, state_width:] = score[idx] + ape_row
