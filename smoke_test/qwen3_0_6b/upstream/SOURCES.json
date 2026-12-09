@@ -1,0 +1,34 @@
+{
+  "rotary_native": {
+    "symbol": "ApplyRotaryEmb.forward_static",
+    "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/rotary_embedding/common.py",
+    "source_sha256": "af4825138c1d8ee3823bfad04dadd91f6657818f867756c676faeb9d14d64f02",
+    "excerpt_sha256": "fc32d93fcbfcb27c9377f1c01f61e7813eb9a76284dde5503b53f4d1eb9cdf5a",
+    "executable_sha256": "8b404d44b4b04ef6d16e652ed5c18c89f518f10446f0b14168e9c05ba0cdea84",
+    "adaptation": "ApplyRotaryEmb.forward_static dedented and renamed; called with NeoX=True and enable_fp32_compute=False."
+  },
+  "silu_native": {
+    "symbol": "silu_and_mul",
+    "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/layers/activation.py#L141-L144",
+    "source_sha256": "ad0c12977ac901c38bffd94b0068236a639647e5f65e9c1b78d97e30d27d590a",
+    "excerpt_sha256": "d064209f59acaa7b78feeb497ff5a10966af7ee793c37078851d763eb9e5675e",
+    "executable_sha256": "b5b08e0334a887dff5b663d41fe6ecf43212f9a81c1f084bc2d2751b8e7bea0f",
+    "adaptation": "Existing pinned SiluAndMul.forward_native excerpt, exported name changed from silu_and_mul to silu_native."
+  },
+  "rms_native": {
+    "symbol": "Qwen3RMSNorm.forward",
+    "url": "https://github.com/huggingface/transformers/blob/v4.57.6/src/transformers/models/qwen3/modeling_qwen3.py",
+    "source_sha256": "4b95c371fd26d40c69083dab36ac1eafd8cf82b415a0bb827275097c5ad2305b",
+    "excerpt_sha256": "790fa612e4fa57acfcbea31da45f92ba91f9016f7260ef539f61c5530ba06a5f",
+    "executable_sha256": "e81ad25a9bd177114f0c6fdbd5aae716fe16ae65a8c6ff3badc2b3774062ef73",
+    "adaptation": "Qwen3RMSNorm.forward method dedented and renamed; self supplied by SimpleNamespace."
+  },
+  "qwen3.py": {
+    "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/models/qwen3.py",
+    "source_sha256": "fe910d0a73f71cf1f8c71977d0cf550e2a82b8d45dcab6a1b6676df751b429d1"
+  },
+  "llama.py": {
+    "url": "https://github.com/vllm-project/vllm/blob/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d/vllm/model_executor/models/llama.py",
+    "source_sha256": "5e6c7eae19a50212820697811e555cac2225eda13814ef1fc19895451eb82ffe"
+  }
+}

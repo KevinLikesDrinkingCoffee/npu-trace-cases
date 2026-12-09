@@ -1,0 +1,362 @@
+[
+  {
+    "name": "embedding",
+    "function": "embedding",
+    "axes": null,
+    "description": "Token embedding / tied LM-head weight, BF16[V,H].",
+    "phases": [
+      "prefill",
+      "decode"
+    ],
+    "dtype": "bf16",
+    "fixture_prefill_tokens": 16,
+    "fixture_decode_tokens": 1,
+    "fixture_decode_past": 16
+  },
+  {
+    "name": "rms_norm",
+    "function": "rms_norm",
+    "axes": null,
+    "description": "Input/post-attention RMSNorm; FP32 reduction, BF16 output, epsilon=1e-6.",
+    "phases": [
+      "prefill",
+      "decode"
+    ],
+    "dtype": "bf16",
+    "fixture_prefill_tokens": 16,
+    "fixture_decode_tokens": 1,
+    "fixture_decode_past": 16
+  },
+  {
+    "name": "q_proj",
+    "function": "linear",
+    "axes": [
+      "H",
+      "Q"
+    ],
+    "description": "Query projection 1024 -> 2048; no bias.",
+    "phases": [
+      "prefill",
+      "decode"
+    ],
+    "dtype": "bf16",
+    "fixture_prefill_tokens": 16,
+    "fixture_decode_tokens": 1,
+    "fixture_decode_past": 16
+  },
+  {
+    "name": "k_proj",
+    "function": "linear",
+    "axes": [
+      "H",
+      "KV"
+    ],
+    "description": "Key projection 1024 -> 1024; no bias.",
+    "phases": [
+      "prefill",
+      "decode"
+    ],
+    "dtype": "bf16",
+    "fixture_prefill_tokens": 16,
+    "fixture_decode_tokens": 1,
+    "fixture_decode_past": 16
+  },
+  {
+    "name": "v_proj",
+    "function": "linear",
+    "axes": [
+      "H",
+      "KV"
+    ],
+    "description": "Value projection 1024 -> 1024; no bias.",
+    "phases": [
+      "prefill",
+      "decode"
+    ],
+    "dtype": "bf16",
+    "fixture_prefill_tokens": 16,
+    "fixture_decode_tokens": 1,
+    "fixture_decode_past": 16
+  },
+  {
+    "name": "reshape_heads",
+    "function": "reshape_heads",
+    "axes": null,
+    "description": "[B,T,heads*128] -> [B,heads,T,128]; Q=16, KV=8 heads.",
+    "phases": [
+      "prefill",
+      "decode"
+    ],
+    "dtype": "bf16",
+    "fixture_prefill_tokens": 16,
+    "fixture_decode_tokens": 1,
+    "fixture_decode_past": 16
+  },
+  {
+    "name": "qk_norm",
+    "function": "rms_norm",
+    "axes": null,
+    "description": "Independent learned Q/K RMSNorm over each 128-dim head.",
+    "phases": [
+      "prefill",
+      "decode"
+    ],
+    "dtype": "bf16",
+    "fixture_prefill_tokens": 16,
+    "fixture_decode_tokens": 1,
+    "fixture_decode_past": 16
+  },
+  {
+    "name": "rope_table",
+    "function": "rope_table",
+    "axes": null,
+    "description": "Absolute positions -> BF16 cos/sin; FP32 trig, theta=1e6, full 128 rotary dims.",
+    "phases": [
+      "prefill",
+      "decode"
+    ],
+    "dtype": "bf16",
+    "fixture_prefill_tokens": 16,
+    "fixture_decode_tokens": 1,
+    "fixture_decode_past": 16
+  },
+  {
+    "name": "rope",
+    "function": "rope",
+    "axes": null,
+    "description": "NeoX half rotation on normalized Q/K; BF16 intermediate rounding.",
+    "phases": [
+      "prefill",
+      "decode"
+    ],
+    "dtype": "bf16",
+    "fixture_prefill_tokens": 16,
+    "fixture_decode_tokens": 1,
+    "fixture_decode_past": 16
+  },
+  {
+    "name": "kv_append",
+    "function": "kv_append",
+    "axes": null,
+    "description": "Append post-RoPE K and raw V to BF16 [B,8,capacity,128] cache; return valid prefix.",
+    "phases": [
+      "prefill",
+      "decode"
+    ],
+    "dtype": "bf16",
+    "fixture_prefill_tokens": 16,
+    "fixture_decode_tokens": 1,
+    "fixture_decode_past": 16
+  },
+  {
+    "name": "gqa_expand",
+    "function": "gqa_expand",
+    "axes": null,
+    "description": "Repeat each KV head twice, in adjacent Q-head order.",
+    "phases": [
+      "prefill",
+      "decode"
+    ],
+    "dtype": "bf16",
+    "fixture_prefill_tokens": 16,
+    "fixture_decode_tokens": 1,
+    "fixture_decode_past": 16
+  },
+  {
+    "name": "qk_matmul",
+    "function": "qk_matmul",
+    "axes": null,
+    "description": "Q @ K.T -> BF16 scores [B,16,T,L].",
+    "phases": [
+      "prefill",
+      "decode"
+    ],
+    "dtype": "bf16",
+    "fixture_prefill_tokens": 16,
+    "fixture_decode_tokens": 1,
+    "fixture_decode_past": 16
+  },
+  {
+    "name": "scale_mask_softmax",
+    "function": "scale_mask_softmax",
+    "axes": null,
+    "description": "Scale by 1/sqrt(128), inclusive absolute-position causal mask; FP32 softmax -> BF16.",
+    "phases": [
+      "prefill",
+      "decode"
+    ],
+    "dtype": "bf16",
+    "fixture_prefill_tokens": 16,
+    "fixture_decode_tokens": 1,
+    "fixture_decode_past": 16
+  },
+  {
+    "name": "pv_matmul",
+    "function": "pv_matmul",
+    "axes": null,
+    "description": "BF16 probabilities @ BF16 V -> [B,16,T,128].",
+    "phases": [
+      "prefill",
+      "decode"
+    ],
+    "dtype": "bf16",
+    "fixture_prefill_tokens": 16,
+    "fixture_decode_tokens": 1,
+    "fixture_decode_past": 16
+  },
+  {
+    "name": "merge_heads",
+    "function": "merge_heads",
+    "axes": null,
+    "description": "[B,16,T,128] -> [B,T,2048].",
+    "phases": [
+      "prefill",
+      "decode"
+    ],
+    "dtype": "bf16",
+    "fixture_prefill_tokens": 16,
+    "fixture_decode_tokens": 1,
+    "fixture_decode_past": 16
+  },
+  {
+    "name": "o_proj",
+    "function": "linear",
+    "axes": [
+      "Q",
+      "H"
+    ],
+    "description": "Attention output projection 2048 -> 1024; no bias.",
+    "phases": [
+      "prefill",
+      "decode"
+    ],
+    "dtype": "bf16",
+    "fixture_prefill_tokens": 16,
+    "fixture_decode_tokens": 1,
+    "fixture_decode_past": 16
+  },
+  {
+    "name": "residual_add",
+    "function": "residual_add",
+    "axes": null,
+    "description": "BF16 add after attention and after dense FFN.",
+    "phases": [
+      "prefill",
+      "decode"
+    ],
+    "dtype": "bf16",
+    "fixture_prefill_tokens": 16,
+    "fixture_decode_tokens": 1,
+    "fixture_decode_past": 16
+  },
+  {
+    "name": "gate_proj",
+    "function": "linear",
+    "axes": [
+      "H",
+      "I"
+    ],
+    "description": "Dense FFN gate projection 1024 -> 3072.",
+    "phases": [
+      "prefill",
+      "decode"
+    ],
+    "dtype": "bf16",
+    "fixture_prefill_tokens": 16,
+    "fixture_decode_tokens": 1,
+    "fixture_decode_past": 16
+  },
+  {
+    "name": "up_proj",
+    "function": "linear",
+    "axes": [
+      "H",
+      "I"
+    ],
+    "description": "Dense FFN up projection 1024 -> 3072.",
+    "phases": [
+      "prefill",
+      "decode"
+    ],
+    "dtype": "bf16",
+    "fixture_prefill_tokens": 16,
+    "fixture_decode_tokens": 1,
+    "fixture_decode_past": 16
+  },
+  {
+    "name": "silu_mul",
+    "function": "silu_mul",
+    "axes": null,
+    "description": "Native vLLM SiLU(gate)*up, BF16 activation boundaries.",
+    "phases": [
+      "prefill",
+      "decode"
+    ],
+    "dtype": "bf16",
+    "fixture_prefill_tokens": 16,
+    "fixture_decode_tokens": 1,
+    "fixture_decode_past": 16
+  },
+  {
+    "name": "down_proj",
+    "function": "linear",
+    "axes": [
+      "I",
+      "H"
+    ],
+    "description": "Dense FFN down projection 3072 -> 1024.",
+    "phases": [
+      "prefill",
+      "decode"
+    ],
+    "dtype": "bf16",
+    "fixture_prefill_tokens": 16,
+    "fixture_decode_tokens": 1,
+    "fixture_decode_past": 16
+  },
+  {
+    "name": "final_norm",
+    "function": "rms_norm",
+    "axes": null,
+    "description": "Final learned RMSNorm after 28 decoder layers.",
+    "phases": [
+      "prefill",
+      "decode"
+    ],
+    "dtype": "bf16",
+    "fixture_prefill_tokens": 16,
+    "fixture_decode_tokens": 1,
+    "fixture_decode_past": 16
+  },
+  {
+    "name": "lm_head",
+    "function": "linear",
+    "axes": [
+      "H",
+      "V"
+    ],
+    "description": "Tied BF16 embedding weight: 1024 -> 151936; generation evaluates last token only.",
+    "phases": [
+      "prefill",
+      "decode"
+    ],
+    "dtype": "bf16",
+    "fixture_prefill_tokens": 16,
+    "fixture_decode_tokens": 1,
+    "fixture_decode_past": 16
+  },
+  {
+    "name": "greedy_argmax",
+    "function": "greedy_argmax",
+    "axes": null,
+    "description": "Last-token logits -> int64 next token; deterministic greedy, first index on ties.",
+    "phases": [
+      "prefill",
+      "decode"
+    ],
+    "dtype": "bf16",
+    "fixture_prefill_tokens": 16,
+    "fixture_decode_tokens": 1,
+    "fixture_decode_past": 16
+  }
+]

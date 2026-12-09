@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-09",
+  "python": "3.12.13",
+  "torch": "2.10.0+cu128",
+  "transformers": "4.57.6",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cuda_test_device": "cuda:0",
+  "cpu_test_environment": "CUDA PyTorch running on CPU"
+}

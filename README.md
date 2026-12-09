@@ -14,6 +14,12 @@ vLLM 数学函数、量化/打包辅助函数，以及运行和 golden 比较代
 只复制一个 `ref.py` 到任意目录也能运行。`verify_all.py` 加载并执行各目录自己的实现，
 因此直接修改某个 `ref.py` 的计算代码会影响该 case 的单独运行和批量验证。
 
+## 完整模型吐字 smoke test
+
+新增 [Qwen3-0.6B BF16 smoke test](smoke_test/qwen3_0_6b/README.md)：完整 prefill/decode、24 类独立算子、
+连续 KV cache、真实权重 greedy 吐字、逐算子 trace 和 NPU backend 对拍接口。此目录使用独立 manifest，
+不计入下方 132 个原有算子 case。
+
 ## 从 GitHub 克隆并运行
 
 ```bash

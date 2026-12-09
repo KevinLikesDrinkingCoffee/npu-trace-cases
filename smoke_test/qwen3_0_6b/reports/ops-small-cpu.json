@@ -1,0 +1,772 @@
+{
+  "device": "cpu",
+  "small": true,
+  "torch_version": "2.8.0+cpu",
+  "scope": "operator execution/finite/dtype checks",
+  "passed": 48,
+  "total": 48,
+  "results": [
+    {
+      "operator": "embedding",
+      "phase": "prefill",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            7,
+            64
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "embedding",
+      "phase": "decode",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            64
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "rms_norm",
+      "phase": "prefill",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            7,
+            64
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "rms_norm",
+      "phase": "decode",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            64
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "q_proj",
+      "phase": "prefill",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            7,
+            64
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "q_proj",
+      "phase": "decode",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            64
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "k_proj",
+      "phase": "prefill",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            7,
+            32
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "k_proj",
+      "phase": "decode",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            32
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "v_proj",
+      "phase": "prefill",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            7,
+            32
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "v_proj",
+      "phase": "decode",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            32
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "reshape_heads",
+      "phase": "prefill",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            4,
+            7,
+            16
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "reshape_heads",
+      "phase": "decode",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            4,
+            1,
+            16
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "qk_norm",
+      "phase": "prefill",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            4,
+            7,
+            16
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "qk_norm",
+      "phase": "decode",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            4,
+            1,
+            16
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "rope_table",
+      "phase": "prefill",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            7,
+            8
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "shape": [
+            7,
+            8
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "rope_table",
+      "phase": "decode",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            8
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "shape": [
+            1,
+            8
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "rope",
+      "phase": "prefill",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            4,
+            7,
+            16
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "rope",
+      "phase": "decode",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            4,
+            1,
+            16
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "kv_append",
+      "phase": "prefill",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            2,
+            7,
+            16
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "shape": [
+            1,
+            2,
+            7,
+            16
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "kv_append",
+      "phase": "decode",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            2,
+            17,
+            16
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "shape": [
+            1,
+            2,
+            17,
+            16
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "gqa_expand",
+      "phase": "prefill",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            4,
+            7,
+            16
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "gqa_expand",
+      "phase": "decode",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            4,
+            17,
+            16
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "qk_matmul",
+      "phase": "prefill",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            4,
+            7,
+            7
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "qk_matmul",
+      "phase": "decode",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            4,
+            1,
+            17
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "scale_mask_softmax",
+      "phase": "prefill",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            4,
+            7,
+            7
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "scale_mask_softmax",
+      "phase": "decode",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            4,
+            1,
+            17
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "pv_matmul",
+      "phase": "prefill",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            4,
+            7,
+            16
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "pv_matmul",
+      "phase": "decode",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            4,
+            1,
+            16
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "merge_heads",
+      "phase": "prefill",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            7,
+            64
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "merge_heads",
+      "phase": "decode",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            64
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "o_proj",
+      "phase": "prefill",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            7,
+            64
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "o_proj",
+      "phase": "decode",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            64
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "residual_add",
+      "phase": "prefill",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            7,
+            64
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "residual_add",
+      "phase": "decode",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            64
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "gate_proj",
+      "phase": "prefill",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            7,
+            192
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "gate_proj",
+      "phase": "decode",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            192
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "up_proj",
+      "phase": "prefill",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            7,
+            192
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "up_proj",
+      "phase": "decode",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            192
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "silu_mul",
+      "phase": "prefill",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            7,
+            192
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "silu_mul",
+      "phase": "decode",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            192
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "down_proj",
+      "phase": "prefill",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            7,
+            64
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "down_proj",
+      "phase": "decode",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            64
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "final_norm",
+      "phase": "prefill",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            7,
+            64
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "final_norm",
+      "phase": "decode",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            64
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "lm_head",
+      "phase": "prefill",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            7,
+            257
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "lm_head",
+      "phase": "decode",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            257
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "operator": "greedy_argmax",
+      "phase": "prefill",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.int64"
+        }
+      ]
+    },
+    {
+      "operator": "greedy_argmax",
+      "phase": "decode",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.int64"
+        }
+      ]
+    }
+  ]
+}

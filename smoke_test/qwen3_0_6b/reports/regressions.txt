@@ -1,0 +1,15 @@
+test_absolute_causal_mask_and_gqa_order (test_smoke_qwen3.SmokeQwen3.test_absolute_causal_mask_and_gqa_order) ... ok
+test_backend_failure_is_not_a_pass (test_smoke_qwen3.SmokeQwen3.test_backend_failure_is_not_a_pass) ... ok
+test_config_real_head_width_and_tied_weights (test_smoke_qwen3.SmokeQwen3.test_config_real_head_width_and_tied_weights) ... ok
+test_each_operator_standalone_both_phases (test_smoke_qwen3.SmokeQwen3.test_each_operator_standalone_both_phases) ... ok
+test_kv_updates_greedy_eos_and_reset (test_smoke_qwen3.SmokeQwen3.test_kv_updates_greedy_eos_and_reset) ... ok
+test_prefill_decode_and_chunked_match_full_causal (test_smoke_qwen3.SmokeQwen3.test_prefill_decode_and_chunked_match_full_causal) ... ok
+test_reference_backend_runs_entire_prefill_decode (test_smoke_qwen3.SmokeQwen3.test_reference_backend_runs_entire_prefill_decode) ... ok
+test_tiny_model_matches_transformers_eager (test_smoke_qwen3.SmokeQwen3.test_tiny_model_matches_transformers_eager) ... ok
+test_trace_snapshots_cache_before_mutation (test_smoke_qwen3.SmokeQwen3.test_trace_snapshots_cache_before_mutation) ... ok
+test_vendored_functions_preserve_exact_source (test_smoke_qwen3.SmokeQwen3.test_vendored_functions_preserve_exact_source) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 31.441s
+
+OK

@@ -1,0 +1,1178 @@
+{
+  "device": "cuda",
+  "small": false,
+  "torch_version": "2.10.0+cu128",
+  "scope": "same-device exact trace replay",
+  "passed": 62,
+  "total": 62,
+  "results": [
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": null,
+      "operator": "rope_table",
+      "file": "op-00000.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            27,
+            64
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "shape": [
+            27,
+            64
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": null,
+      "operator": "embedding",
+      "file": "op-00001.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            27,
+            1024
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "rms_norm",
+      "file": "op-00002.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            27,
+            1024
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "q_proj",
+      "file": "op-00003.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            27,
+            2048
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "k_proj",
+      "file": "op-00004.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            27,
+            1024
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "v_proj",
+      "file": "op-00005.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            27,
+            1024
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "reshape_heads",
+      "file": "op-00006.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            16,
+            27,
+            128
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "reshape_heads",
+      "file": "op-00007.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            8,
+            27,
+            128
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "reshape_heads",
+      "file": "op-00008.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            8,
+            27,
+            128
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "qk_norm",
+      "file": "op-00009.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            16,
+            27,
+            128
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "qk_norm",
+      "file": "op-00010.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            8,
+            27,
+            128
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "rope",
+      "file": "op-00011.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            16,
+            27,
+            128
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "rope",
+      "file": "op-00012.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            8,
+            27,
+            128
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "kv_append",
+      "file": "op-00013.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            8,
+            27,
+            128
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "shape": [
+            1,
+            8,
+            27,
+            128
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "gqa_expand",
+      "file": "op-00014.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            16,
+            27,
+            128
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "gqa_expand",
+      "file": "op-00015.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            16,
+            27,
+            128
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "qk_matmul",
+      "file": "op-00016.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            16,
+            27,
+            27
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "scale_mask_softmax",
+      "file": "op-00017.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            16,
+            27,
+            27
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "pv_matmul",
+      "file": "op-00018.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            16,
+            27,
+            128
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "merge_heads",
+      "file": "op-00019.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            27,
+            2048
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "o_proj",
+      "file": "op-00020.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            27,
+            1024
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "residual_add",
+      "file": "op-00021.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            27,
+            1024
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "rms_norm",
+      "file": "op-00022.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            27,
+            1024
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "gate_proj",
+      "file": "op-00023.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            27,
+            3072
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "up_proj",
+      "file": "op-00024.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            27,
+            3072
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "silu_mul",
+      "file": "op-00025.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            27,
+            3072
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "down_proj",
+      "file": "op-00026.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            27,
+            1024
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": 0,
+      "operator": "residual_add",
+      "file": "op-00027.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            27,
+            1024
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": null,
+      "operator": "final_norm",
+      "file": "op-00028.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            27,
+            1024
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": null,
+      "operator": "lm_head",
+      "file": "op-00029.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            151936
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "phase": "prefill",
+      "layer": null,
+      "operator": "greedy_argmax",
+      "file": "op-00030.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.int64"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": null,
+      "operator": "rope_table",
+      "file": "op-00031.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            64
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "shape": [
+            1,
+            64
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": null,
+      "operator": "embedding",
+      "file": "op-00032.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            1024
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "rms_norm",
+      "file": "op-00033.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            1024
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "q_proj",
+      "file": "op-00034.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            2048
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "k_proj",
+      "file": "op-00035.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            1024
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "v_proj",
+      "file": "op-00036.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            1024
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "reshape_heads",
+      "file": "op-00037.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            16,
+            1,
+            128
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "reshape_heads",
+      "file": "op-00038.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            8,
+            1,
+            128
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "reshape_heads",
+      "file": "op-00039.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            8,
+            1,
+            128
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "qk_norm",
+      "file": "op-00040.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            16,
+            1,
+            128
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "qk_norm",
+      "file": "op-00041.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            8,
+            1,
+            128
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "rope",
+      "file": "op-00042.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            16,
+            1,
+            128
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "rope",
+      "file": "op-00043.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            8,
+            1,
+            128
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "kv_append",
+      "file": "op-00044.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            8,
+            28,
+            128
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "shape": [
+            1,
+            8,
+            28,
+            128
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "gqa_expand",
+      "file": "op-00045.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            16,
+            28,
+            128
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "gqa_expand",
+      "file": "op-00046.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            16,
+            28,
+            128
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "qk_matmul",
+      "file": "op-00047.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            16,
+            1,
+            28
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "scale_mask_softmax",
+      "file": "op-00048.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            16,
+            1,
+            28
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "pv_matmul",
+      "file": "op-00049.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            16,
+            1,
+            128
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "merge_heads",
+      "file": "op-00050.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            2048
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "o_proj",
+      "file": "op-00051.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            1024
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "residual_add",
+      "file": "op-00052.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            1024
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "rms_norm",
+      "file": "op-00053.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            1024
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "gate_proj",
+      "file": "op-00054.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            3072
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "up_proj",
+      "file": "op-00055.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            3072
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "silu_mul",
+      "file": "op-00056.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            3072
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "down_proj",
+      "file": "op-00057.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            1024
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": 0,
+      "operator": "residual_add",
+      "file": "op-00058.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            1024
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": null,
+      "operator": "final_norm",
+      "file": "op-00059.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            1024
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": null,
+      "operator": "lm_head",
+      "file": "op-00060.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1,
+            1,
+            151936
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "layer": null,
+      "operator": "greedy_argmax",
+      "file": "op-00061.pt",
+      "status": "PASS",
+      "outputs": [
+        {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.int64"
+        }
+      ]
+    }
+  ]
+}
